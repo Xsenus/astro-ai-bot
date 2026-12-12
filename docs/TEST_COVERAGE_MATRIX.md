@@ -11,9 +11,9 @@ python scripts/build_test_coverage_matrix.py
 ## Summary
 
 ```text
-source modules:      314
-test files:          96
-direct evidence:     311
+source modules:      315
+test files:          97
+direct evidence:     312
 domain evidence:     3
 global gate only:    0
 unmapped:            0
@@ -204,7 +204,7 @@ unmapped:            0
 | `app/services/astro/geocoding.py` | `services/astro` | `domain` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/services/astro/interpretation.py` | `services/astro` | `direct` | `tests/test_numerology_reports.py`, `tests/test_stage6_ai_reports.py` |
 | `app/services/astro/local_birth_time.py` | `services/astro` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
-| `app/services/astro/locations.py` | `services/astro` | `direct` | `tests/test_local_ephemeris.py`, `tests/test_sky.py` |
+| `app/services/astro/locations.py` | `services/astro` | `direct` | `tests/test_local_ephemeris.py`, `tests/test_runtime_index.py`, `tests/test_sky.py` |
 | `app/services/astro/mock_calculator.py` | `services/astro` | `direct` | `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_chunked_runner.py` |
 | `app/services/astro/numerology.py` | `services/astro` | `direct` | `tests/test_finance_measurements.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_miniapp_order_history.py` |
 | `app/services/astro/personal_month_journal.py` | `services/astro` | `direct` | `tests/test_finance_measurements.py`, `tests/test_local_ephemeris.py`, `tests/test_mini_practice.py`, `tests/test_miniapp_checkout.py` |
@@ -327,6 +327,7 @@ unmapped:            0
 | `app/services/reports/vip_start.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_chunked_runner.py`, `tests/test_finance_measurements.py` |
 | `app/services/reports/web_trials.py` | `services/reports` | `direct` | `tests/test_miniapp_checkout.py`, `tests/test_practice_queue_telegram.py`, `tests/test_report_engagement.py`, `tests/test_report_trials_telegram.py` |
 | `app/services/reports/year_followup_reminders.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_finance_measurements.py`, `tests/test_first_step_feedback.py` |
+| `app/services/runtime_index.py` | `services/runtime_index` | `direct` | `tests/test_aspect_notes.py`, `tests/test_audit_cost_minimization.py`, `tests/test_chunked_runner.py`, `tests/test_client_and_scenarios.py` |
 | `app/services/settings/__init__.py` | `services/settings` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/services/settings/report_settings.py` | `services/settings` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/services/telegram/__init__.py` | `services/telegram` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |

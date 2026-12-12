@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "summary": {
-    "source_module_count": 314,
-    "test_file_count": 96,
-    "direct_count": 311,
+    "source_module_count": 315,
+    "test_file_count": 97,
+    "direct_count": 312,
     "domain_count": 3,
     "global_quality_gate_count": 0,
     "unmapped_count": 0
@@ -2445,7 +2445,7 @@
         "tests/test_local_ephemeris.py",
         "tests/test_miniapp_browser.py",
         "tests/test_miniapp_checkout.py",
-        "tests/test_stage3_admin.py"
+        "tests/test_runtime_index.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -2755,6 +2755,7 @@
       "evidence_level": "direct",
       "test_files": [
         "tests/test_local_ephemeris.py",
+        "tests/test_runtime_index.py",
         "tests/test_sky.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
@@ -3599,8 +3600,8 @@
         "tests/test_local_ephemeris.py",
         "tests/test_miniapp_browser.py",
         "tests/test_miniapp_checkout.py",
-        "tests/test_stage3_admin.py",
-        "tests/test_stage7_10_scenario_planner_and_matrix.py"
+        "tests/test_runtime_index.py",
+        "tests/test_stage3_admin.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -4652,6 +4653,22 @@
         "tests/test_local_ephemeris.py",
         "tests/test_mini_practice.py",
         "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/runtime_index.py",
+      "category": "services/runtime_index",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },

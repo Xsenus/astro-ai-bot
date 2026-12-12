@@ -5,8 +5,8 @@
 ## Сводка
 
 - stage: `7.16`
-- python_files: `517`
-- test_files: `96`
+- python_files: `520`
+- test_files: `97`
 - docs_files: `58`
 - catalog_messages: `74051`
 - catalog_intents: `74000`
