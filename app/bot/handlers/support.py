@@ -12,7 +12,7 @@ from app.bot.customer_help import customer_help, public_catalog_answer
 from app.bot.handlers.common import is_shared_chat
 from app.bot.handlers.profile import answer_birth_input_help
 from app.bot.handlers.reports import answer_report_catalog_question
-from app.bot.keyboards.main import BTN_SUPPORT
+from app.bot.keyboards.main import BTN_SUPPORT, app_button
 from app.bot.keyboards.products import price_text
 from app.models.admin_log import AdminLog
 from app.models.bot import Bot
@@ -47,11 +47,11 @@ async def support(message: Message, current_bot: Bot | None = None):
     """Предлагает быстрые действия и контакты именно этого магазина."""
     lines = [
         "Чем помочь?",
-        "/profile — заполнить анкету или исправить данные",
-        "/samples — посмотреть примеры без анкеты",
-        "/my_reports — найти готовый PDF",
-        "/paysupport — проверить оплату или узнать о возврате",
-        "/delete_my_data — запросить удаление данных",
+        "✏️ /profile — новая анкета",
+        "📖 /samples — бесплатные примеры",
+        "📄 /my_reports — мои PDF",
+        "⭐ /paysupport — оплата и возврат",
+        "🔒 /delete_my_data — удаление данных",
     ]
     if url := purchase_terms_url(getattr(current_bot, "support_url", None)):
         lines.append(f"\nСвязаться с нами — {url}")
@@ -59,6 +59,8 @@ async def support(message: Message, current_bot: Bot | None = None):
                  "Не присылай данные карты, пароли и коды из SMS.")
     rows = [] if is_shared_chat(message) else [[InlineKeyboardButton(text="Мои PDF", callback_data="welcome:reports"),
                                                InlineKeyboardButton(text="Примеры", callback_data="report_samples")]]
+    if rows and getattr(current_bot, "id", None) and (button := app_button(current_bot.id)):
+        rows.insert(0, [button])
     rows.extend(_help_links(current_bot))
     await message.answer("\n".join(lines), parse_mode=None,
                          reply_markup=InlineKeyboardMarkup(inline_keyboard=rows) if rows else None)

@@ -4,6 +4,8 @@ from aiogram.types import Message
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.bot.keyboards.main import (
+    BTN_APP,
+    BTN_FREE,
     BTN_MINI_REPORT,
     BTN_MY_REPORTS,
     BTN_PERSONAL_MONTH,
@@ -48,7 +50,7 @@ def is_profile_reply(message: Message) -> bool:
     """Оставляет глобальные команды и кнопки меню их обработчикам."""
     text = (message.text or "").strip()
     return bool(text) and not text.startswith("/") and text not in {
-        BTN_MINI_REPORT, BTN_PRODUCTS, BTN_MY_REPORTS, BTN_PERSONAL_MONTH, BTN_REVIEWS, BTN_SKY, BTN_SUPPORT,
+        BTN_APP, BTN_FREE, BTN_MINI_REPORT, BTN_PRODUCTS, BTN_MY_REPORTS, BTN_PERSONAL_MONTH, BTN_REVIEWS, BTN_SKY, BTN_SUPPORT,
     }
 
 

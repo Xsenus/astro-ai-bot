@@ -271,6 +271,17 @@ def _public_base(value: str, *, allow_http: bool = False) -> str | None:
     return None
 
 
+def miniapp_public_base() -> str | None:
+    """Проверяет адрес до показа кнопки на клавиатуре."""
+    return _public_base(settings.miniapp_public_url, allow_http=settings.telegram_api_test_environment)
+
+
+def miniapp_home_url(bot_id: int) -> str | None:
+    """Открывает главную страницу Mini App на проверенном адресе."""
+    base = miniapp_public_base()
+    return f"{base}/miniapp/{bot_id}" if base else None
+
+
 def miniapp_practice_url(
     bot_id: int, report_id: int, *, section: str | None = None, week: int | None = None,
     aspect: str | None = None, house: str | None = None,

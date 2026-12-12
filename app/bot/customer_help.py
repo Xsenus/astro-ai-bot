@@ -2,6 +2,7 @@
 
 import re
 
+from app.bot.sky_help import sky_help
 from app.config import settings
 
 
@@ -25,7 +26,7 @@ def customer_help(text: str) -> str | None:
         )
     if re.search(
         r"верн\w* (?:мне )?(?:деньг|оплат|платеж|звезд)|возврат|отмен\w* (?:заказ|платеж)|"
-        r"дважды|два раза|2 раза|двойн\w* спис|списал\w*|чек\b",
+        r"дважды|два раза|2 раза|двойн\w* спис|списал\w*|\bчек\b",
         q,
     ):
         return (
@@ -33,6 +34,29 @@ def customer_help(text: str) -> str | None:
             "Для возврата или при двойном "
             "списании напиши в поддержку через /support и укажи номер "
             "заказа. Коды и данные карты не нужны."
+        )
+    if re.search(
+        r"когда (?:будет готов|получу (?:отчет|pdf|пдф)|придет (?:отчет|pdf|пдф))|"
+        r"сколько (?:ждать|времени (?:ждать|займет))|срок выдачи",
+        q,
+    ):
+        return (
+            "После оплаты PDF обычно приходит за несколько минут. Срок выдачи — до 24 часов. "
+            "Проверь /my_reports и /paysupport. Если заказ оплачен, не плати повторно."
+        )
+    if re.search(r"мини[ -]?(?:апп|приложение)|mini[ -]?app|открыть приложение", q):
+        return "В личном чате отправь /app и нажми «Открыть Mini App»."
+    if re.search(r"почему \d|цена на сайте|цены разные", q):
+        return (
+            "На сайте цены в рублях, в Telegram — в звёздах. Это отдельные цены. "
+            "Открой /reports и проверь сумму на кнопке перед оплатой."
+        )
+    if re.search(
+        r"чем (?:отлич|различ)|разниц\w* (?:между|в цен)|какой отчет выбрать|что входит", q
+    ):
+        return (
+            "В /reports нажми «Сравнить отчёты» и выбери две темы. "
+            "Увидишь содержание, нужные данные и цену. Примеры PDF — /samples."
         )
     if re.search(
         r"(?:не (?:получил|приш|приход|открыва|отправ|могу скачать)|"
@@ -99,7 +123,7 @@ def customer_help(text: str) -> str | None:
         )
     if re.search(
         r"как (?:купить|оплат)|хочу куп|нет оплат|не могу оплат|оплат\w* (?:звезд|карт|через|сбп)|"
-        r"юмани|юmoney|yoomoney|почему \d|сколько стоит|способ\w* оплат",
+        r"юмани|юmoney|yoomoney|сколько стоит|способ\w* оплат",
         q,
     ):
         return (
@@ -125,14 +149,8 @@ def customer_help(text: str) -> str | None:
 
 def public_catalog_answer(key: str | None, answer: str) -> str:
     """Пропускает только тематические справки, исключая служебные сценарии и отладочные тексты."""
-    if (key or "").startswith(
-        ("astro_", "house_", "planet_", "compat_", "retrograde_", "phase_", "zodiac_")
-    ):
-        answer = answer.replace("ASTRO AI", "бота").replace("локальный ответ без AI. ", "")
-        if 0 < len(answer) < 3700 and not re.search(
-            r"(?i)\b(?:mvp|ai|csrf|docker|mock|api|openai|bot_id|payload|live)\b|https?://", answer
-        ):
-            return answer
+    if key and answer and (text := sky_help(key)):
+        return text
     return (
         "Уточни, что нужно сделать. Анкета — /profile, примеры PDF — /samples, "
         "цены — /reports, готовые файлы — /my_reports. Если нужна помощь, открой /support."

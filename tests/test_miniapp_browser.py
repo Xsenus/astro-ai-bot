@@ -53,6 +53,11 @@ async def test_catalog_and_profile_in_mobile_chromium(session, seeded_bot):
                 assert {"Финансы", "Отношения", "Соляр на год"} <= set(
                     await cards.all_text_contents()
                 )
+                assert await page.locator("body").get_attribute("data-theme") == "planets"
+                assert "/report-assets/sky.css" in assets
+                compare = page.locator('[data-panel="report-comparison"]')
+                await compare.click(timeout=3000)
+                assert await page.locator("#report-comparison[open]").count() == 1
                 await page.set_viewport_size({"width": 320, "height": 680})
                 assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 await page.set_viewport_size({"width": 390, "height": 844})

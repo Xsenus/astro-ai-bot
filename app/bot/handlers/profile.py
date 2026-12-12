@@ -2,7 +2,6 @@
 
 import re
 from datetime import date, time
-from html import escape
 from secrets import token_urlsafe
 
 from aiogram import F, Router
@@ -12,11 +11,11 @@ from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMar
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.bot.customer_help import customer_help
+from app.bot.report_text import mini_report_parts
 from app.bot.handlers.common import is_profile_reply, is_shared_chat
 from app.bot.handlers.mini_practice import mini_practice_button
 from app.bot.handlers.report_trials import send_trial_on_new_profile
-from app.bot.handlers.reports import send_products_menu
-from app.bot.keyboards.main import BTN_MINI_REPORT, main_menu_keyboard
+from app.bot.keyboards.main import BTN_FREE, BTN_MINI_REPORT, main_menu_keyboard
 from app.bot.states.birth_profile import BirthProfileStates
 from app.config import settings
 from app.services.astro.local_birth_time import BirthTimeSelectionError, format_utc_offset
@@ -31,8 +30,8 @@ from app.utils.dates import (
 
 
 NAME_PROMPT = (
-    "Шаг 1 из 4 · Имя\nКак тебя зовут? Напиши имя для отчёта, например Анна.\n\n"
-    "Чтобы вернуться в меню, отправь /cancel."
+    "Шаг 1 из 4 · Имя\nКак тебя зовут? Подойдёт и псевдоним.\n"
+    "Выйти из анкеты — /cancel."
 )
 _BIRTH_INPUT_QUESTION = re.compile(
     r"\b(?:в\s+каком\s+формате|как\s+(?:(?:мне|правильно)\s+)*(?:ввести|вводить|указать|вписать|записать)|"
@@ -96,9 +95,8 @@ async def birth_name(message: Message, state: FSMContext):
     await state.set_state(BirthProfileStates.birth_date)
     await message.answer(
         f"Шаг 2 из 4 · Дата рождения\n{DATE_INPUT_HINT}\n\n"
-        "Можно отправить данные одной строкой «10.07.1992 · 08:45 · Новосибирск» "
-        "или отдельными строками с подписями «Дата рождения», «Время рождения» и «Место рождения». "
-        "Если времени под рукой нет, достаточно даты и города."
+        "Можно сразу с временем и городом, например 10.07.1992 · 08:45 · Новосибирск. "
+        "Если время неизвестно, напиши дату и город."
     )
 
 
@@ -404,7 +402,7 @@ async def _complete_birth_profile(
             state=state, user=user,
         )
         return
-    await message.answer("Спасибо! Данные сохранены. Вот твой бесплатный мини-разбор." + details, parse_mode=None)
+    await message.answer("Спасибо! Анкета сохранена." + details, parse_mode=None, protect_content=True)
     mini_text = result.report.content_text or "Мини-разбор готов ✨"
     rows = []
     if result.report.content_text:
@@ -413,25 +411,15 @@ async def _complete_birth_profile(
             rows.append([InlineKeyboardButton(text="Разобрать карту", web_app=WebAppInfo(url=url))])
         if settings.astro_ephemeris_enabled and (url := miniapp_report_picker_url(bot_id, profile_id=result.profile.id)):
             rows.append([InlineKeyboardButton(text="Сравнить полные отчёты", web_app=WebAppInfo(url=url))])
-    markup = InlineKeyboardMarkup(inline_keyboard=rows) if rows else None
-    await message.answer(format_mini_report(mini_text), parse_mode="HTML", reply_markup=markup)
-    await send_products_menu(message, session=session, bot_id=bot_id)
-
-
-def format_mini_report(content: str) -> str:
-    """Показывает заголовки мини-разбора средствами Telegram и экранирует пользовательский ввод."""
-    lines = []
-    for raw_line in content[:3000].splitlines():
-        line = raw_line.strip()
-        if re.match(r"^#{1,6}\s+", line):
-            title = line.lstrip("#").strip()
-            if title == "Мягкий CTA купить полный отчёт":
-                title = "Если хочется продолжить"
-            lines.append(f"<b>{escape(title)}</b>")
-        else:
-            line = re.sub(r"^Мягкий дисклеймер:\s*", "Об отчёте. ", line, flags=re.IGNORECASE)
-            lines.append(escape(line))
-    return "\n".join(lines) + ("…" if len(content) > 3000 else "")
+    rows.append([InlineKeyboardButton(text="🪐 Все отчёты", callback_data="welcome:products"),
+                 InlineKeyboardButton(text="📖 Примеры PDF", callback_data="report_samples")])
+    parts = mini_report_parts(mini_text)
+    for index, part in enumerate(parts, 1):
+        last = index == len(parts)
+        heading = f"<b>Мини-разбор · {index}/{len(parts)}</b>\n\n" if len(parts) > 1 else ""
+        await message.answer(heading + part, parse_mode="HTML", protect_content=True,
+                             disable_notification=index > 1,
+                             reply_markup=InlineKeyboardMarkup(inline_keyboard=rows) if last else None)
 
 
 async def cancel_profile(message: Message, state: FSMContext):
@@ -445,7 +433,7 @@ def build_router() -> Router:
     router = Router(name="profile")
     router.message.register(start_profile_collection, Command("profile"))
     router.message.register(cancel_profile, Command("cancel"))
-    router.message.register(start_profile_collection, F.text == BTN_MINI_REPORT)
+    router.message.register(start_profile_collection, F.text.in_({BTN_MINI_REPORT, BTN_FREE}))
     router.message.register(birth_name, BirthProfileStates.name, is_profile_reply)
     router.message.register(birth_date, BirthProfileStates.birth_date, is_profile_reply)
     router.message.register(birth_time, BirthProfileStates.birth_time, is_profile_reply)

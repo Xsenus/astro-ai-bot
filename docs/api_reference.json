@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "stage": "7.15",
-  "route_count": 236,
+  "route_count": 237,
   "files_scanned": [
     "app/api/routes/__init__.py",
     "app/api/routes/admin.py",
@@ -172,49 +172,49 @@
       "function": "miniapp_asset",
       "method": "GET",
       "path": "/assets/{filename}",
-      "line": 95
+      "line": 96
     },
     {
       "file": "app/api/routes/miniapp_catalog.py",
       "function": "miniapp_page",
       "method": "GET",
       "path": "/{bot_id:int}",
-      "line": 109
+      "line": 110
     },
     {
       "file": "app/api/routes/miniapp_catalog.py",
       "function": "miniapp_catalog",
       "method": "GET",
       "path": "/{bot_id:int}/catalog",
-      "line": 121
+      "line": 122
     },
     {
       "file": "app/api/routes/miniapp_catalog.py",
       "function": "miniapp_sky",
       "method": "GET",
       "path": "/{bot_id:int}/sky",
-      "line": 178
+      "line": 180
     },
     {
       "file": "app/api/routes/miniapp_catalog.py",
       "function": "miniapp_moon_calendar",
       "method": "GET",
       "path": "/{bot_id:int}/sky/moon",
-      "line": 237
+      "line": 239
     },
     {
       "file": "app/api/routes/miniapp_catalog.py",
       "function": "miniapp_planet_stations",
       "method": "GET",
       "path": "/{bot_id:int}/sky/stations",
-      "line": 271
+      "line": 273
     },
     {
       "file": "app/api/routes/miniapp_catalog.py",
       "function": "miniapp_sky_year",
       "method": "GET",
       "path": "/{bot_id:int}/sky/year",
-      "line": 292
+      "line": 294
     },
     {
       "file": "app/api/routes/miniapp_checkout.py",
@@ -1250,133 +1250,140 @@
       "function": "dashboard",
       "method": "GET",
       "path": "",
-      "line": 89
+      "line": 90
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "dashboard",
       "method": "GET",
       "path": "/",
-      "line": 89
+      "line": 90
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "bots_page",
       "method": "GET",
       "path": "/bots",
-      "line": 151
+      "line": 152
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "create_bot_from_form",
       "method": "POST",
       "path": "/bots",
-      "line": 280
+      "line": 301
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "bot_form_new",
       "method": "GET",
       "path": "/bots/new",
-      "line": 160
+      "line": 161
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "bot_detail",
       "method": "GET",
       "path": "/bots/{bot_id}",
-      "line": 177
+      "line": 198
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "update_bot_from_form",
       "method": "POST",
       "path": "/bots/{bot_id}",
-      "line": 340
+      "line": 361
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "update_appearance",
+      "method": "POST",
+      "path": "/bots/{bot_id}/appearance",
+      "line": 179
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "check_bot_settings",
       "method": "POST",
       "path": "/bots/{bot_id}/check",
-      "line": 398
+      "line": 419
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "bot_form_edit",
       "method": "GET",
       "path": "/bots/{bot_id}/edit",
-      "line": 166
+      "line": 167
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "bot_telegram_page",
       "method": "GET",
       "path": "/bots/{bot_id}/telegram",
-      "line": 200
+      "line": 221
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "check_bot_telegram_runtime",
       "method": "POST",
       "path": "/bots/{bot_id}/telegram/check",
-      "line": 233
+      "line": 254
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "generate_bot_webhook_secret",
       "method": "POST",
       "path": "/bots/{bot_id}/telegram/generate-secret",
-      "line": 221
+      "line": 242
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "simulate_bot_message_delivery",
       "method": "POST",
       "path": "/bots/{bot_id}/telegram/simulate-message",
-      "line": 252
+      "line": 273
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "simulate_bot_pdf_delivery",
       "method": "POST",
       "path": "/bots/{bot_id}/telegram/simulate-pdf",
-      "line": 264
+      "line": 285
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "toggle_bot",
       "method": "POST",
       "path": "/bots/{bot_id}/toggle",
-      "line": 386
+      "line": 407
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "delivery_page",
       "method": "GET",
       "path": "/delivery",
-      "line": 113
+      "line": 114
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "login_page",
       "method": "GET",
       "path": "/login",
-      "line": 47
+      "line": 48
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "login_submit",
       "method": "POST",
       "path": "/login",
-      "line": 53
+      "line": 54
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
       "function": "logout_submit",
       "method": "POST",
       "path": "/logout",
-      "line": 73
+      "line": 74
     },
     {
       "file": "app/admin_panel/routes_products.py",

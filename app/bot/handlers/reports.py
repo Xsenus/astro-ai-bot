@@ -245,32 +245,27 @@ async def send_products_menu(
     products = await ProductRepository(session).list_for_bot(bot_id=bot_id, only_active=True)
     checkout = await telegram_checkout_options(session, bot_id, telegram_id=private_chat_telegram_id(message))
     paid_products = [product for product in products if checkout.can_buy(product)]
-    descriptions = []
-    for product in [item for item in products if item.code != "free_mini_report"][:10]:
-        edition = REPORT_EDITIONS.get(product.code)
-        if edition:
-            descriptions.append(f"{edition.icon} {edition.topic} · {edition.promise}")
+    can_compare = any(item.code in REPORT_EDITIONS and item.code != "free_mini_report" for item in products)
     if paid_products:
-        intro = "Выбери полный отчёт. Стоимость указана на кнопках. Готовый PDF появится здесь после оплаты."
+        intro = "Выбери полный отчёт\n\nНажми на тему, чтобы узнать подробности. После оплаты PDF придёт в этот чат."
         if checkout.mock:
             intro = "Тестовая оплата без списания.\n\n" + intro
     elif any(product.code != "free_mini_report" for product in products):
-        intro = "Оплата отчётов в Telegram пока недоступна."
+        topics = [item.title for item in products if item.code != "free_mini_report"]
+        intro = "Оплата отчётов в Telegram пока недоступна.\n\n" + " · ".join(topics[:10])
     else:
         intro = "Пока нет доступных полных отчётов."
     if cover_theme and paid_products:
         intro = f"Оформление PDF · {COVER_THEMES[cover_theme]}\n\n{intro}"
-    if descriptions:
-        intro += "\n\n" + "\n\n".join(descriptions)
     keyboard = products_keyboard(paid_products, checkout.stars or None, cover_theme=cover_theme)
-    if descriptions:
+    if can_compare:
         keyboard.inline_keyboard.append([InlineKeyboardButton(text="Сравнить отчёты", callback_data=REPORT_COMPARE_ACTION)])
     resources = [InlineKeyboardButton(text="ⓘ Как строится отчёт", callback_data="report_method")]
     if any(report_sample_file(product.code) for product in products):
         resources.insert(0, InlineKeyboardButton(text="📖 Примеры PDF", callback_data="report_samples"))
     keyboard.inline_keyboard.append(resources)
-    if settings.astro_ephemeris_enabled and products and (picker_url := miniapp_report_picker_url(bot_id)):
-        keyboard.inline_keyboard.append([InlineKeyboardButton(text="Подобрать отчёт", url=picker_url)])
+    if not is_shared_chat(message) and settings.astro_ephemeris_enabled and products and (picker_url := miniapp_report_picker_url(bot_id)):
+        keyboard.inline_keyboard.append([InlineKeyboardButton(text="🚀 Подобрать в Mini App", web_app=WebAppInfo(url=picker_url))])
     if settings.astro_ephemeris_enabled and any(product.code in TRIAL_STEPS for product in products):
         keyboard.inline_keyboard.append([trial_menu_button()])
     if paid_products:

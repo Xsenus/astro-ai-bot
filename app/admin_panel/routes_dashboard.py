@@ -18,6 +18,7 @@ from app.admin_panel.routes_base import (
 )
 from app.config import settings
 from app.database import get_session
+from app.services.bots.appearance import THEMES, interface_theme, save_theme
 from app.models.bot import Bot, BotPaymentSetting, BotReportSetting
 from app.models.order import Order
 from app.models.payment import Payment
@@ -169,8 +170,28 @@ async def bot_form_edit(bot_id: int, request: Request, session: AsyncSession = D
     return admin_template(
         request,
         "bot_form.html",
-        {"admin_username": admin_username, "bot": bot, "token_mask": mask_encrypted_secret(bot.telegram_token_encrypted)},
+        {"admin_username": admin_username, "bot": bot, "token_mask": mask_encrypted_secret(bot.telegram_token_encrypted),
+         "themes": THEMES, "current_theme": await interface_theme(session, bot.id)},
     )
+
+
+@router.post("/bots/{bot_id}/appearance")
+async def update_appearance(
+    bot_id: int, request: Request, theme: str = Form(...), csrf_token: str = Form(""),
+    session: AsyncSession = Depends(get_session), admin_username: str = Depends(require_admin),
+):
+    """Применяет тему без отправки токена и других полей общей формы."""
+    require_csrf(request, csrf_token)
+    bot = await get_bot_or_404(session, bot_id)
+    if theme not in THEMES:
+        raise HTTPException(422, "Выбери оформление из списка.")
+    await save_theme(session, bot.id, theme)
+    await log_admin_action(session, admin_username=admin_username, action="update_interface_theme",
+                           entity_type="bot", entity_id=bot.id, bot_id=bot.id,
+                           payload={"theme": theme}, request=request)
+    await session.commit()
+    add_flash(request, f"Оформление «{THEMES[theme].title}» сохранено.", "success")
+    return RedirectResponse(f"/admin/bots/{bot.id}/edit#appearance", status_code=303)
 
 
 @router.get("/bots/{bot_id}", response_class=HTMLResponse)
@@ -378,7 +399,7 @@ async def update_bot_from_form(
     bot.terms_url = terms_url or None
     await log_admin_action(session, admin_username=admin_username, action="update_bot", entity_type="bot", entity_id=bot.id, bot_id=bot.id, request=request)
     await session.commit()
-    add_flash(request, f"Бот {bot.name} обновлён. Token сохранён без вывода в UI.", "success")
+    add_flash(request, f"Бот {bot.name} обновлён. Настройки сохранены.", "success")
     return RedirectResponse(f"/admin/bots/{bot.id}", status_code=303)
 
 

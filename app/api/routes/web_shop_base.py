@@ -16,6 +16,7 @@ from sqlalchemy.orm import joinedload
 
 from app.config import settings
 from app.database import get_session
+from app.services.bots.appearance import DEFAULT_THEME, interface_theme
 from app.models.bot import Bot
 from app.models.order import Order
 from app.models.payment import Payment
@@ -126,11 +127,12 @@ class WebOrderForm(BaseModel):
     terms_accepted_url: str | None = Field(default=None, min_length=1, max_length=500)
 
 
-async def shop_bot(bot_id: int, session: AsyncSession = Depends(get_session)) -> Bot:
+async def shop_bot(bot_id: int, request: Request, session: AsyncSession = Depends(get_session)) -> Bot:
     """Разрешает доступ к включённой витрине активного проекта."""
     bot = await session.get(Bot, bot_id) if settings.web_shop_enabled else None
     if bot is None or bot.status != "active":
         raise HTTPException(404, "Витрина пока недоступна.")
+    request.state.interface_theme = await interface_theme(session, bot.id)
     return bot
 
 
@@ -163,6 +165,7 @@ def _render(request: Request, name: str, bot: Bot, token: str, *, status: int = 
     response = templates.TemplateResponse(
         request=request, name=name, status_code=status, headers=PRIVATE_HEADERS,
         context={
+            "interface_theme": getattr(request.state, "interface_theme", DEFAULT_THEME),
             "bot": bot, "csrf": _csrf(token, bot.id), "method_names": METHODS,
             "checkout_terms": purchase_terms_url(bot.terms_url),
             "privacy_link": purchase_terms_url(bot.privacy_url), "help_link": purchase_terms_url(bot.support_url),

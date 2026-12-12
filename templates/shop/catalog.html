@@ -23,10 +23,11 @@
 {% endif %}
 <section class="hero">
   <div>
-    <h1>Космос ближе, чем кажется</h1>
-    <p>Персональные расчёты по данным рождения и вопросы для размышления. {% if checkout_available %}Готовый PDF появится в заказе после оплаты.{% else %}Оплата на сайте пока недоступна. Выбери тему, чтобы посмотреть содержание и бесплатные примеры без анкеты.{% endif %}</p>
+    <h1>Личные<br>отчёты</h1>
+    <p>Примеры PDF можно смотреть без анкеты.</p>
   </div>
 </section>
+{% if not checkout_available %}<p class="shop-note">Оплата на сайте пока недоступна.</p>{% endif %}
 {% if orders %}
 <section class="orders" aria-labelledby="orders-heading">
   <h2 id="orders-heading">Мои заказы</h2>
@@ -47,21 +48,16 @@
 </section>
 {% endif %}
 <section aria-labelledby="report-heading">
-  <h2 id="report-heading">Выбери отчёт</h2>
-  {% include "_report_method.html" %}
-  <details class="panel methodology shop-cover-gallery">
-    <summary>{{ cover_themes|length }} оформлений PDF</summary>
-    <img src="/report-assets/covers/all-covers.jpg?v=20" loading="lazy" width="896" height="1605"
-         alt="Обложки PDF с планетами, звёздами и созвездиями">
-  </details>
-  {% if comparison %}{% include "_report_compare.html" %}{% endif %}
-  {% if products and ephemeris_enabled %}
-  <p><a class="secondary action" href="/miniapp/{{ bot.id }}?view=choose-report">Подобрать отчёт по задаче</a></p>
-  {% endif %}
+  <div class="topic-head">
+    <h2 id="report-heading">Выбери тему</h2>
+    {% if products and ephemeris_enabled %}
+    <a href="/miniapp/{{ bot.id }}?view=choose-report">Подобрать отчёт</a>
+    {% endif %}
+  </div>
   <div class="cards">
   {% for product in products %}
     {% set edition = editions[product.code] %}
-    <article class="panel card">
+    <article class="panel card" data-topic="{{ product.code }}">
       <span class="symbol" aria-hidden="true">{{ edition.icon }}</span>
       <h3>{{ product.title }}</h3>
       <p>{{ edition.promise }}</p>
@@ -71,5 +67,13 @@
     <p>Отчёты пока недоступны.</p>
   {% endfor %}
   </div>
+  <h2 class="guide-heading">Как выбрать отчёт</h2>
+  {% include "_report_method.html" %}
+  <details class="panel methodology shop-cover-gallery">
+    <summary>{{ cover_themes|length }} оформлений PDF</summary>
+    <img src="/report-assets/covers/all-covers.jpg?v=20" loading="lazy" width="896" height="1605"
+         alt="Обложки PDF с планетами, звёздами и созвездиями">
+  </details>
+  {% if comparison %}{% include "_report_compare.html" %}{% endif %}
 </section>
 {% endblock %}

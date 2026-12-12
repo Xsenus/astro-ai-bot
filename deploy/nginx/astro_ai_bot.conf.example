@@ -64,7 +64,7 @@ map "$request_method:$uri" $astro_public_route {
     ~^POST:/shop/[0-9]+/orders/[0-9]+/months/[0-9][0-9][0-9][0-9]-[0-9][0-9]/followup$ 1;
     ~^POST:/shop/[0-9]+/orders/[0-9]+/solar-journal/([1-9]|1[0-2])$ 1;
     ~^POST:/shop/[0-9]+/orders/[0-9]+/solar-journal/([1-9]|1[0-2])/measurement$ 1;
-    ~^(GET|HEAD):/report-assets/(shop\.css|shop-(birth-form|practice)\.js|chart-review\.(css|js)|pair-card-copy\.js|relationship-wheel\.css|telegram/miniapp-hero\.jpg)$ 1;
+    ~^(GET|HEAD):/report-assets/((shop|sky)\.css|shop-(birth-form|practice)\.js|chart-review\.(css|js)|pair-card-copy\.js|relationship-wheel\.css|telegram/(miniapp-hero|sky-(planets|lunar|atlas|icons))\.jpg)$ 1;
     ~^(GET|HEAD):/report-assets/samples/((free_mini_report|finance_report(_income|_work)?|career_report|relationship_report|relationship_pair_report|child_report(_start|_rest)?)(_date_only)?|solar_year_report|vip_all_reports)\.pdf$ 1;
     ~^(GET|HEAD):/report-assets/samples/reading\.json$ 1;
     ~^(GET|HEAD):/report-assets/samples/worksheets/((finance_report(_income|_work)?|career_report|relationship_report|relationship_pair_report|child_report(_start|_rest)?)(_date_only)?|solar_year_report|vip_all_reports)\.pdf$ 1;

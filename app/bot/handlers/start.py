@@ -1,12 +1,10 @@
 """Русский комментарий: модуль `app/bot/handlers/start.py` описывает часть проекта ASTRO AI; код ниже снабжён тестами и используется в MVP-потоке."""
 
 import re
-from pathlib import Path
-from urllib.parse import urlsplit
 
 from aiogram import F, Router
 from aiogram.exceptions import TelegramAPIError
-from aiogram.filters import CommandStart
+from aiogram.filters import Command, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, FSInputFile, InlineKeyboardButton, InlineKeyboardMarkup, Message, WebAppInfo
 from sqlalchemy import select
@@ -26,9 +24,9 @@ from app.bot.handlers.report_trials import (
 from app.bot.handlers.reports import send_products_menu
 from app.bot.handlers.sky import SKY_NOW_ACTION, show_linked_sky, show_linked_transit
 from app.bot.handlers.weekly_overview import WEEK_OVERVIEW
-from app.bot.keyboards.main import BTN_SKY, main_menu_keyboard
+from app.bot.keyboards.main import BTN_APP, BTN_SKY, app_button, main_menu_keyboard
 from app.bot.states.birth_profile import BirthProfileStates
-from app.config import settings
+from app.services.bots.appearance import interface_theme, welcome_art
 from app.models.saved_report_trial import SavedReportTrial
 from app.repositories.birth_profiles import BirthProfileRepository
 from app.repositories.users import UserRepository
@@ -43,8 +41,8 @@ from app.services.reports.practice_links import (
 )
 from app.services.reports.practice_queue import telegram_practice_queue
 
-DEFAULT_WELCOME = "Привет! Я помогу подготовить персональный астрологический мини-разбор по твоим данным рождения. Это займёт пару минут."
-WELCOME_IMAGE = Path(__file__).resolve().parents[3] / "templates/assets/telegram/welcome.jpg"
+DEFAULT_WELCOME = "Привет! ✨ Здесь можно бесплатно получить мини-разбор по дате рождения или посмотреть примеры PDF."
+
 
 
 async def send_linked_month_plan(message: Message, *, session: AsyncSession, bot_id: int, locator: str) -> None:
@@ -180,26 +178,34 @@ async def start(message: Message, state: FSMContext, bot_id: int, session: Async
     ])
     if privacy := purchase_terms_url(getattr(bot, "privacy_url", None)):
         rows.append([InlineKeyboardButton(text="Как используются данные", url=privacy)])
-    url = settings.miniapp_public_url.rstrip("/")
-    endpoint = urlsplit(url)
-    allowed_schemes = {"https", "http"} if settings.telegram_api_test_environment else {"https"}
-    if endpoint.scheme in allowed_schemes and endpoint.hostname and getattr(message.chat, "type", "") == "private":
-        rows.insert(0, [InlineKeyboardButton(text="✨ Моя карта", web_app=WebAppInfo(url=f"{url}/miniapp/{bot_id}"))])
+    if (button := app_button(bot_id)) and getattr(getattr(message, "chat", None), "type", "") == "private":
+        rows.insert(0, [button])
     if not user.is_anonymized and await BirthProfileRepository(session).get_latest_for_user(bot_id=bot_id, user_id=user.id):
         await send_returning_welcome(message, session, bot_id, user.id, rows)
         return
     await state.set_state(BirthProfileStates.name)
     welcome = bot.welcome_text or DEFAULT_WELCOME
-    shortcuts = InlineKeyboardMarkup(inline_keyboard=rows)
-    photo = getattr(message, "answer_photo", None)
-    if photo and WELCOME_IMAGE.is_file() and len(welcome) <= 1024:
-        try:
-            await photo(FSInputFile(WELCOME_IMAGE), caption=welcome, reply_markup=shortcuts)
-        except (TelegramAPIError, OSError):
-            await message.answer(welcome, reply_markup=shortcuts)
-    else:
-        await message.answer(welcome, reply_markup=shortcuts)
+    await welcome_card(message, session, bot_id, welcome, rows)
     await message.answer(NAME_PROMPT, reply_markup=main_menu_keyboard())
+
+
+async def welcome_card(
+    message: Message, session: AsyncSession, bot_id: int, text: str,
+    rows: list[list[InlineKeyboardButton]], *, personal: bool = False,
+) -> None:
+    """Показывает актуальное оформление при каждом старте, сохраняя кнопки при ошибке фото."""
+    options = {"reply_markup": InlineKeyboardMarkup(inline_keyboard=rows), "parse_mode": None,
+               "protect_content": personal}
+    photo = getattr(message, "answer_photo", None)
+    if photo and len(text.encode("utf-16-le")) <= 2048:
+        image = welcome_art(await interface_theme(session, bot_id))
+        if image.is_file():
+            try:
+                await photo(FSInputFile(image), caption=text, **options)
+                return
+            except (TelegramAPIError, OSError):
+                pass
+    await message.answer(text, **options)
 
 
 async def send_returning_welcome(
@@ -221,10 +227,12 @@ async def send_returning_welcome(
         shortcuts.append(InlineKeyboardButton(text="🗓 Все сверки", callback_data=practice_queue_callback()))
     rows.append(shortcuts)
     rows.append([InlineKeyboardButton(text="🗓 Моя неделя", callback_data=WEEK_OVERVIEW)])
+    if menu_rows and menu_rows[0][0].web_app:
+        rows.insert(0, menu_rows[0])
+        menu_rows = menu_rows[1:]
     rows.extend(menu_rows)
     rows.append([InlineKeyboardButton(text="Добавить анкету", callback_data="welcome:profile")])
-    await message.answer("\n\n".join(lines), parse_mode=None, protect_content=True,
-                         reply_markup=InlineKeyboardMarkup(inline_keyboard=rows))
+    await welcome_card(message, session, bot_id, "\n\n".join(lines), rows, personal=True)
 
 
 async def welcome_shortcut(callback: CallbackQuery, state: FSMContext, bot_id: int, session: AsyncSession):
@@ -242,10 +250,24 @@ async def welcome_shortcut(callback: CallbackQuery, state: FSMContext, bot_id: i
         await start_profile_collection(callback.message, state, adding_profile=True)
 
 
+async def open_app(message: Message, bot_id: int) -> None:
+    """Показывает защищённый вход в приложение, сохраняя текущий шаг анкеты."""
+    if getattr(getattr(message, "chat", None), "type", "") != "private":
+        await message.answer("Открой /app в личном чате с ботом.")
+        return
+    if button := app_button(bot_id):
+        await message.answer("Здесь твои анкеты, отчёты и календарь.",
+                             reply_markup=InlineKeyboardMarkup(inline_keyboard=[[button]]))
+    else:
+        await message.answer("Mini App пока недоступен. Посмотри примеры в /samples или найди свой PDF в /my_reports.")
+
+
 def build_router() -> Router:
     """Русский комментарий: функция `build_router` в `app/bot/handlers/start.py`; объясняет назначение блока, его безопасную роль и проверяемое поведение MVP."""
     router = Router(name="start")
     router.message.register(start, CommandStart())
+    router.message.register(open_app, Command("app", "miniapp"))
+    router.message.register(open_app, F.text == BTN_APP)
     router.callback_query.register(welcome_shortcut, F.data == "welcome:products")
     router.callback_query.register(welcome_shortcut, F.data == "welcome:reports")
     router.callback_query.register(welcome_shortcut, F.data == "welcome:profile")
