@@ -20,6 +20,7 @@ from app.repositories.payments import PaymentRepository
 from app.services.payments.base import PaymentWebhookEvent
 from app.services.payments.completion import PaymentCompletionService
 from app.services.payments.cryptopay import CRYPTO_PAY_PROVIDERS
+from app.services.payments.yoomoney import YOOMONEY
 from app.services.reports.order_report_service import OrderReportService
 from app.services.telegram_delivery import TelegramDeliveryService
 
@@ -122,7 +123,7 @@ class PaymentProcessingService:
             raise PaymentProcessingError("Invalid webhook signature")
         payments = PaymentRepository(self.session)
         payment = await payments.get_by_provider_payment_id(event.provider, event.provider_payment_id)
-        if payment is None and event.order_id is not None and event.provider not in CRYPTO_PAY_PROVIDERS:
+        if payment is None and event.order_id is not None and event.provider not in {*CRYPTO_PAY_PROVIDERS, YOOMONEY}:
             payment = await payments.get_for_order(event.order_id, bot_id=event.bot_id, provider=event.provider)
         if payment is not None:
             payment = await payments.get(payment.id, for_update=True)
@@ -213,6 +214,15 @@ class PaymentProcessingService:
             raise PaymentProcessingError("Webhook currency mismatch")
         if event.product_code and order.product is not None and event.product_code != order.product.code:
             raise PaymentProcessingError("Webhook product_code mismatch")
+        if event.provider == YOOMONEY:
+            saved = payment.raw_payload or {}
+            if (
+                order.web_payment_method != YOOMONEY or event.status != "succeeded"
+                or not event.event_id or not saved.get("receiver_tag")
+                or saved["receiver_tag"] != event.raw_payload.get("receiver_tag")
+                or saved.get("last_event_id", event.event_id) != event.event_id
+            ):
+                raise PaymentProcessingError("YooMoney transfer mismatch")
         if order.web_payment_method:
             if event.provider_payment_id != payment.provider_payment_id or event.order_id != order.id:
                 raise PaymentProcessingError("Web payment reference mismatch")

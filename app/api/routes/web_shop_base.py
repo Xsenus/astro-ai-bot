@@ -169,6 +169,11 @@ def _render(request: Request, name: str, bot: Bot, token: str, *, status: int = 
             **context,
         },
     )
+    if context.get("direct_form"):
+        policy = PRIVATE_HEADERS["Content-Security-Policy"]
+        response.headers["Content-Security-Policy"] = policy.replace(
+            "form-action 'self';", "form-action 'self' https://yoomoney.ru;"
+        )
     if _token(request) != token or refresh_session:
         secure = _secure_shop()
         response.set_cookie(

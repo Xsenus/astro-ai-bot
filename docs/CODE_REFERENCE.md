@@ -8,7 +8,7 @@ python scripts/build_code_reference.py
 
 Ищите путь или имя символа. Прочерк означает, что исходное описание повторяет имя и путь.
 
-Всего модулей: 416.
+Всего модулей: 417.
 
 ## `app/__init__.py`
 
@@ -20,10 +20,10 @@ python scripts/build_code_reference.py
 
 | Тип | Имя | Строка | Назначение |
 |---|---:|---:|---|
-| `class` | `PaymentAvailability` | 34 | Показывает фактический режим способа и необходимую настройку. |
-| `def` | `payment_editor` | 44 | Передаёт форме параметры и признаки сохранённых секретов. |
-| `async def` | `payment_availability` | 60 | Сверяет методы с теми же правилами, которые применяет касса. |
-| `def` | `global_miniapp_configured` | 141 | Проверяет наличие общего HTTPS-адреса Mini App в настройках приложения. |
+| `class` | `PaymentAvailability` | 36 | Показывает фактический режим способа и необходимую настройку. |
+| `def` | `payment_editor` | 46 | Передаёт форме параметры и признаки сохранённых секретов. |
+| `async def` | `payment_availability` | 63 | Сверяет методы с теми же правилами, которые применяет касса. |
+| `def` | `global_miniapp_configured` | 149 | Проверяет наличие общего HTTPS-адреса Mini App в настройках приложения. |
 
 ## `app/admin_panel/routes.py`
 
@@ -35,22 +35,22 @@ python scripts/build_code_reference.py
 
 | Тип | Имя | Строка | Назначение |
 |---|---:|---:|---|
-| `def` | `demo_profile` | 39 | Возвращает вымышленную анкету, подходящую для выбранного отчёта. |
-| `async def` | `demo_report_content` | 53 | Готовит текст и карту для предпросмотра на одной вымышленной анкете. |
-| `def` | `_admin_report_file` | 74 | Находит существующий файл внутри хранилища отчётов. |
-| `def` | `_safe_report_file_response` | 89 | Выдаёт администратору файл после проверки пути. |
-| `def` | `admin_template` | 99 | — |
-| `def` | `checkbox` | 111 | — |
-| `async def` | `bot_map` | 118 | — |
-| `async def` | `get_bot_or_404` | 124 | — |
-| `async def` | `build_dashboard_counts` | 132 | — |
-| `def` | `bot_filter` | 134 | — |
-| `async def` | `list_recent` | 162 | — |
-| `def` | `payment_settings_payload` | 176 | — |
-| `def` | `webhook_url` | 240 | — |
-| `async def` | `upsert_payment_setting` | 247 | — |
-| `def` | `_logo_extension_from_signature` | 291 | — |
-| `async def` | `save_logo_file` | 302 | — |
+| `def` | `demo_profile` | 40 | Возвращает вымышленную анкету, подходящую для выбранного отчёта. |
+| `async def` | `demo_report_content` | 54 | Готовит текст и карту для предпросмотра на одной вымышленной анкете. |
+| `def` | `_admin_report_file` | 75 | Находит существующий файл внутри хранилища отчётов. |
+| `def` | `_safe_report_file_response` | 90 | Выдаёт администратору файл после проверки пути. |
+| `def` | `admin_template` | 100 | — |
+| `def` | `checkbox` | 112 | — |
+| `async def` | `bot_map` | 119 | — |
+| `async def` | `get_bot_or_404` | 125 | — |
+| `async def` | `build_dashboard_counts` | 133 | — |
+| `def` | `bot_filter` | 135 | — |
+| `async def` | `list_recent` | 163 | — |
+| `def` | `payment_settings_payload` | 177 | — |
+| `def` | `webhook_url` | 249 | — |
+| `async def` | `upsert_payment_setting` | 256 | — |
+| `def` | `_logo_extension_from_signature` | 302 | — |
+| `async def` | `save_logo_file` | 313 | — |
 
 ## `app/admin_panel/routes_dashboard.py`
 
@@ -83,17 +83,17 @@ python scripts/build_code_reference.py
 
 | Тип | Имя | Строка | Назначение |
 |---|---:|---:|---|
-| `async def` | `products_page` | 65 | — |
-| `async def` | `report_catalog_page` | 76 | Показывает содержание, установленные цены и режим генерации для отчётов бота. |
-| `async def` | `report_engagement_page` | 95 | Показывает администратору, как покупатели работают с упражнениями. |
-| `async def` | `product_edit_page` | 128 | — |
-| `async def` | `create_product_from_form` | 139 | — |
-| `async def` | `update_product_from_form` | 165 | — |
-| `async def` | `payment_settings_page` | 200 | — |
-| `async def` | `payment_settings_upsert` | 250 | — |
-| `async def` | `payment_setting_test_page` | 291 | — |
-| `async def` | `payment_setting_test_create` | 321 | — |
-| `async def` | `payment_setting_check` | 418 | — |
+| `async def` | `products_page` | 66 | — |
+| `async def` | `report_catalog_page` | 77 | Показывает содержание, установленные цены и режим генерации для отчётов бота. |
+| `async def` | `report_engagement_page` | 96 | Показывает администратору, как покупатели работают с упражнениями. |
+| `async def` | `product_edit_page` | 129 | — |
+| `async def` | `create_product_from_form` | 140 | — |
+| `async def` | `update_product_from_form` | 166 | — |
+| `async def` | `payment_settings_page` | 201 | — |
+| `async def` | `payment_settings_upsert` | 251 | — |
+| `async def` | `payment_setting_test_page` | 292 | — |
+| `async def` | `payment_setting_test_create` | 324 | — |
+| `async def` | `payment_setting_check` | 423 | — |
 
 ## `app/admin_panel/routes_prompts.py`
 
@@ -506,16 +506,16 @@ Telegram Mini App. Сохраняет порядок регистрации об
 | `def` | `_csrf` | 148 | Привязывает подтверждение формы к браузеру и магазину. |
 | `def` | `_require_form` | 153 | Проверяет, что действие отправлено покупателем с открытой витрины. |
 | `def` | `_render` | 161 | Показывает приватную страницу и сохраняет сессию браузера. |
-| `async def` | `_shop_product` | 181 | Загружает продаваемый отчёт и цену из серверного каталога. |
-| `async def` | `_browser_trial` | 191 | Открывает сохранённую пробу в сессии её владельца. |
-| `async def` | `_get_order` | 203 | Показывает заказ только браузеру, в котором его оформили. |
-| `def` | `_order_path` | 217 | Формирует постоянный адрес заказа без секретов сессии. |
-| `def` | `_rubles` | 222 | Форматирует точную цену в рублях для карточки и заказа. |
-| `def` | `_practice_day` | 230 | Показывает календарное число в привычном формате сайта. |
-| `def` | `_paid_report` | 238 | Применяет одну проверку готовности к PDF и его плану. |
-| `def` | `_paid_report_months` | 247 | Открывает сохранённый дневник покупателю с подтверждённой оплатой. |
-| `async def` | `_shop_practice_queue` | 254 | Собирает ближайшие сверки упражнений, календарей и дневников покупателя. |
-| `def` | `_comparison_pair` | 269 | Выбирает два разных отчёта из доступных на этой витрине. |
+| `async def` | `_shop_product` | 186 | Загружает продаваемый отчёт и цену из серверного каталога. |
+| `async def` | `_browser_trial` | 196 | Открывает сохранённую пробу в сессии её владельца. |
+| `async def` | `_get_order` | 208 | Показывает заказ только браузеру, в котором его оформили. |
+| `def` | `_order_path` | 222 | Формирует постоянный адрес заказа без секретов сессии. |
+| `def` | `_rubles` | 227 | Форматирует точную цену в рублях для карточки и заказа. |
+| `def` | `_practice_day` | 235 | Показывает календарное число в привычном формате сайта. |
+| `def` | `_paid_report` | 243 | Применяет одну проверку готовности к PDF и его плану. |
+| `def` | `_paid_report_months` | 252 | Открывает сохранённый дневник покупателю с подтверждённой оплатой. |
+| `async def` | `_shop_practice_queue` | 259 | Собирает ближайшие сверки упражнений, календарей и дневников покупателя. |
+| `def` | `_comparison_pair` | 274 | Выбирает два разных отчёта из доступных на этой витрине. |
 
 ## `app/api/routes/web_shop_calendar.py`
 
@@ -565,17 +565,17 @@ Telegram Mini App. Сохраняет порядок регистрации об
 
 | Тип | Имя | Строка | Назначение |
 |---|---:|---:|---|
-| `async def` | `shop_order` | 90 | Показывает фактический статус платежа и доступность PDF. |
-| `def` | `_paid_report_action` | 99 | Подбирает действие для оплаченного заказа с незавершённым отчётом. |
-| `async def` | `_render_order` | 113 | Повторно показывает доступные действия после обновления заказа. |
-| `async def` | `shop_save_first_step_feedback` | 173 | Обновляет ответ с подтверждением сессии покупателя и блокировкой заказа. |
-| `async def` | `shop_export_chart_observations` | 197 | Скачивает наблюдения из оплаченного заказа в браузере его владельца. |
-| `async def` | `shop_save_aspect_note` | 209 | Сохраняет практику из авторизованной страницы заказа с JavaScript или без него. |
-| `async def` | `shop_pay` | 253 | Открывает счёт с сохранённой ценой и способом оплаты. |
-| `async def` | `shop_confirm` | 285 | Сверяет реальный платёж с провайдером или подтверждает локальную имитацию. |
-| `async def` | `shop_download` | 337 | Выдаёт PDF только покупателю после подтверждённой оплаты. |
-| `async def` | `shop_report_positions` | 351 | Скачивает сохранённые положения по сессии покупателя на сайте. |
-| `async def` | `shop_solar_calendar` | 364 | Скачивает календарь по сессии покупателя оплаченного соляра. |
+| `async def` | `shop_order` | 91 | Показывает фактический статус платежа и доступность PDF. |
+| `def` | `_paid_report_action` | 100 | Подбирает действие для оплаченного заказа с незавершённым отчётом. |
+| `async def` | `_render_order` | 114 | Повторно показывает доступные действия после обновления заказа. |
+| `async def` | `shop_save_first_step_feedback` | 185 | Обновляет ответ с подтверждением сессии покупателя и блокировкой заказа. |
+| `async def` | `shop_export_chart_observations` | 209 | Скачивает наблюдения из оплаченного заказа в браузере его владельца. |
+| `async def` | `shop_save_aspect_note` | 221 | Сохраняет практику из авторизованной страницы заказа с JavaScript или без него. |
+| `async def` | `shop_pay` | 265 | Открывает счёт с сохранённой ценой и способом оплаты. |
+| `async def` | `shop_confirm` | 297 | Сверяет реальный платёж с провайдером или подтверждает локальную имитацию. |
+| `async def` | `shop_download` | 352 | Выдаёт PDF только покупателю после подтверждённой оплаты. |
+| `async def` | `shop_report_positions` | 366 | Скачивает сохранённые положения по сессии покупателя на сайте. |
+| `async def` | `shop_solar_calendar` | 379 | Скачивает календарь по сессии покупателя оплаченного соляра. |
 
 ## `app/api/routes/web_shop_practice.py`
 
@@ -604,13 +604,13 @@ Telegram Mini App. Сохраняет порядок регистрации об
 
 | Тип | Имя | Строка | Назначение |
 |---|---:|---:|---|
-| `async def` | `payment_webhook_without_bot` | 25 | — |
-| `async def` | `payment_webhook` | 35 | — |
-| `async def` | `telegram_stars_webhook` | 42 | — |
-| `async def` | `_handle_payment_webhook` | 51 | — |
-| `async def` | `_request_payload` | 110 | — |
-| `def` | `_infer_bot_id` | 129 | — |
-| `def` | `_int_or_none` | 153 | — |
+| `async def` | `payment_webhook_without_bot` | 26 | — |
+| `async def` | `payment_webhook` | 36 | — |
+| `async def` | `telegram_stars_webhook` | 43 | — |
+| `async def` | `_handle_payment_webhook` | 52 | — |
+| `async def` | `_request_payload` | 117 | — |
+| `def` | `_infer_bot_id` | 136 | — |
+| `def` | `_int_or_none` | 160 | — |
 
 ## `app/api/trial_worksheet.py`
 
@@ -2818,19 +2818,19 @@ self-check готовности offline/online анализа ASTRO AI.
 
 | Тип | Имя | Строка | Назначение |
 |---|---:|---:|---|
-| `class` | `PaymentProviderManager` | 28 | — |
-| `def` | `__init__` | 30 | — |
-| `def` | `_normalize_provider_name` | 43 | — |
-| `def` | `_ensure_provider_allowed` | 47 | — |
-| `def` | `get_provider` | 56 | — |
-| `async def` | `get_provider_for_bot` | 65 | — |
-| `async def` | `get_setting_for_bot` | 71 | — |
-| `def` | `decrypt_setting` | 83 | — |
-| `async def` | `get_provider_settings` | 100 | — |
-| `async def` | `create_payment` | 106 | — |
-| `async def` | `create_payment_for_setting` | 131 | — |
-| `async def` | `_create_payment_with_provider` | 161 | — |
-| `async def` | `persist_payment` | 201 | — |
+| `class` | `PaymentProviderManager` | 29 | — |
+| `def` | `__init__` | 31 | — |
+| `def` | `_normalize_provider_name` | 45 | — |
+| `def` | `_ensure_provider_allowed` | 49 | — |
+| `def` | `get_provider` | 58 | — |
+| `async def` | `get_provider_for_bot` | 67 | — |
+| `async def` | `get_setting_for_bot` | 73 | — |
+| `def` | `decrypt_setting` | 85 | — |
+| `async def` | `get_provider_settings` | 102 | — |
+| `async def` | `create_payment` | 108 | — |
+| `async def` | `create_payment_for_setting` | 133 | — |
+| `async def` | `_create_payment_with_provider` | 163 | — |
+| `async def` | `persist_payment` | 203 | — |
 
 ## `app/services/payments/mock_flow.py`
 
@@ -2860,17 +2860,17 @@ self-check готовности offline/online анализа ASTRO AI.
 
 | Тип | Имя | Строка | Назначение |
 |---|---:|---:|---|
-| `class` | `PaymentSuccessResult` | 30 | — |
-| `class` | `PaymentProcessingResult` | 40 | — |
-| `class` | `PaymentProcessingError` | 51 | — |
-| `class` | `PaymentProcessingService` | 56 | — |
-| `def` | `__init__` | 58 | — |
-| `async def` | `succeed_mock_payment` | 62 | — |
-| `async def` | `succeed_provider_payment` | 90 | — |
-| `async def` | `process_event` | 117 | — |
-| `def` | `_validate_event_against_order` | 200 | — |
-| `async def` | `_log_system_event` | 226 | — |
-| `async def` | `_send_if_enabled` | 255 | — |
+| `class` | `PaymentSuccessResult` | 31 | — |
+| `class` | `PaymentProcessingResult` | 41 | — |
+| `class` | `PaymentProcessingError` | 52 | — |
+| `class` | `PaymentProcessingService` | 57 | — |
+| `def` | `__init__` | 59 | — |
+| `async def` | `succeed_mock_payment` | 63 | — |
+| `async def` | `succeed_provider_payment` | 91 | — |
+| `async def` | `process_event` | 118 | — |
+| `def` | `_validate_event_against_order` | 201 | — |
+| `async def` | `_log_system_event` | 236 | — |
+| `async def` | `_send_if_enabled` | 265 | — |
 
 ## `app/services/payments/prodamus_provider.py`
 
@@ -2951,16 +2951,16 @@ self-check готовности offline/online анализа ASTRO AI.
 
 | Тип | Имя | Строка | Назначение |
 |---|---:|---:|---|
-| `class` | `WebPaymentMethod` | 49 | Способ оплаты и режим, разрешённые для веб-витрины продавца. |
-| `class` | `WebPlaceSelection` | 57 | Указывает, для какого поля требуется уточнить населённый пункт. |
-| `def` | `__init__` | 60 | Сохраняет варианты города для соответствующей строки формы. |
-| `async def` | `available_web_methods` | 66 | Читает включённые для сайта способы отдельно от кассы Telegram. |
-| `async def` | `web_customer` | 108 | Привязывает браузер к отдельному покупателю по хешу случайного cookie. |
-| `async def` | `create_web_order` | 136 | Фиксирует одну анкету и сумму при повторной отправке той же формы. |
-| `async def` | `_create_order_profile` | 205 | Связывает ошибки места и времени с первой или второй анкетой формы. |
-| `def` | `_same_order_profile` | 226 | Сверяет анкету полностью с учётом округления координат при записи. |
-| `async def` | `prepare_web_invoice` | 239 | Под блокировкой заказа возвращает ранее созданный счёт или создаёт один новый. |
-| `async def` | `confirm_simulated_web_payment` | 270 | Имитирует подтверждение только для локального тестового счёта. |
+| `class` | `WebPaymentMethod` | 51 | Способ оплаты и режим, разрешённые для веб-витрины продавца. |
+| `class` | `WebPlaceSelection` | 59 | Указывает, для какого поля требуется уточнить населённый пункт. |
+| `def` | `__init__` | 62 | Сохраняет варианты города для соответствующей строки формы. |
+| `async def` | `available_web_methods` | 68 | Читает включённые для сайта способы отдельно от кассы Telegram. |
+| `async def` | `web_customer` | 114 | Привязывает браузер к отдельному покупателю по хешу случайного cookie. |
+| `async def` | `create_web_order` | 142 | Фиксирует одну анкету и сумму при повторной отправке той же формы. |
+| `async def` | `_create_order_profile` | 211 | Связывает ошибки места и времени с первой или второй анкетой формы. |
+| `def` | `_same_order_profile` | 232 | Сверяет анкету полностью с учётом округления координат при записи. |
+| `async def` | `prepare_web_invoice` | 245 | Под блокировкой заказа возвращает ранее созданный счёт или создаёт один новый. |
+| `async def` | `confirm_simulated_web_payment` | 276 | Имитирует подтверждение только для локального тестового счёта. |
 
 ## `app/services/payments/yookassa_provider.py`
 
@@ -2978,6 +2978,22 @@ self-check готовности offline/online анализа ASTRO AI.
 | `def` | `_money` | 258 | — |
 | `def` | `_int_or_none` | 263 | — |
 | `def` | `_decimal_or_none` | 271 | — |
+
+## `app/services/payments/yoomoney.py`
+
+Перевод из кошелька ЮMoney на кошелёк продавца через форму Quickpay.
+
+| Тип | Имя | Строка | Назначение |
+|---|---:|---:|---|
+| `def` | `wallet_issue` | 24 | Объясняет причину недоступности перевода без раскрытия реквизитов. |
+| `def` | `receiver_tag` | 42 | Отличает кошельки без записи номера получателя в данные заказа. |
+| `def` | `wallet_form` | 47 | Формирует поля только для оплачиваемого заказа владельца в текущем кошельке. |
+| `def` | `_rubles` | 73 | Принимает положительную конечную сумму в рублях с точностью до копейки. |
+| `class` | `YooMoneyProvider` | 80 | Создаёт метку формы и принимает только подписанные уведомления о зачислении. |
+| `async def` | `create_payment` | 85 | Выдаёт непрогнозируемую метку без персональных данных для одного веб-заказа. |
+| `async def` | `verify_webhook_signature` | 109 | Проверяет sign по канонической строке параметров ЮMoney, включая новые поля. |
+| `async def` | `parse_webhook` | 128 | Сверяет вид перевода, валюту и списанную сумму. Не сохраняет данные отправителя. |
+| `async def` | `refund_payment` | 168 | Возврат перевода в личный кошелёк требует отдельной сверки. |
 
 ## `app/services/pdf/__init__.py`
 

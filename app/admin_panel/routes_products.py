@@ -56,6 +56,7 @@ from app.services.ai.mock_provider import PRODUCT_TITLES
 from app.services.payments.cryptopay import CRYPTO_PAY_PROVIDERS, CryptoPayProvider
 from app.services.payments.manager import PaymentProviderManager
 from app.services.payments.yookassa_provider import YooKassaProvider, yookassa_remote_enabled
+from app.services.payments.yoomoney import YOOMONEY, wallet_issue
 from app.services.reports.catalog import REPORT_EDITIONS
 
 router = APIRouter()
@@ -298,6 +299,8 @@ async def payment_setting_test_page(
     setting = await session.get(BotPaymentSetting, setting_id)
     if setting is None:
         raise HTTPException(status_code=404, detail="Payment setting not found")
+    if setting.provider == YOOMONEY:
+        raise HTTPException(403, "Прямой перевод ЮMoney не поддерживает тестовые заказы.")
     if setting.provider == "crypto_pay":
         raise HTTPException(403, "Для тестового счёта выбери Crypto Pay Testnet.")
     if setting.provider == "yookassa" and decrypt_json(setting.settings_encrypted).get("test_mode", True) is not True:
@@ -332,6 +335,8 @@ async def payment_setting_test_create(
     setting = await session.get(BotPaymentSetting, setting_id)
     if setting is None:
         raise HTTPException(status_code=404, detail="Payment setting not found")
+    if setting.provider == YOOMONEY:
+        raise HTTPException(403, "Прямой перевод ЮMoney не поддерживает тестовые заказы.")
     if setting.provider == "crypto_pay":
         raise HTTPException(403, "Для тестового счёта выбери Crypto Pay Testnet.")
     if setting.provider == "yookassa" and decrypt_json(setting.settings_encrypted).get("test_mode", True) is not True:
@@ -430,6 +435,11 @@ async def payment_setting_check(
     decrypted = decrypt_json(setting.settings_encrypted)
     issues = []
     check_result = "базовая проверка пройдена"
+    if setting.provider == YOOMONEY:
+        issue = wallet_issue(PaymentProviderManager(session).decrypt_setting(setting))
+        if issue:
+            issues.append(issue)
+        check_result = "Параметры ЮMoney заполнены. Перевод и доставка уведомлений не проверялись."
     if setting.provider == "yookassa":
         test_mode = bool(decrypted.get("test_mode", True))
         if not decrypted.get("shop_id"):
@@ -461,7 +471,7 @@ async def payment_setting_check(
                     await provider.check_connection(decrypted)
                 except ValueError as exc:
                     issues.append(str(exc))
-    if not setting.webhook_secret_encrypted and setting.provider not in {"telegram_stars", "yookassa", *CRYPTO_PAY_PROVIDERS}:
+    if not setting.webhook_secret_encrypted and setting.provider not in {"telegram_stars", "yookassa", YOOMONEY, *CRYPTO_PAY_PROVIDERS}:
         issues.append("webhook_secret не заполнен")
     await log_admin_action(
         session,

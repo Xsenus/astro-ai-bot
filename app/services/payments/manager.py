@@ -23,6 +23,7 @@ from app.services.payments.mock_provider import MockPaymentProvider
 from app.services.payments.prodamus_provider import ProdamusProvider
 from app.services.payments.telegram_stars_provider import TelegramStarsProvider
 from app.services.payments.yookassa_provider import YooKassaProvider
+from app.services.payments.yoomoney import YOOMONEY, YooMoneyProvider
 
 
 class PaymentProviderManager:
@@ -34,6 +35,7 @@ class PaymentProviderManager:
         self.providers: dict[str, PaymentProvider] = {
             "mock": MockPaymentProvider(),
             "yookassa": YooKassaProvider(),
+            YOOMONEY: YooMoneyProvider(),
             "prodamus": ProdamusProvider(),
             "telegram_stars": TelegramStarsProvider(),
             "crypto_pay": CryptoPayProvider(),

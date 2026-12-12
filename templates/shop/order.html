@@ -218,7 +218,17 @@
     <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ order.id }}">Обновить статус</a>
     {% endif %}
   {% elif payment %}
-    {% if pay_url %}
+    {% if direct_form %}
+      <p>Перевод из кошелька ЮMoney. После оплаты вернись сюда за PDF. Если деньги уже списаны, просто обнови статус.</p>
+      <form action="https://yoomoney.ru/quickpay/confirm" method="post" accept-charset="UTF-8">
+        {% for key, value in direct_form.items() %}
+          <input type="hidden" name="{{ key }}" value="{{ value }}">
+        {% endfor %}
+        <button class="primary action">Оплатить {{ order.amount|rubles }} ₽ через ЮMoney</button>
+      </form>
+    {% elif payment.provider == "yoomoney" and not error %}
+      <p>Этот счёт ЮMoney больше недоступен. Если деньги уже списаны, обратись в поддержку с номером заказа.</p>
+    {% elif pay_url %}
       <a class="primary action" href="{{ pay_url }}" rel="noreferrer">Перейти к оплате</a>
     {% endif %}
     <form method="post" action="/shop/{{ bot.id }}/orders/{{ order.id }}/confirm">

@@ -50,7 +50,7 @@
     <input type="hidden" name="bot_id" value="{{ selected_bot.id }}">
     <input type="hidden" name="provider" value="{{ provider }}">
 
-    {% if provider not in ("crypto_pay", "crypto_pay_testnet") %}
+    {% if provider not in ("crypto_pay", "crypto_pay_testnet", "yoomoney") %}
       <label class="payment-default"><input type="checkbox" name="is_active" value="true" {% if editor.is_active %}checked{% endif %}> Провайдер бота по умолчанию</label>
     {% endif %}
 
@@ -131,11 +131,22 @@
       </label>
     {% endif %}
 
-    {% if provider in ("yookassa", "crypto_pay", "crypto_pay_testnet") %}
+    {% if provider == "yoomoney" %}
+      <p>Покупатель переводит рубли из своего кошелька ЮMoney на твой. Работает только на внешней витрине. Номер получателя виден покупателю.</p>
+      <label class="payment-field">Номер кошелька ЮMoney
+        <input type="password" name="receiver" inputmode="numeric" autocomplete="new-password"
+               placeholder="{{ 'Сохранён. Заполни для замены' if editor.has_receiver else 'Начинается с 4100' }}">
+      </label>
+      <p>В настройках HTTP-уведомлений ЮMoney укажи адрес <code>{{ settings.payment_webhook_base_url }}/webhooks/payments/yoomoney/{{ selected_bot.id }}</code> и включи уведомления. У кошелька один адрес для всех переводов.</p>
+      <p>Скопируй секрет уведомлений этого кошелька в поле ниже. При смене кошелька введи новый секрет. Перед заменой проверь незавершённые заказы.</p>
+      <p>Все переводы реальные. Чек НПД и возврат продавец оформляет отдельно.</p>
+    {% endif %}
+
+    {% if provider in ("yookassa", "crypto_pay", "crypto_pay_testnet", "yoomoney") %}
       <label><input type="checkbox" name="web_checkout_enabled" value="true" {% if editor.web_checkout_enabled %}checked{% endif %}> Предлагать на внешней витрине</label>
     {% endif %}
 
-    {% if provider in ("yookassa", "prodamus", "mock") %}
+    {% if provider in ("yookassa", "prodamus", "mock", "yoomoney") %}
       <label class="payment-field">Секрет уведомлений
         <input type="password" name="webhook_secret" autocomplete="new-password"
                placeholder="{{ 'Сохранён. Заполни для замены' if editor.has_webhook_secret else 'Не задан' }}">
@@ -166,7 +177,7 @@
         <td>
           <div class="actions">
             <a class="btn secondary btn-small" href="/admin/payment-settings?bot_id={{ row.bot_id }}&amp;provider={{ row.provider }}#configure">Изменить</a>
-            {% if row.provider != "crypto_pay" %}<a class="btn secondary btn-small" href="/admin/payment-settings/{{ row.id }}/test">Тестовый заказ</a>{% endif %}
+            {% if row.provider not in ("crypto_pay", "yoomoney") %}<a class="btn secondary btn-small" href="/admin/payment-settings/{{ row.id }}/test">Тестовый заказ</a>{% endif %}
             <form method="post" action="/admin/payment-settings/{{ row.id }}/check">
               <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
               <button class="btn secondary btn-small" type="submit">Проверить настройки</button>

@@ -24,6 +24,8 @@
 - HTTPS is required for production webhook URLs.
 - Telegram webhook secrets are required for webhook mode.
 - Payment webhook signatures/secrets must be verified.
+- For direct YooMoney payments, verify the HMAC-SHA256 `sign` on all form fields except the signature. Reject duplicate keys, test events, unaccepted transfers, mismatched recipients, labels and amounts. The price matches `withdraw_amount` in RUB. The credited `amount` can be lower due to commission. A browser redirect never marks an order paid.
+- Each YooMoney wallet accepts a single notification URL. Keep the HTTP notification secret encrypted. The buyer can see the receiver number on the form. Do not log incoming form bodies or store sender details. Reconcile additional transfers for an already settled label manually.
 - Live Telegram, live payments, and live AI calls are disabled by default.
 - `STAGING_SMOKE_ENABLED` must stay false in production.
 

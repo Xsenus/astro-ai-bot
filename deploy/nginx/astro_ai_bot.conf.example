@@ -71,7 +71,7 @@ map "$request_method:$uri" $astro_public_route {
     ~^(GET|HEAD):/report-assets/covers/(all-covers\.jpg|(orbit|eclipse|atlas|nebula|lunar|comet|dawn|mars|binary|blueprint|zodiac|ocean|saturn|orion|corona|galaxy|jupiter|pleiades|cassiopeia|neptune)\.webp)$ 1;
 
     ~^POST:/telegram/webhook/[0-9]+$ 1;
-    ~^POST:/webhooks/payments/(yookassa|prodamus|crypto_pay|crypto_pay_testnet)/[0-9]+$ 1;
+    ~^POST:/webhooks/payments/(yookassa|yoomoney|prodamus|crypto_pay|crypto_pay_testnet)/[0-9]+$ 1;
 }
 
 server {

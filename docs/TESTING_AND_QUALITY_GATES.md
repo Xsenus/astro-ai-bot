@@ -8,6 +8,7 @@
 
 | Что проверяем | Команда |
 | --- | --- |
+| ЮMoney напрямую, подпись, смена кошелька, повтор уведомления и доступ к PDF | `python -m pytest -q tests/test_yoomoney_direct.py` |
 | Условия, возврат Stars и повтор доставки | `python -m pytest -q tests/test_checkout_terms.py tests/test_stars_refunds.py tests/test_telegram_pdf_retry.py` |
 | Пробы в чате и сохранение | `python -m pytest -q tests/test_report_trials_telegram.py tests/test_saved_report_trials.py` |
 | Mini App | `python -m pytest -q tests/test_miniapp_checkout.py tests/test_client_and_scenarios.py` и в Bash `cat templates/miniapp/miniapp.js templates/miniapp/features/*.js \| node --check` |

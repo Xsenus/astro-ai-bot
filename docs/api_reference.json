@@ -1075,63 +1075,63 @@
       "function": "shop_order",
       "method": "GET",
       "path": "/{bot_id:int}/orders/{order_id:int}",
-      "line": 90
+      "line": 91
     },
     {
       "file": "app/api/routes/web_shop_orders.py",
       "function": "shop_save_aspect_note",
       "method": "POST",
       "path": "/{bot_id:int}/orders/{order_id:int}/aspect-notes/{aspect_key}",
-      "line": 209
+      "line": 221
     },
     {
       "file": "app/api/routes/web_shop_orders.py",
       "function": "shop_export_chart_observations",
       "method": "GET",
       "path": "/{bot_id:int}/orders/{order_id:int}/chart-observations.txt",
-      "line": 197
+      "line": 209
     },
     {
       "file": "app/api/routes/web_shop_orders.py",
       "function": "shop_confirm",
       "method": "POST",
       "path": "/{bot_id:int}/orders/{order_id:int}/confirm",
-      "line": 285
+      "line": 297
     },
     {
       "file": "app/api/routes/web_shop_orders.py",
       "function": "shop_save_first_step_feedback",
       "method": "POST",
       "path": "/{bot_id:int}/orders/{order_id:int}/first-step",
-      "line": 173
+      "line": 185
     },
     {
       "file": "app/api/routes/web_shop_orders.py",
       "function": "shop_pay",
       "method": "POST",
       "path": "/{bot_id:int}/orders/{order_id:int}/pay",
-      "line": 253
+      "line": 265
     },
     {
       "file": "app/api/routes/web_shop_orders.py",
       "function": "shop_download",
       "method": "GET",
       "path": "/{bot_id:int}/orders/{order_id:int}/pdf",
-      "line": 337
+      "line": 352
     },
     {
       "file": "app/api/routes/web_shop_orders.py",
       "function": "shop_report_positions",
       "method": "GET",
       "path": "/{bot_id:int}/orders/{order_id:int}/positions.csv",
-      "line": 351
+      "line": 366
     },
     {
       "file": "app/api/routes/web_shop_orders.py",
       "function": "shop_solar_calendar",
       "method": "GET",
       "path": "/{bot_id:int}/orders/{order_id:int}/solar-calendar.ics",
-      "line": 364
+      "line": 379
     },
     {
       "file": "app/api/routes/web_shop_practice.py",
@@ -1229,21 +1229,21 @@
       "function": "payment_webhook_without_bot",
       "method": "POST",
       "path": "/payments/{provider}",
-      "line": 25
+      "line": 26
     },
     {
       "file": "app/api/routes/webhooks.py",
       "function": "payment_webhook",
       "method": "POST",
       "path": "/payments/{provider}/{bot_id}",
-      "line": 35
+      "line": 36
     },
     {
       "file": "app/api/routes/webhooks.py",
       "function": "telegram_stars_webhook",
       "method": "POST",
       "path": "/telegram-stars",
-      "line": 42
+      "line": 43
     },
     {
       "file": "app/admin_panel/routes_dashboard.py",
@@ -1383,77 +1383,77 @@
       "function": "payment_settings_page",
       "method": "GET",
       "path": "/payment-settings",
-      "line": 200
+      "line": 201
     },
     {
       "file": "app/admin_panel/routes_products.py",
       "function": "payment_settings_upsert",
       "method": "POST",
       "path": "/payment-settings",
-      "line": 250
+      "line": 251
     },
     {
       "file": "app/admin_panel/routes_products.py",
       "function": "payment_setting_check",
       "method": "POST",
       "path": "/payment-settings/{setting_id}/check",
-      "line": 418
+      "line": 423
     },
     {
       "file": "app/admin_panel/routes_products.py",
       "function": "payment_setting_test_page",
       "method": "GET",
       "path": "/payment-settings/{setting_id}/test",
-      "line": 291
+      "line": 292
     },
     {
       "file": "app/admin_panel/routes_products.py",
       "function": "payment_setting_test_create",
       "method": "POST",
       "path": "/payment-settings/{setting_id}/test",
-      "line": 321
+      "line": 324
     },
     {
       "file": "app/admin_panel/routes_products.py",
       "function": "products_page",
       "method": "GET",
       "path": "/products",
-      "line": 65
+      "line": 66
     },
     {
       "file": "app/admin_panel/routes_products.py",
       "function": "create_product_from_form",
       "method": "POST",
       "path": "/products",
-      "line": 139
+      "line": 140
     },
     {
       "file": "app/admin_panel/routes_products.py",
       "function": "update_product_from_form",
       "method": "POST",
       "path": "/products/{product_id}",
-      "line": 165
+      "line": 166
     },
     {
       "file": "app/admin_panel/routes_products.py",
       "function": "product_edit_page",
       "method": "GET",
       "path": "/products/{product_id}/edit",
-      "line": 128
+      "line": 129
     },
     {
       "file": "app/admin_panel/routes_products.py",
       "function": "report_catalog_page",
       "method": "GET",
       "path": "/report-catalog",
-      "line": 76
+      "line": 77
     },
     {
       "file": "app/admin_panel/routes_products.py",
       "function": "report_engagement_page",
       "method": "GET",
       "path": "/report-engagement",
-      "line": 95
+      "line": 96
     },
     {
       "file": "app/admin_panel/routes_prompts.py",

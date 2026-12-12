@@ -11,9 +11,9 @@ python scripts/build_test_coverage_matrix.py
 ## Summary
 
 ```text
-source modules:      313
-test files:          95
-direct evidence:     310
+source modules:      314
+test files:          96
+direct evidence:     311
 domain evidence:     3
 global gate only:    0
 unmapped:            0
@@ -248,6 +248,7 @@ unmapped:            0
 | `app/services/payments/telegram_stars_provider.py` | `services/payments` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/services/payments/web_checkout.py` | `services/payments` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_client_and_scenarios.py`, `tests/test_finance_measurements.py` |
 | `app/services/payments/yookassa_provider.py` | `services/payments` | `direct` | `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py` |
+| `app/services/payments/yoomoney.py` | `services/payments` | `direct` | `tests/test_stage7_staging_validation.py`, `tests/test_web_shop.py`, `tests/test_yoomoney_direct.py` |
 | `app/services/pdf/__init__.py` | `services/pdf` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/services/pdf/generator.py` | `services/pdf` | `direct` | `tests/test_generated_document_contracts.py`, `tests/test_local_ephemeris.py`, `tests/test_mini_practice.py`, `tests/test_miniapp_checkout.py` |
 | `app/services/prompts/__init__.py` | `services/prompts` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |

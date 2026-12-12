@@ -36,6 +36,7 @@ from app.services.payments.checkout_terms import (
 from app.services.payments.cryptopay import CryptoPayProvider
 from app.services.payments.manager import PaymentProviderManager
 from app.services.payments.processing import PaymentProcessingError, PaymentProcessingService
+from app.services.payments.yoomoney import YOOMONEY, wallet_form
 from app.services.payments.web_checkout import (
     available_web_methods,
     confirm_simulated_web_payment,
@@ -131,6 +132,16 @@ async def _render_order(
     if pay_url and urlsplit(pay_url).scheme != "https":
         pay_url = None
     current_terms = purchase_terms_url(bot.terms_url)
+    direct_form = None
+    if payment and payment.provider == YOOMONEY and payment.status == "pending":
+        if current_terms and order.terms_accepted_at and order.terms_accepted_url == current_terms:
+            _, _, config = await PaymentProviderManager(session).get_provider_settings(bot_id=bot.id, provider=YOOMONEY)
+            direct_form = wallet_form(
+                order, payment, config, f"{settings.base_url}{_order_path(order)}?from=yoomoney",
+            )
+            if direct_form and request.query_params.get("from") == YOOMONEY:
+                direct_form = None
+                error = "Ждём подтверждения ЮMoney. Если деньги списаны, не плати повторно. Обнови статус чуть позже."
     terms_changed = payment is None and order.status == "awaiting_payment" and (
         (current_terms and (order.terms_accepted_url != current_terms or not order.terms_accepted_at))
         or (not current_terms and purchase_terms_required(bot.terms_url, live_payment=order.web_payment_test is False))
@@ -151,6 +162,7 @@ async def _render_order(
                           if any(aspect["key"] == aspect_key for aspect in chart["aspects"])), None) if aspect_key else None
     return _render(
         request, "order.html", bot, token, order=order, payment=payment, pay_url=pay_url,
+        direct_form=direct_form,
         simulated=simulated, report=ready, report_action=report_action, error=error, status=status, terms_changed=terms_changed,
         practice_summary=summary, pdf_available=pdf_available,
         first_step_feedback=await first_step_feedback(session, ready, order) if ready else None,
@@ -305,6 +317,9 @@ async def shop_confirm(
                 await reports.restore_paid_pdf(order_id=order.id, bot_id=bot.id, user_id=order.user_id)
             else:
                 await reports.finish_paid_report(order_id=order.id, bot_id=bot.id, user_id=order.user_id, buyer_retry=True)
+        elif payment.provider == YOOMONEY:
+            if payment.status == "pending":
+                return RedirectResponse(f"{order_path}?from=yoomoney", status_code=303, headers=PRIVATE_HEADERS)
         elif (payment.raw_payload or {}).get("simulation"):
             await confirm_simulated_web_payment(session, order, payment)
         elif payment.status in {"pending", "succeeded"}:

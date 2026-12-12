@@ -168,6 +168,10 @@ def test_nginx_config_contains_required_proxy_settings():
         assert expected in text
     assert "listen 8443" not in text
     assert "$proxy_add_x_forwarded_for" not in text
+    rule = next(line.split()[0][1:] for line in text.splitlines() if ":/webhooks/payments/" in line)
+    assert re.fullmatch(rule, "POST:/webhooks/payments/yoomoney/1")
+    assert not re.fullmatch(rule, "GET:/webhooks/payments/yoomoney/1")
+    assert not re.fullmatch(rule, "POST:/webhooks/payments/yoomoney")
 
 
 def test_nginx_proxy_allows_published_cover_images():

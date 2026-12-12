@@ -13,12 +13,14 @@ from app.services.payments.checkout_terms import purchase_terms_required, purcha
 from app.services.payments.stars_checkout import STARS, available_star_prices, stars_prices
 from app.services.payments.web_checkout import METHODS, available_web_methods
 from app.services.payments.yookassa_provider import yookassa_remote_enabled
+from app.services.payments.yoomoney import YOOMONEY, wallet_issue
 from app.services.reports.catalog import REPORT_EDITIONS
 
 PROVIDER_TITLES = {
     "mock": "Имитация оплаты",
     "telegram_stars": "Telegram Stars",
     "yookassa": "ЮKassa",
+    YOOMONEY: "ЮMoney напрямую",
     "prodamus": "Prodamus",
     "crypto_pay": "Crypto Pay",
     "crypto_pay_testnet": "Crypto Pay Testnet",
@@ -51,6 +53,7 @@ def payment_editor(setting: BotPaymentSetting | None) -> dict:
         **fields,
         "is_active": bool(setting and setting.is_active),
         "has_secret": bool(config.get("secret_key")),
+        "has_receiver": bool(config.get("receiver")),
         "has_payload_secret": bool(config.get("payload_secret")),
         "has_webhook_secret": bool(setting and setting.webhook_secret_encrypted),
         "prices_xtr": stars_prices(config),
@@ -128,6 +131,11 @@ async def payment_availability(
             hint = f"Выбери способ «{label}» в настройках ЮKassa."
         elif provider == "yookassa" and (not config.get("shop_id") or not config.get("secret_key")):
             hint = "Добавь ID и ключ магазина ЮKassa."
+        elif provider == YOOMONEY:
+            has_secret = any(row.webhook_secret_encrypted for row in stored if row.provider == provider)
+            hint = wallet_issue({**config, "webhook_secret": has_secret}) or (
+                "Опубликуй HTTPS-адрес условий покупки в настройках бота."
+            )
         elif not config.get("secret_key"):
             hint = "Добавь ключ приложения Crypto Pay для этой сети."
         elif settings.allow_live_payment_calls and not config.get("test_mode", provider == "crypto_pay_testnet") and not valid_terms:
