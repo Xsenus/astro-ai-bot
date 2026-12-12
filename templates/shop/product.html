@@ -10,6 +10,7 @@
     <h1>{{ product.title }}</h1>
     <p>{{ edition.promise }}</p>
     <p class="price">{{ product.price|rubles }} ₽</p>
+    {% if not methods %}<p class="notice">Оплата на сайте пока недоступна. Для просмотра примера заполнять анкету не нужно.</p>{% endif %}
     <h2>Что внутри</h2>
     <ul class="sections">{% for section in edition.sections %}<li>{{ section }}</li>{% endfor %}</ul>
     <p>{{ edition.result }}</p>

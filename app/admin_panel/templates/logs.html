@@ -1,8 +1,8 @@
 {% extends "layout.html" %}
-{% block title %}Admin logs{% endblock %}
+{% block title %}Журнал действий{% endblock %}
 {% block content %}
 <form method="get" class="card toolbar"><div><label>Bot</label><select name="bot_id"><option value="0">Все</option>{% for bot in bots %}<option value="{{ bot.id }}" {% if bot_id==bot.id %}selected{% endif %}>{{ bot.name }}</option>{% endfor %}</select></div><div><label>Action</label><select name="action"><option value="">Все</option>{% for item in actions %}<option value="{{ item }}" {% if action==item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></div><button class="btn">Фильтр</button></form>
 <table class="section"><tr><th>ID</th><th>Date</th><th>Bot</th><th>Admin</th><th>Action</th><th>Entity</th><th>Payload</th></tr>
-{% for log in logs %}<tr><td>{{ log.id }}</td><td>{{ log.created_at }}</td><td>{% if log.bot_id %}{{ bot_map.get(log.bot_id).name if bot_map.get(log.bot_id) else log.bot_id }}{% else %}—{% endif %}</td><td>{{ log.admin_username or '—' }}</td><td><span class="badge">{{ log.action }}</span></td><td>{{ log.entity_type or '—' }} #{{ log.entity_id or '—' }}</td><td><code>{{ log.payload or {} }}</code></td></tr>{% else %}<tr><td colspan="7">Логов пока нет.</td></tr>{% endfor %}
+{% for log in logs %}<tr><td>{{ log.id }}</td><td>{{ log.created_at }}</td><td>{% if log.bot_id %}{{ bot_map.get(log.bot_id).name if bot_map.get(log.bot_id) else log.bot_id }}{% else %}—{% endif %}</td><td>{{ log.admin_username or '—' }}</td><td><span class="badge">{{ log.action }}</span></td><td>{% if log.action == 'request_erasure' and log.entity_type == 'user' %}<a href="/admin/users/{{ log.entity_id }}">Анкета №{{ log.entity_id }}</a>{% if log.payload and log.payload.get('anonymized') %} · Обезличена{% else %} · На проверке{% endif %}{% else %}{{ log.entity_type or '—' }} #{{ log.entity_id or '—' }}{% endif %}</td><td><code>{{ log.payload or {} }}</code></td></tr>{% else %}<tr><td colspan="7">Логов пока нет.</td></tr>{% endfor %}
 </table>
 {% endblock %}

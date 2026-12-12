@@ -115,7 +115,7 @@ async def shop_catalog(request: Request, bot: Bot = Depends(shop_bot), session: 
         request, "catalog.html", bot, token, products=products, orders=orders, editions=REPORT_EDITIONS,
         comparison=_comparison_pair(products, left, right), comparison_open=left is not None or right is not None,
         practice_queue=await _shop_practice_queue(session, orders, bot_id=bot.id, user_id=customer.id) if customer else [],
-        trials=trials, more_trials=more_trials,
+        trials=trials, more_trials=more_trials, checkout_available=bool(await available_web_methods(session, bot.id)),
     )
 
 

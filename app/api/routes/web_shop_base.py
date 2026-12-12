@@ -165,6 +165,7 @@ def _render(request: Request, name: str, bot: Bot, token: str, *, status: int = 
         context={
             "bot": bot, "csrf": _csrf(token, bot.id), "method_names": METHODS,
             "checkout_terms": purchase_terms_url(bot.terms_url),
+            "privacy_link": purchase_terms_url(bot.privacy_url), "help_link": purchase_terms_url(bot.support_url),
             "ephemeris_enabled": settings.astro_ephemeris_enabled,
             **context,
         },

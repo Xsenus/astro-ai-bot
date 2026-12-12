@@ -32,6 +32,7 @@ from app.config import settings
 from app.models.saved_report_trial import SavedReportTrial
 from app.repositories.birth_profiles import BirthProfileRepository
 from app.repositories.users import UserRepository
+from app.services.payments.checkout_terms import purchase_terms_url
 from app.services.reports.trial_focus import trial_focus_label
 from app.services.reports.mini_practice import MINI_WEEK_START_PREFIX
 from app.services.reports.practice_links import (
@@ -177,11 +178,13 @@ async def start(message: Message, state: FSMContext, bot_id: int, session: Async
         InlineKeyboardButton(text="📖 Примеры PDF", callback_data="report_samples"),
         InlineKeyboardButton(text=BTN_SKY, callback_data=SKY_NOW_ACTION),
     ])
+    if privacy := purchase_terms_url(getattr(bot, "privacy_url", None)):
+        rows.append([InlineKeyboardButton(text="Как используются данные", url=privacy)])
     url = settings.miniapp_public_url.rstrip("/")
     endpoint = urlsplit(url)
     allowed_schemes = {"https", "http"} if settings.telegram_api_test_environment else {"https"}
     if endpoint.scheme in allowed_schemes and endpoint.hostname and getattr(message.chat, "type", "") == "private":
-        rows.insert(0, [InlineKeyboardButton(text="✨ Открыть Astro AI", web_app=WebAppInfo(url=f"{url}/miniapp/{bot_id}"))])
+        rows.insert(0, [InlineKeyboardButton(text="✨ Моя карта", web_app=WebAppInfo(url=f"{url}/miniapp/{bot_id}"))])
     if not user.is_anonymized and await BirthProfileRepository(session).get_latest_for_user(bot_id=bot_id, user_id=user.id):
         await send_returning_welcome(message, session, bot_id, user.id, rows)
         return

@@ -11,6 +11,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message, User, WebAppInfo
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.bot.customer_help import customer_help
 from app.bot.handlers.common import is_profile_reply, is_shared_chat
 from app.bot.handlers.mini_practice import mini_practice_button
 from app.bot.handlers.report_trials import send_trial_on_new_profile
@@ -79,6 +80,13 @@ async def start_profile_collection(
 
 async def birth_name(message: Message, state: FSMContext):
     """Русский комментарий: функция `birth_name` в `app/bot/handlers/profile.py`; объясняет назначение блока, его безопасную роль и проверяемое поведение MVP."""
+    text = (message.text or "").strip()
+    if reply := customer_help(text):
+        await message.answer(f"{reply}\n\nЧтобы продолжить анкету, напиши имя или псевдоним.", parse_mode=None)
+        return
+    if "?" in text or re.match(r"^\d{1,4}[./-]\d", text):
+        await message.answer("Сначала укажи имя или псевдоним. Дату я спрошу на следующем шаге. Помощь — /support.")
+        return
     try:
         name = validate_name(message.text or "")
     except ValidationError as exc:

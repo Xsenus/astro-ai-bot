@@ -30,10 +30,10 @@ routes: 236
 | `GET` | `/assets/{filename}` | `miniapp_asset` | `app/api/routes/miniapp_catalog.py:95` |
 | `GET` | `/{bot_id:int}` | `miniapp_page` | `app/api/routes/miniapp_catalog.py:109` |
 | `GET` | `/{bot_id:int}/catalog` | `miniapp_catalog` | `app/api/routes/miniapp_catalog.py:121` |
-| `GET` | `/{bot_id:int}/sky` | `miniapp_sky` | `app/api/routes/miniapp_catalog.py:177` |
-| `GET` | `/{bot_id:int}/sky/moon` | `miniapp_moon_calendar` | `app/api/routes/miniapp_catalog.py:236` |
-| `GET` | `/{bot_id:int}/sky/stations` | `miniapp_planet_stations` | `app/api/routes/miniapp_catalog.py:270` |
-| `GET` | `/{bot_id:int}/sky/year` | `miniapp_sky_year` | `app/api/routes/miniapp_catalog.py:291` |
+| `GET` | `/{bot_id:int}/sky` | `miniapp_sky` | `app/api/routes/miniapp_catalog.py:178` |
+| `GET` | `/{bot_id:int}/sky/moon` | `miniapp_moon_calendar` | `app/api/routes/miniapp_catalog.py:237` |
+| `GET` | `/{bot_id:int}/sky/stations` | `miniapp_planet_stations` | `app/api/routes/miniapp_catalog.py:271` |
+| `GET` | `/{bot_id:int}/sky/year` | `miniapp_sky_year` | `app/api/routes/miniapp_catalog.py:292` |
 | `POST` | `/{bot_id:int}/checkout/{product_id}` | `miniapp_checkout` | `app/api/routes/miniapp_checkout.py:98` |
 | `POST` | `/{bot_id:int}/profile` | `miniapp_profile` | `app/api/routes/miniapp_checkout.py:42` |
 | `GET` | `/{bot_id:int}/reports/{report_id}` | `miniapp_download` | `app/api/routes/miniapp_checkout.py:142` |

@@ -544,7 +544,7 @@ async def test_support_handlers_and_local_fallback(session, seeded_bot):
 
 
 async def test_order_link_question_opens_buyer_history_instead_of_restore_runbook(monkeypatch):
-    """Проверяет личную историю заказов, ответ в группе и отсылку к техдиагностике."""
+    """Проверяет личную историю заказов, ответ в группе и защиту от выдачи внутренних инструкций."""
     monkeypatch.setattr(settings, "miniapp_public_url", "https://miniapp.example")
     buyer = FakeMessage("Как восстановить ссылку на мой заказ?")
     buyer.chat = SimpleNamespace(type="private")
@@ -567,5 +567,78 @@ async def test_order_link_question_opens_buyer_history_instead_of_restore_runboo
 
     technical = FakeMessage("docker compose build ошибка зависимости")
     await support_handlers.local_intent_fallback(technical, bot_id=7)
-    assert "docker compose build" in technical.answers[-1][0].lower()
-    assert not technical.answers[-1][1]
+    assert "docker compose build" not in technical.answers[-1][0].lower()
+    assert "/support" in technical.answers[-1][0]
+
+
+async def test_private_erasure_request_has_one_owner_and_one_record(session, seeded_bot):
+    """Проверяет закрытый чат, подтверждение владельцем и дедупликацию обращений."""
+    from app.models.admin_log import AdminLog
+
+    account = (await _user_profile_order_payment(session, seeded_bot)).user
+    message = FakeMessage("/delete_my_data")
+    message.chat = SimpleNamespace(type="supergroup")
+    await support_handlers.delete_my_data(message, seeded_bot, session)
+    assert "личный чат" in message.answers[-1][0] and "950001" not in message.answers[-1][0]
+    message.chat.type = "private"
+    await support_handlers.delete_my_data(message, seeded_bot, session)
+    text, extra = message.answers[-1]
+    assert "зарегистрирован" not in text and "MVP" not in text
+    button = extra["reply_markup"].inline_keyboard[0][0]
+    assert button.callback_data == f"erase_request:{account.id}"
+    query = select(AdminLog).where(AdminLog.action == "request_erasure")
+    other = FakeCallback(button.callback_data, message, telegram_id=950099)
+    await support_handlers.confirm_erasure(other, session, seeded_bot.id)
+    own = FakeCallback(button.callback_data, message)
+    message.chat.type = "group"
+    await support_handlers.confirm_erasure(own, session, seeded_bot.id)
+    assert await session.scalar(query) is None
+    message.chat.type = "private"
+    for _ in range(2):
+        await support_handlers.confirm_erasure(own, session, seeded_bot.id)
+    ticket = (await session.scalars(query)).one()
+    assert ticket.entity_id == str(account.id) and ticket.bot_id == seeded_bot.id
+    assert not ticket.payload and account.telegram_id == 950001
+
+
+async def test_help_without_unsafe_urls(seeded_bot):
+    """Проверяет кнопки поддержки, подсказки и фильтрацию плохих адресов."""
+    seeded_bot.support_url = "javascript:alert(1)"
+    seeded_bot.privacy_url = "https://example.org/privacy"
+    message = FakeMessage("/support")
+    await support_handlers.support(message, seeded_bot)
+    text, extra = message.answers[-1]
+    assert "javascript" not in text and "MVP" not in text and "/paysupport" in text
+    assert text.splitlines()[0] == "Чем помочь?"
+    rows = extra["reply_markup"].inline_keyboard
+    assert [b.url for row in rows for b in row if b.url] == [seeded_bot.privacy_url]
+
+
+@pytest.mark.parametrize(("question", "answer"), [
+    ("Что вы делаете с моими данными?", "/terms"), ("Я не знаю время рождения", "не знаю"),
+    ("Мой город не находится", "название"), ("Списали два раза", "/paysupport"),
+    ("Оплатил, а отчёт не пришёл", "/my_reports"), ("Как оплатить Юмани?", "звёздами"),
+    ("Не могу скачать пдф", "/my_reports"), ("Покажите примеры", "/samples"),
+    ("Дайте контакт оператора", "/support"), ("Как исправить дату?", "/profile"),
+    ("Удалите мои данные", "/delete_my_data"), ("12.12.1986", "/profile"),
+    ("Можете спрогнозировать доход?", "не предсказывает"),
+])
+async def test_customer_answers_have_clear_next_step(question, answer, monkeypatch):
+    """Не показывает внутренние инструкции и даёт покупателю подходящий следующий шаг."""
+    monkeypatch.setattr(settings, "astro_ephemeris_enabled", True)
+    msg = FakeMessage(question)
+    await support_handlers.local_intent_fallback(msg, bot_id=1)
+    assert answer in msg.answers[-1][0]
+    assert not any(word in msg.answers[-1][0] for word in ("MVP", "fail-closed", "mock", "quality gate"))
+
+
+async def test_question_or_date_is_not_recorded_as_profile_name():
+    """Оставляет шаг имени открытым при вопросе о покупке и вводе даты вместо имени."""
+    state = FSMContext(storage=MemoryStorage(), key=StorageKey(bot_id=2, chat_id=51, user_id=51))
+    await profile_handlers.start_profile_collection(FakeMessage("/profile"), state)
+    for question in ("Хочу купить", "Где примеры?", "12.08.1991"):
+        await profile_handlers.birth_name(FakeMessage(question), state)
+        assert "name" not in await state.get_data()
+        assert await state.get_state() == profile_handlers.BirthProfileStates.name.state
+    await profile_handlers.birth_name(FakeMessage("Лена"), state)
+    assert (await state.get_data())["name"] == "Лена"

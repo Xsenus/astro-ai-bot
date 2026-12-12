@@ -199,7 +199,7 @@ function addProduct(product, target, ephemerisEnabled) {
     } else {
       const note = card.querySelector(".product-payment-note");
       note.hidden = false;
-      note.textContent = product.stars == null || !termsAvailable ? "Оплата пока недоступна."
+      note.textContent = product.stars == null || !termsAvailable ? (product.sample_pdf ? "Оплата пока недоступна. Пример PDF можно открыть бесплатно." : "Оплата пока недоступна.")
         : "Оплата доступна в приложении Telegram.";
     }
   }
@@ -491,6 +491,13 @@ async function catalogue() {
   byId("birth-time-unknown").hidden = !data.ephemeris_enabled;
   checkoutTerms = data.terms || {required: false, url: null};
   byId("brand").textContent = data.brand;
+  for (const [id, href] of [["buyer-support", data.support_url], ["buyer-terms", checkoutTerms.url],
+                            ["buyer-privacy", data.privacy_url]]) {
+    if (!href) continue;
+    byId(id).href = href;
+    byId(id).hidden = false;
+    byId("buyer-info").hidden = false;
+  }
   if (data.covers) {
     for (const [key, name] of Object.entries(data.covers)) {
       coverTheme.add(new Option(name, key));
