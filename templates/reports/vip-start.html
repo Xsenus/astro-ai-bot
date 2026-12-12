@@ -1,0 +1,25 @@
+<section class="report-section vip-start" aria-labelledby="vip-start-heading">
+  {{ chapter_heading("С чего начать", "vip-start-heading") }}
+  <p class="lead">Выберите одну тему, которая требует внимания сейчас. Для первого шага достаточно одного посильного действия и даты сверки.</p>
+  {% for choice in vip_start.choices %}
+    <article class="vip-start-choice">
+      <h3>{{ choice.topic }}</h3>
+      {% if choice.basis %}<p class="number-method">{{ choice.basis }}</p>{% endif %}
+      <p>{{ choice.action }}</p>
+      <p><strong>Что записать</strong> {{ choice.result }}</p>
+    </article>
+  {% endfor %}
+  {% if vip_start.month %}
+    <aside class="vip-start-month">
+      <h3>Вопрос личного месяца · {{ vip_start.month.label }}</h3>
+      <p>{{ vip_start.month.question }}</p>
+      <p class="number-method">{{ vip_start.month.formula }} · Нумерологическая подсказка для размышления</p>
+    </aside>
+  {% endif %}
+  <p>Запишите, когда начнёте, сколько времени выделите и что попробуете, если планы изменятся. В назначенный день сравните результат с тем, что записали до начала.</p>
+  {% if practice_link and practice_link.vip_start_url %}
+  <div class="plan-return">
+    <a class="plan-return-button" href="{{ practice_link.vip_start_url }}">Запланировать первый шаг</a>
+  </div>
+  {% endif %}
+</section>

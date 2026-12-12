@@ -1,0 +1,1862 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101424">
+  <title>Astro AI · личные отчёты</title>
+  <link rel="stylesheet" href="/miniapp/assets/miniapp.css?v=paired-reading-year">
+  <link rel="stylesheet" href="/report-assets/chart-review.css?v=saved-birth-time">
+  <link rel="stylesheet" href="/report-assets/relationship-wheel.css?v=1">
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <script src="/report-assets/chart-review.js?v=saved-birth-time" defer></script>
+  <script src="/report-assets/pair-card-copy.js?v=1" defer></script>
+  <script src="/miniapp/assets/miniapp.js?v=month-review-shortcut" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="#catalog"><span>✦</span><span id="brand">ASTRO AI</span></a><span id="connection">Витрина</span></header>
+  <main id="main">
+    <template id="pair-card-preview">
+      <details class="practice-result reading-pair-card" data-pair-card>
+        <summary>Карточка для партнёра</summary>
+        <textarea aria-label="Текст карточки для партнёра" rows="18" readonly></textarea>
+        <button type="button" class="action secondary" data-copy-pair-card hidden>Скопировать карточку</button>
+        <p class="muted" role="status"></p>
+      </details>
+    </template>
+    <section id="catalog" class="screen">
+      <div class="hero">
+        <div class="planet" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <h1>Космос ближе, чем кажется</h1>
+          <p>Разбор по данным рождения, практические вопросы и иллюстрированные PDF.</p>
+          <a class="action primary" href="#profile">Заполнить анкету <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="section-heading">
+        <h2>Выбери тему</h2>
+        <p>Сравни содержание и результат каждого отчёта.</p>
+      </div>
+      <details id="report-comparison" class="panel report-compare" hidden>
+        <summary>Сравнить две программы</summary>
+        <div class="report-compare-fields">
+          <label>Первый отчёт<select id="report-compare-left"></select></label>
+          <label>Второй отчёт<select id="report-compare-right"></select></label>
+        </div>
+        <table class="report-compare-table" aria-label="Сравнение программ"></table>
+        <p class="report-compare-caption" hidden>Число страниц указано для примеров по вымышленным анкетам.</p>
+      </details>
+      <details id="report-picker" class="panel methodology" hidden>
+        <summary>Подобрать отчёт</summary>
+        <div id="report-picker-profile" class="report-picker-profile" hidden>
+          <p><strong>Для анкеты</strong> <span id="report-picker-profile-name"></span></p>
+          <button id="report-picker-clear-profile" type="button" class="action secondary">Сравнить другие данные</button>
+        </div>
+        <div class="report-picker-fields">
+          <label>Что хочешь разобрать?
+            <select id="report-picker-topic"></select>
+          </label>
+          <label id="report-picker-format-label" hidden>Формат отношений
+            <select id="report-picker-format">
+              <option value="personal">Личный разбор</option>
+              <option value="pair">Для двоих</option>
+            </select>
+          </label>
+          <label id="report-picker-partner-label" hidden>Вторая анкета
+            <select id="report-picker-partner" aria-describedby="report-picker-partner-time"></select>
+            <small id="report-picker-partner-time" class="muted" hidden></small>
+          </label>
+          <label id="report-picker-time-field"><span id="report-picker-time-label">Время рождения</span>
+            <select id="report-picker-time">
+              <option value="">Ещё не выбрано</option>
+              <option value="exact_time">Знаю точное время</option>
+              <option value="date_only">Только дата и город</option>
+            </select>
+          </label>
+        </div>
+      </details>
+      <details id="report-methodology" class="panel methodology" hidden>
+        <summary>Как строится отчёт и откуда берутся данные</summary>
+        <ul id="methodology-steps"></ul>
+        <div class="report-actions">
+          <a class="action secondary" href="#sky">Проверить небо на дату</a>
+          <span id="methodology-moon-comparison" hidden></span>
+          <span id="methodology-example-sky" hidden></span>
+          <span id="methodology-example-comparison" hidden></span>
+          <a id="methodology-personal-calendar" class="action secondary" href="#sky" hidden>Мои транзиты на 4 недели</a>
+          <a id="methodology-birth-time" class="action secondary" href="#sky" hidden>Проверить время рождения</a>
+          <a class="action secondary" href="#profile">Попробовать мини-разбор</a>
+        </div>
+      </details>
+      <details class="panel cover-gallery">
+        <summary>20 оформлений PDF</summary>
+        <img src="/report-assets/covers/all-covers.jpg?v=20" loading="lazy" width="896" height="1605"
+             alt="Обложки PDF с планетами, звёздами и созвездиями">
+      </details>
+      <div class="catalog" id="products" aria-live="polite"><p class="muted">Загружаем отчёты…</p></div>
+    </section>
+    <section id="profile" class="screen" hidden>
+      <div class="section-heading"><h1>Анкеты рождения</h1><p>Сохрани данные и получи бесплатный мини-разбор.</p></div>
+      <section id="saved-profiles" class="panel profiles-panel" aria-labelledby="saved-profiles-title" hidden>
+        <h2 id="saved-profiles-title">Сохранённые анкеты</h2>
+        <ul id="profile-list"></ul>
+        <button id="new-profile" type="button" class="action secondary">Добавить анкету</button>
+      </section>
+      <form id="birth-form" class="panel">
+        <label>Имя<input id="name" name="name" maxlength="100" required placeholder="Анна"></label>
+        <div>
+          <label>Дата рождения<textarea id="birth_date" name="birth_date" class="birth-details-input" rows="1" maxlength="420" required
+            placeholder="10.07.1992 или 1992-07-10" aria-describedby="birth-time-hint birth_date-error"></textarea></label>
+          <small id="birth_date-error" class="field-error" aria-live="polite" hidden></small>
+          <div id="birth_date-suggestions" class="birth-suggestions" aria-label="Варианты даты рождения" role="group" hidden></div>
+        </div>
+        <div>
+          <label>Местное время<input id="birth_time" name="birth_time" maxlength="80"
+            placeholder="08:45 или без четверти девять" aria-describedby="birth-time-hint birth_time-error"></label>
+          <small id="birth-time-hint" class="muted">В поле даты можно вставить дату, время и город одной строкой или с подписями. Можно указать время со смещением, например 08:45 UTC+03:00.</small>
+          <div class="birth-suggestions">
+            <button id="birth-time-unknown" type="button" class="action secondary" hidden>Не знаю время</button>
+          </div>
+          <small id="birth_time-error" class="field-error" aria-live="polite" hidden></small>
+          <div id="birth_time-suggestions" class="birth-suggestions" aria-label="Варианты времени рождения" role="group" hidden></div>
+        </div>
+        <label>Место рождения<input id="birth_city" name="birth_city" maxlength="255" placeholder="Например, Палех, Ивановская область"
+          aria-describedby="birth_city-error"></label>
+        <small id="birth_city-error" class="field-error" aria-live="polite" hidden></small>
+        <fieldset id="place-selection" hidden>
+          <legend>Уточни место рождения</legend>
+          <p id="place-hint" role="status"></p>
+          <div id="place-options" aria-live="polite"></div>
+        </fieldset>
+        <fieldset id="birth-offset-selection" hidden>
+          <legend>Уточни смещение при рождении</legend>
+          <p id="birth-offset-hint" role="status"></p>
+          <div id="birth-offset-options" aria-live="polite"></div>
+        </fieldset>
+        <button id="save" class="action primary" type="submit">Получить мини-разбор</button>
+      </form>
+      <article class="panel content" id="mini-result" tabindex="-1" aria-labelledby="mini-result-heading" hidden></article>
+      <a id="open-bot" class="action secondary" href="https://t.me/" hidden>Открыть бот в Telegram</a>
+    </section>
+    <section id="library" class="screen" hidden>
+      <div class="section-heading"><h1 id="library-heading" tabindex="-1">Мои отчёты</h1><p>Готовые PDF и планы из твоих отчётов.</p></div>
+      <section id="reading-queue" class="panel practice-queue" aria-labelledby="reading-queue-heading" hidden>
+        <h2 id="reading-queue-heading" tabindex="-1">Продолжить чтение</h2>
+        <ul id="reading-queue-items"></ul>
+      </section>
+      <details id="saved-trials" class="panel order-history" hidden>
+        <summary>Мои пробы</summary>
+        <p id="saved-trials-status" class="muted" role="status" hidden></p>
+        <section id="saved-trial-reviews" aria-labelledby="saved-trial-reviews-heading" hidden>
+          <h3 id="saved-trial-reviews-heading">Ближайшие сверки проб</h3>
+          <ul id="saved-trial-review-list"></ul>
+        </section>
+        <ul id="saved-trials-list"></ul>
+        <button id="saved-trials-more" class="action secondary" type="button" hidden>Ранние пробы</button>
+      </details>
+      <details id="order-history" class="panel order-history" hidden>
+        <summary id="order-history-heading">Мои заказы</summary>
+        <p id="order-history-status" class="muted" role="status" hidden></p>
+        <ul id="order-history-list"></ul>
+        <div class="report-actions">
+          <button id="order-history-refresh" class="action secondary" type="button">Обновить статусы</button>
+          <button id="order-history-list-all" class="action secondary" type="button" hidden>Все заказы</button>
+          <button id="order-history-older" class="action secondary" type="button" hidden>Ранние заказы</button>
+        </div>
+      </details>
+      <section id="practice-queue" class="panel practice-queue" aria-labelledby="practice-queue-heading" hidden>
+        <h2 id="practice-queue-heading" tabindex="-1">Ближайшие сверки</h2>
+        <p id="practice-queue-report" class="muted" hidden></p>
+        <button id="practice-queue-all" class="action secondary" type="button" hidden>Все сверки</button>
+        <p id="practice-queue-empty" class="muted" role="status" hidden>Сейчас открытых сверок по этому отчёту нет.</p>
+        <button id="aspect-review-calendar" class="action secondary" type="button" hidden>Календарь аспектов (.ics)</button>
+        <p id="aspect-review-calendar-status" class="muted" role="status" hidden></p>
+        <button id="trial-review-calendar" class="action secondary" type="button" hidden>Календарь сверок проб (.ics)</button>
+        <p id="trial-review-calendar-status" class="muted" role="status" hidden></p>
+        <ul id="practice-queue-items"></ul>
+        <details id="practice-queue-details" hidden>
+          <summary><span id="practice-queue-more" class="queue-show">Показать остальные</span><span class="queue-hide">Свернуть список</span></summary>
+          <ul id="practice-queue-extra"></ul>
+        </details>
+      </section>
+      <section id="house-review-queue" class="panel practice-queue" aria-labelledby="house-review-heading" hidden>
+        <h2 id="house-review-heading" tabindex="-1">Продолжить наблюдения</h2>
+        <ul id="house-review-items"></ul>
+        <details id="house-review-details" hidden>
+          <summary><span id="house-review-more" class="queue-show">Показать остальные</span><span class="queue-hide">Свернуть список</span></summary>
+          <ul id="house-review-extra"></ul>
+        </details>
+      </section>
+      <details id="house-observation-archive" class="panel order-history practice-queue" hidden>
+        <summary id="house-observation-heading">Наблюдения по карте</summary>
+        <form id="house-observation-form" class="house-observation-form" role="search">
+          <label>Слово или фраза <input id="house-observation-query" type="search" maxlength="120" autocomplete="off"></label>
+          <label>Раздел карты <select id="chart-observation-kind">
+            <option value="all">Вся карта</option>
+            <option value="house">Дома</option>
+            <option value="aspect">Аспекты</option>
+          </select></label>
+          <label>Статус <select id="house-observation-state">
+            <option value="all">Все статусы</option>
+            <option value="open">Без итога</option>
+            <option value="completed">С итогом</option>
+          </select></label>
+          <button class="action secondary" type="submit">Найти</button>
+        </form>
+        <p id="house-observation-status" role="status" hidden></p>
+        <button id="chart-observation-export" class="action secondary" type="button" hidden>Скачать найденное (.txt)</button>
+        <ul id="house-observation-results"></ul>
+        <button id="house-observation-more" class="action secondary" type="button" hidden>Ещё наблюдения</button>
+      </details>
+      <div id="reports" class="catalog"><p id="report-library-state" class="muted" role="status">Открой приложение из чата с ботом.</p></div>
+      <button id="report-library-retry" class="action secondary" type="button" hidden>Повторить загрузку отчётов</button>
+      <button id="report-library-older" class="action secondary" type="button" hidden>Показать более ранние отчёты</button>
+      <p id="report-library-page-status" class="muted" role="status" hidden></p>
+    </section>
+    <section id="sky" class="screen" hidden>
+      <div class="section-heading"><h1>Небо сегодня</h1><p>Фазы Луны и положения небесных тел на момент расчёта.</p></div>
+      <article id="personal-month" class="panel month-panel" aria-labelledby="month-heading" hidden>
+        <h2 id="month-heading">Моя карта</h2>
+        <label id="month-profile-label">Анкета<select id="month-profile"></select></label>
+        <a id="month-setup" class="action secondary" href="#profile" hidden>Добавить анкету</a>
+        <details id="birth-time-comparison" class="personal-week" hidden>
+          <summary>Как время рождения меняет карту</summary>
+        </details>
+        <template id="birth-time-check-template">
+          <p class="muted">Введи время, чтобы сравнить карту в трёх моментах. Это пробный расчёт по дате и городу анкеты.</p>
+          <form id="birth-check-form" class="birth-check-fields">
+            <label for="birth-check-time">Местное время<input id="birth-check-time" type="time" required></label>
+            <label for="birth-check-minutes">Шаг сравнения
+              <select id="birth-check-minutes">
+                <option value="15">±15 минут</option>
+                <option value="30">±30 минут</option>
+                <option value="60">±1 час</option>
+              </select>
+            </label>
+            <button type="submit" class="action secondary">Сравнить</button>
+          </form>
+          <p id="birth-check-status" class="muted" role="status" hidden></p>
+          <div id="birth-check-offsets" class="birth-suggestions" role="group" aria-label="Смещение местного времени" hidden></div>
+          <div id="birth-check-result" hidden>
+            <div id="birth-check-samples" class="birth-check-samples"></div>
+            <p id="birth-check-summary" class="muted" tabindex="-1" aria-live="polite"></p>
+            <ul id="birth-check-changes" class="birth-check-changes" aria-label="Различия между тремя моментами" hidden></ul>
+            <p id="birth-check-source" class="muted"></p>
+          </div>
+        </template>
+        <template id="month-overview-template">
+          <p class="muted" data-overview-status role="status" hidden></p>
+          <div data-overview-content hidden>
+            <details class="personal-month-previous" data-personal-month-previous hidden>
+              <summary></summary>
+              <p class="practice-result-saved" data-personal-previous-text></p>
+              <p class="muted" data-personal-previous-question></p>
+              <button class="action secondary" data-personal-month-compare type="button" hidden>Записать сравнение</button>
+            </details>
+            <details class="personal-month-previous" data-personal-month-matching hidden>
+              <summary></summary>
+              <p class="practice-result-saved" data-personal-previous-text></p>
+              <p class="muted" data-personal-previous-question></p>
+              <button class="action secondary" data-personal-month-compare type="button" hidden>Записать сравнение</button>
+            </details>
+            <h4>Даты личных транзитов</h4>
+            <ol class="month-transit-list" data-overview-events hidden></ol>
+            <p class="muted" data-overview-source></p>
+            <div class="month-review">
+              <p><strong>Сверка месяца</strong> <time data-overview-date></time></p>
+              <div class="report-actions">
+                <button class="action secondary" data-overview-calendar type="button">Добавить сверку в календарь</button>
+                <button class="action secondary" data-month-reminder type="button" hidden>Напомнить в Telegram</button>
+              </div>
+              <p class="muted" data-month-reminder-status role="status" hidden></p>
+            </div>
+          </div>
+        </template>
+        <section id="month-digest" class="month-digest" aria-labelledby="month-digest-title" hidden>
+          <h3 id="month-digest-title" class="month-section-title">Личный месяц</h3>
+          <p id="month-period" class="muted"></p>
+          <div class="month-title"><span id="month-number" aria-label="Число месяца"></span><h4 id="month-theme"></h4></div>
+          <p id="month-action"></p>
+          <p id="month-question" class="month-question"></p>
+          <p class="muted">Нумерология по дате рождения · практика для самонаблюдения</p>
+          <button id="month-write-result" class="action secondary month-write-result" type="button">Записать результат</button>
+          <div id="month-overview" class="personal-month-overview"></div>
+        </section>
+        <details id="personal-week" class="personal-week" hidden>
+          <summary>Личный календарь транзитов</summary>
+          <p class="muted">Когда планеты образуют точные углы с точками твоей карты рождения.</p>
+          <a id="week-return-report" class="action secondary" href="#library" hidden>Вернуться к главе отчёта</a>
+          <div id="week-range-label" hidden>
+            <label for="week-start">Начальная дата</label>
+            <div class="sky-date-controls">
+              <input id="week-start" type="date" min="1900-01-01" max="2100-12-31"
+                     aria-describedby="week-start-help" aria-controls="week-content">
+              <button id="week-reset" class="action secondary" type="button" hidden>От сегодня</button>
+            </div>
+            <p id="week-start-help" class="muted">Пустая дата означает сегодня по часовому поясу места рождения.</p>
+            <label for="week-range">Период</label>
+            <select id="week-range" aria-controls="week-content">
+              <option value="current">Первая неделя</option>
+              <option value="next">Вторая неделя</option>
+              <option value="week3">Третья неделя</option>
+              <option value="week4">Четвёртая неделя</option>
+              <option value="four_weeks">Все четыре недели</option>
+              <option value="twelve_weeks">12 недель · медленные планеты</option>
+            </select>
+          </div>
+          <p id="week-status" role="status" class="muted" hidden></p>
+          <div id="week-content" hidden>
+            <p id="week-period"></p>
+            <p id="week-zone" class="muted"></p>
+            <section id="week-reviews" class="practice-queue" aria-labelledby="week-reviews-heading" hidden>
+              <h4 id="week-reviews-heading" tabindex="-1">Сверки на эти даты</h4>
+              <ul id="week-reviews-items"></ul>
+              <details id="week-reviews-more" hidden>
+                <summary>Остальные сверки</summary>
+                <ul id="week-reviews-extra"></ul>
+              </details>
+            </section>
+            <button id="week-calendar" class="action secondary" type="button" hidden
+                    aria-describedby="week-calendar-help">Скачать точные даты (.ics)</button>
+            <p id="week-calendar-help" class="muted" hidden>Открой файл в своём календаре. В него попадут точные аспекты за весь выбранный период.</p>
+            <section id="week-current-sky" class="number-plan-preview" aria-labelledby="week-current-sky-title" hidden>
+              <h4 id="week-current-sky-title">Небо и твоя карта сейчас</h4>
+              <div id="week-current-sky-details"></div>
+            </section>
+            <ul id="week-events" class="week-events" aria-label="Рассчитанные транзиты"></ul>
+            <div id="week-overview" role="group" aria-label="Транзиты по периодам" hidden></div>
+            <ul id="week-signs" class="week-signs" aria-label="Устойчивые знаки" hidden></ul>
+            <a id="week-edit" class="action secondary" href="#profile" hidden>Уточнить время рождения</a>
+            <p id="week-source" class="muted"></p>
+          </div>
+          <button id="week-refresh" class="action secondary" type="button">Пересчитать</button>
+        </details>
+        <div id="month-content" hidden>
+          <details id="personal-year" class="number-plan">
+            <summary>Мой личный год</summary>
+            <p id="personal-year-status" class="muted" role="status" hidden></p>
+            <div id="personal-year-content" hidden>
+              <p id="personal-year-range" class="muted"></p>
+              <div id="personal-year-options" class="personal-year-options" role="group" aria-label="Годы цикла"></div>
+              <article class="number-plan-preview" aria-labelledby="personal-year-title">
+                <h4 id="personal-year-title"></h4>
+                <p id="personal-year-formula" class="muted"></p>
+                <p id="personal-year-action"></p>
+                <p id="personal-year-evidence"></p>
+                <p id="personal-year-question" class="month-question"></p>
+                <p id="personal-year-progress" class="muted" hidden></p>
+                <div id="personal-year-actions" class="report-actions"></div>
+                <div id="personal-year-journal" class="report-actions" role="group" aria-label="Записи выбранного года" hidden></div>
+                <div id="personal-year-archive" class="report-actions" role="group" aria-label="Годы с записями" hidden></div>
+              </article>
+              <details id="personal-year-comparison" class="number-plan-preview" hidden>
+                <summary>Сравнить записи года</summary>
+                <form id="personal-year-comparison-form" class="report-actions" hidden>
+                  <label for="personal-year-compare-first">Месяц 1
+                    <select id="personal-year-compare-first" required></select>
+                  </label>
+                  <label for="personal-year-compare-second">Месяц 2
+                    <select id="personal-year-compare-second" required></select>
+                  </label>
+                  <button type="submit" class="action secondary">Сравнить выбранные</button>
+                </form>
+                <p id="personal-year-comparison-status" class="muted" role="status" hidden></p>
+                <div id="personal-year-comparison-entries"></div>
+                <p id="personal-year-comparison-question" class="month-question" hidden></p>
+                <button id="personal-year-comparison-reflect" type="button" class="action secondary" hidden>Записать вывод</button>
+              </details>
+              <details id="personal-year-reflection" class="number-plan-preview" hidden>
+                <summary>Итог и следующий шаг</summary>
+                <p id="personal-year-reflection-formula" class="muted" hidden></p>
+                <details id="personal-year-prior-step" class="practice-result" hidden>
+                  <summary id="personal-year-prior-title"></summary>
+                  <p id="personal-year-prior-text" class="practice-result-saved"></p>
+                  <div class="journal-actions">
+                    <button id="personal-year-carry-step" type="button" class="action secondary">Взять в черновик</button>
+                    <button id="personal-year-open-prior" type="button" class="action secondary">Открыть прежний итог</button>
+                  </div>
+                </details>
+                <form id="personal-year-reflection-form" class="day-note-form">
+                  <label for="personal-year-summary">Что сработало</label>
+                  <textarea id="personal-year-summary" maxlength="600" rows="3"></textarea>
+                  <label for="personal-year-next-step">Что беру дальше</label>
+                  <textarea id="personal-year-next-step" maxlength="600" rows="3"></textarea>
+                  <p id="personal-year-reflection-status" class="muted" role="status" hidden></p>
+                  <div id="personal-year-reflection-conflict" class="practice-result" hidden>
+                    <p><strong>Сохранённая версия</strong></p>
+                    <p id="personal-year-reflection-saved" class="practice-result-saved"></p>
+                    <div class="journal-actions">
+                      <button id="personal-year-reflection-reload" type="button" class="action secondary">Показать сохранённое в полях</button>
+                      <button id="personal-year-reflection-overwrite" type="button" class="action secondary">Сохранить мой вариант</button>
+                    </div>
+                  </div>
+                  <div class="journal-actions">
+                    <button id="personal-year-reflection-save" type="submit" class="action primary">Сохранить итог</button>
+                    <button id="personal-year-reflection-export" type="button" class="action secondary" hidden>Скачать дневник (.txt)</button>
+                  </div>
+                </form>
+              </details>
+              <p id="personal-year-next" class="muted" hidden></p>
+            </div>
+          </details>
+          <details id="day-practice" class="number-plan">
+            <summary>Практика дня</summary>
+            <p id="day-practice-status" class="muted" role="status" hidden></p>
+            <div id="day-practice-content" hidden>
+              <label for="day-practice-period">День практики</label>
+              <select id="day-practice-period"></select>
+              <p id="day-practice-timezone" class="muted"></p>
+              <article class="number-plan-preview" aria-live="polite">
+                <h4 id="day-practice-title"></h4>
+                <p id="day-practice-action"></p>
+                <p id="day-practice-question" class="month-question"></p>
+                <details class="day-practice-formulas">
+                  <summary>Как получились числа</summary>
+                  <dl class="number-plan-formulas">
+                    <div><dt>Личный год</dt><dd id="day-practice-year"></dd></div>
+                    <div><dt>Личный месяц</dt><dd id="day-practice-month"></dd></div>
+                    <div><dt>Личный день</dt><dd id="day-practice-number"></dd></div>
+                  </dl>
+                </details>
+              </article>
+              <form id="day-note-form" class="day-note-form">
+                <label>Моё наблюдение <textarea id="day-note-text" rows="3" maxlength="600"
+                  placeholder="Что я попробовал и что получилось?"></textarea></label>
+                <div class="report-actions">
+                  <button id="day-note-save" class="action primary" type="submit">Сохранить день</button>
+                  <button id="day-note-delete" class="action secondary" type="button" hidden>Удалить запись</button>
+                  <button id="day-note-reload" class="action secondary" type="button" hidden>Загрузить сохранённый текст</button>
+                </div>
+                <p id="day-note-status" class="muted" role="status" hidden></p>
+              </form>
+              <details id="day-note-week" class="day-note-archive">
+                <summary>Сверка недели</summary>
+                <form id="day-week-form" class="day-week-form">
+                  <label>День нужной недели<input id="day-week-on" type="date" required></label>
+                  <button class="action secondary" type="submit">Показать неделю</button>
+                </form>
+                <div class="journal-actions">
+                  <button id="day-week-previous" class="action secondary" type="button" disabled>← Предыдущая</button>
+                  <button id="day-week-next" class="action secondary" type="button" disabled>Следующая →</button>
+                  <button id="day-week-earlier-notes" class="action secondary" type="button" hidden>← Неделя с записями</button>
+                  <button id="day-week-later-notes" class="action secondary" type="button" hidden>Неделя с записями →</button>
+                </div>
+                <p id="day-week-status" class="muted" role="status" hidden></p>
+                <div id="day-week-content" hidden>
+                  <h4 id="day-week-period"></h4>
+                  <p id="day-week-count" class="muted" hidden></p>
+                  <ol id="day-week-entries" aria-labelledby="day-week-period"></ol>
+                  <div id="day-week-prompt" class="number-plan-preview" hidden>
+                    <p id="day-week-question" class="month-question"></p>
+                    <button id="day-week-write" class="action secondary" type="button">Подвести итог в дневнике</button>
+                  </div>
+                </div>
+              </details>
+              <details id="day-note-archive" class="day-note-archive">
+                <summary>Архив дневных записей</summary>
+                <ol id="day-note-entries" aria-label="Сохранённые дни"></ol>
+                <p id="day-note-archive-status" class="muted" role="status" hidden></p>
+                <div class="report-actions">
+                  <button id="day-note-older" class="action secondary" type="button" hidden>Ранние записи</button>
+                  <button id="day-note-export" class="action secondary" type="button" hidden>Скачать записи (.txt)</button>
+                </div>
+              </details>
+              <button id="day-practice-write-result" class="action secondary month-write-result" type="button">
+                Открыть дневник за этот месяц
+              </button>
+            </div>
+          </details>
+          <details id="number-plan" class="number-plan">
+            <summary>План на 12 месяцев</summary>
+            <p id="number-plan-status" class="muted" role="status" hidden></p>
+            <div id="number-plan-content" hidden>
+              <label for="number-plan-period">Месяц практики</label>
+              <select id="number-plan-period"></select>
+              <article class="number-plan-preview" aria-live="polite">
+                <h4 id="number-plan-theme"></h4>
+                <dl class="number-plan-formulas">
+                  <div><dt>Личный год</dt><dd id="number-plan-year"></dd></div>
+                  <div><dt>Личный месяц</dt><dd id="number-plan-month"></dd></div>
+                </dl>
+                <p id="number-plan-action"></p>
+                <p id="number-plan-question" class="month-question"></p>
+              </article>
+              <button id="number-plan-write-result" class="action secondary month-write-result" type="button" hidden>Записать результат</button>
+              <p id="number-plan-future" class="muted" hidden>Запись за этот месяц откроется с его начала.</p>
+              <div id="number-plan-overview" class="personal-month-overview"></div>
+              <div class="report-actions">
+                <button id="number-plan-export" class="action secondary" type="button" aria-describedby="number-plan-export-help">Скачать календарь (.ics)</button>
+              </div>
+              <p id="number-plan-export-help" class="muted">12 месячных сверок на последние дни месяцев.</p>
+            </div>
+          </details>
+          <details id="month-journal" class="month-journal">
+            <summary>Личный дневник</summary>
+            <form id="journal-form">
+              <label>Месяц <select id="journal-period" disabled></select></label>
+              <details id="journal-original-practice" class="journal-transit" hidden>
+                <summary>Исходный расчёт и вопрос</summary>
+                <p id="journal-original-theme"></p>
+                <p id="journal-original-formula" class="muted"></p>
+                <p id="journal-original-action"></p>
+                <p id="journal-original-question" class="month-question"></p>
+              </details>
+              <section id="journal-transit" class="journal-transit" aria-labelledby="journal-transit-title" hidden>
+                <h3 id="journal-transit-title"></h3>
+                <details id="journal-comparison-source" class="practice-result" hidden>
+                  <summary id="journal-comparison-label"></summary>
+                  <p id="journal-comparison-original" hidden></p>
+                  <p id="journal-comparison-text" class="practice-result-saved"></p>
+                </details>
+                <p id="journal-prompt-action" hidden></p>
+                <p id="journal-transit-question"></p>
+                <p id="journal-prompt-evidence" class="muted" hidden></p>
+                <div id="journal-prompt-sky" hidden></div>
+                <button id="journal-add-question" class="action secondary" type="button">Вставить вопрос в заметку</button>
+              </section>
+              <details id="journal-daily-notes" class="journal-transit" hidden>
+                <summary>Дневные записи месяца</summary>
+                <p id="journal-daily-status" role="status" class="muted" hidden></p>
+                <p id="journal-daily-question" class="month-question" hidden></p>
+                <ul id="journal-daily-entries"></ul>
+              </details>
+              <label>Запись <textarea id="journal-text" rows="4" maxlength="1200" disabled
+                placeholder="Что попробовал? Что заметил?"></textarea></label>
+              <div class="journal-actions">
+                <button id="journal-save" class="action primary" type="submit" disabled>Сохранить</button>
+                <button id="journal-delete" class="action secondary" type="button" hidden>Удалить</button>
+                <button id="journal-older" class="action secondary" type="button" hidden>Ранние записи</button>
+                <button id="journal-reload" class="action secondary" type="button" hidden>Загрузить сохранённую</button>
+                <button id="journal-export" class="action secondary" type="button" hidden>Скачать дневник (.txt)</button>
+              </div>
+              <p id="journal-status" role="status" class="muted" hidden></p>
+            </form>
+            <form id="practice-calendar" class="practice-calendar">
+              <label>Дата проверки <input id="practice-day" type="date" required></label>
+              <button class="action secondary" type="submit">Скачать дату в календарь</button>
+              <p class="muted">Открой скачанный файл .ics в своём календаре.</p>
+            </form>
+          </details>
+        </div>
+      </article>
+      <article class="panel sky-panel">
+        <form id="sky-date-form">
+          <h2>Небо на дату</h2>
+          <label class="sky-city-label" for="sky-city">Город</label>
+          <input id="sky-city" name="city" type="text" placeholder="Например, Новосибирск" maxlength="255"
+                 autocomplete="off" aria-describedby="sky-city-help">
+          <p id="sky-city-help" class="muted">По желанию. Покажем восходы, закаты и где искать Луну и планеты.</p>
+          <div class="sky-moment-fields">
+            <label>Дата<input id="sky-date" name="on" type="date" min="1900-01-01" max="2100-12-31" required></label>
+            <label>Время<input id="sky-clock" name="at" type="time" aria-describedby="sky-date-help"></label>
+          </div>
+          <p id="sky-date-help" class="muted">Введи время по часам выбранного города или по UTC, если города нет. Если оставить время пустым, расчёт будет на 12:00 UTC.</p>
+          <div class="sky-date-controls">
+            <button id="sky-show-date" type="submit" class="action primary">Показать</button>
+            <button id="sky-refresh" type="button" class="action secondary">Сейчас</button>
+            <button id="sky-tomorrow" type="button" class="action secondary">Сейчас и завтра</button>
+          </div>
+        </form>
+        <p id="sky-status" role="status" hidden></p>
+        <div id="sky-city-options" class="sky-city-options" aria-label="Варианты города" hidden></div>
+        <section id="sky-daylight" class="sky-daylight" aria-labelledby="sky-daylight-title" hidden>
+          <h2 id="sky-daylight-title">Солнце и Луна в городе</h2>
+          <p id="sky-daylight-city" class="muted"></p>
+          <dl>
+            <div><dt>Восход Солнца</dt><dd id="sky-sunrise"></dd></div>
+            <div><dt>Закат Солнца</dt><dd id="sky-sunset"></dd></div>
+            <div><dt>Световой день</dt><dd id="sky-daylight-duration"></dd></div>
+          </dl>
+          <p id="sky-daylight-polar" hidden></p>
+          <dl>
+            <div><dt>Восход Луны</dt><dd id="sky-moonrise"></dd></div>
+            <div><dt>Заход Луны</dt><dd id="sky-moonset"></dd></div>
+          </dl>
+          <details id="sky-twilight" class="sky-daylight-details" hidden>
+            <summary>Когда светает и темнеет</summary>
+            <p class="muted">Утром указано начало сумерек, вечером — окончание. Время местное.</p>
+            <table aria-label="Сумерки в выбранном городе">
+              <thead><tr><th scope="col">Вид сумерек</th><th scope="col">Утро</th><th scope="col">Вечер</th></tr></thead>
+              <tbody>
+                <tr data-altitude="-6"><th scope="row">Гражданские</th><td></td><td></td></tr>
+                <tr data-altitude="-12"><th scope="row">Навигационные</th><td></td><td></td></tr>
+                <tr data-altitude="-18"><th scope="row">Астрономические</th><td></td><td></td></tr>
+              </tbody>
+            </table>
+            <p class="muted">Прочерк означает, что в эти сутки перехода нет.</p>
+          </details>
+          <details id="sky-planet-hours" class="sky-daylight-details" hidden>
+            <summary>Восход и заход планет и Плутона</summary>
+            <p class="muted">Время по часам города. Прочерк означает, что в эти сутки события нет.</p>
+            <table aria-label="Восходы и заходы в выбранном городе">
+              <thead><tr><th scope="col">Объект</th><th scope="col">Восход</th><th scope="col">Заход</th></tr></thead>
+              <tbody id="sky-planet-hours-rows"></tbody>
+            </table>
+            <p class="muted">На видимость влияют яркость объекта и свет неба.</p>
+          </details>
+          <p class="muted">Расчёт для открытого горизонта. Рельеф и погода могут изменить наблюдаемое время.</p>
+        </section>
+        <div id="sky-details" hidden>
+          <div class="sky-current">
+            <span id="sky-icon" aria-hidden="true"></span>
+            <div><h2 id="sky-phase"></h2><p id="sky-light"></p><p id="sky-moon-distance" hidden></p></div>
+          </div>
+          <p id="sky-time" class="muted" aria-live="polite"></p>
+          <div id="sky-day-navigation" class="sky-date-controls" role="group" aria-label="Соседние даты" hidden>
+            <button id="sky-previous-day" type="button" class="action secondary">Предыдущий день</button>
+            <button id="sky-next-day" type="button" class="action secondary">Следующий день</button>
+          </div>
+          <details id="sky-horizon" hidden>
+            <summary>Что над горизонтом</summary>
+            <p id="sky-horizon-place" class="muted"></p>
+            <table aria-label="Положения относительно местного горизонта">
+              <thead><tr><th scope="col">Объект</th><th scope="col">Направление</th><th scope="col">Высота</th></tr></thead>
+              <tbody id="sky-horizon-positions"></tbody>
+            </table>
+            <p class="muted">Высота со знаком «+» означает, что центр объекта над горизонтом. Расчёт без учёта рельефа и преломления света.</p>
+          </details>
+          <div id="sky-sharing" class="sky-sharing" hidden>
+            <button id="sky-copy-link" class="action secondary" type="button">Скопировать ссылку на расчёт</button>
+            <label id="sky-link-field" hidden>Ссылка на расчёт
+              <input id="sky-link" type="url" readonly>
+            </label>
+            <p id="sky-link-status" class="muted" role="status"></p>
+          </div>
+          <details id="sky-comparison" hidden>
+            <summary>Сравнить два момента</summary>
+            <div id="sky-report-comparison" hidden>
+              <p id="sky-report-comparison-caption" class="muted"></p>
+              <a id="sky-return-report" class="action secondary" href="#library">Вернуться к отчёту</a>
+            </div>
+            <form id="sky-comparison-form">
+              <p id="sky-comparison-help" class="muted">Время второй даты укажи по UTC. Если время пустое, расчёт на 12:00 UTC. Без второй даты сравним с текущим моментом.</p>
+              <div class="sky-date-controls">
+                <label for="sky-comparison-date">Вторая дата</label>
+                <input id="sky-comparison-date" type="date" min="1900-01-01" max="2100-12-31" aria-describedby="sky-comparison-help">
+                <label for="sky-comparison-clock">Время (UTC)</label>
+                <input id="sky-comparison-clock" type="time" aria-describedby="sky-comparison-help" disabled>
+                <button type="submit" class="action secondary">Сравнить</button>
+              </div>
+            </form>
+            <p id="sky-comparison-status" class="muted" role="status" hidden></p>
+            <div id="sky-comparison-aspect" aria-live="polite" hidden>
+              <p><strong id="sky-comparison-aspect-angle"></strong></p>
+              <p id="sky-comparison-aspect-points" class="muted"></p>
+              <p class="muted">Сверка по минутам UTC. В отчёте момент аспекта рассчитан точнее.</p>
+            </div>
+            <table id="sky-comparison-table" aria-describedby="sky-comparison-difference-help" hidden>
+              <caption id="sky-comparison-moments"></caption>
+              <thead><tr><th scope="col">Объект</th><th scope="col">На дату</th><th id="sky-comparison-second" scope="col">Сейчас</th><th scope="col">Сдвиг</th></tr></thead>
+              <tbody id="sky-comparison-distance" hidden>
+                <tr><th scope="row">До Луны, км</th><td id="sky-comparison-first-distance"></td><td id="sky-comparison-second-distance"></td><td id="sky-comparison-distance-difference"></td></tr>
+              </tbody>
+              <tbody id="sky-comparison-positions"></tbody>
+              <tfoot>
+                <tr><th scope="row">Светлая доля Луны</th><td id="sky-comparison-first-light"></td><td id="sky-comparison-second-light"></td><td id="sky-comparison-light-difference"></td></tr>
+              </tfoot>
+            </table>
+            <p id="sky-comparison-difference-help" class="muted" hidden>Сдвиг считается от первого момента ко второму. Для долгот указан кратчайший угол. Расстояние до Луны считается от центра Земли и округляется до 100 км.</p>
+            <div id="sky-comparison-sharing" class="sky-sharing" hidden>
+              <button id="sky-comparison-copy-link" class="action secondary" type="button">Скопировать ссылку на сравнение</button>
+              <label id="sky-comparison-link-field" hidden>Ссылка на сравнение
+                <input id="sky-comparison-link" type="url" readonly>
+              </label>
+              <p id="sky-comparison-link-status" class="muted" role="status"></p>
+            </div>
+          </details>
+          <div id="sky-moon-change" class="moon-day-detail" hidden>
+            <h3>Следующая смена знака Луны</h3>
+            <p><strong id="sky-moon-next-sign"></strong> · <time id="sky-moon-next-time"></time></p>
+            <p class="muted">Тропический зодиак. Время по часовому поясу устройства.</p>
+          </div>
+          <details id="moon-calendar" class="moon-calendar">
+            <summary>Календарь Луны</summary>
+            <div class="moon-month-navigation">
+              <button id="moon-prev" class="action secondary" type="button" aria-label="Предыдущий месяц" disabled>‹</button>
+              <h3 id="moon-month-title" aria-live="polite"></h3>
+              <button id="moon-next" class="action secondary" type="button" aria-label="Следующий месяц" disabled>›</button>
+            </div>
+            <p id="moon-status" class="muted" role="status" hidden></p>
+            <div id="moon-content" hidden>
+              <div class="moon-weekdays" aria-hidden="true">
+                <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+              </div>
+              <div id="moon-days" class="moon-days" aria-label="Дни выбранного месяца"></div>
+              <div class="moon-day-detail" aria-live="polite">
+                <h4 id="moon-day-title"></h4>
+                <p id="moon-day-light"></p>
+                <p id="moon-day-sign" hidden></p>
+                <p id="moon-day-event" hidden></p>
+                <p id="moon-day-sign-change" hidden></p>
+              </div>
+              <details id="moon-sign-calendar" hidden>
+                <summary>Смена знаков за месяц</summary>
+                <ul id="moon-sign-list"></ul>
+              </details>
+              <p class="muted">Точка отмечает смену тропического знака. Время по часовому поясу устройства.</p>
+              <div class="moon-actions">
+                <button id="moon-day-sky" class="action secondary" type="button">Небо на этот день</button>
+                <button id="moon-export" class="action secondary" type="button">Скачать фазы (.ics)</button>
+                <button id="moon-current" class="action secondary" type="button" hidden>Текущий месяц</button>
+              </div>
+            </div>
+          </details>
+          <h3>Ближайшие фазы</h3>
+          <ul id="sky-events"></ul>
+          <h3>Солнце, Луна и планеты</h3>
+          <p class="muted">Тропический знак и долгота по эклиптике от 0 до 360°.</p>
+          <dl id="sky-positions"></dl>
+          <p class="muted">При ретроградном движении видимая с Земли долгота планеты уменьшается.</p>
+          <p id="sky-source" class="muted"></p>
+          <button id="sky-positions-export" class="action secondary" type="button" disabled>Скачать положения (.csv)</button>
+          <details id="sky-stations" class="moon-calendar">
+            <summary>Движение планет на 30 дней</summary>
+            <p id="sky-stations-status" class="muted" role="status" hidden></p>
+            <div id="sky-stations-content" hidden>
+              <p id="sky-stations-range" class="muted"></p>
+              <h3>Переходы Солнца и планет в знаки</h3>
+              <ul id="sky-sign-changes" class="sky-year-events"></ul>
+              <p id="sky-sign-changes-empty" class="muted" hidden>В этот период переходов нет.</p>
+              <h3>Развороты планет</h3>
+              <ul id="sky-stations-events" class="sky-year-events"></ul>
+              <p id="sky-stations-empty" class="muted" hidden>В этот период разворотов нет.</p>
+              <button id="sky-stations-export" class="action secondary" type="button" hidden>Скачать развороты (.ics)</button>
+              <p id="sky-stations-source" class="muted"></p>
+            </div>
+          </details>
+        </div>
+        <details id="sky-year" class="moon-calendar sky-year">
+          <summary>Годовой календарь неба</summary>
+          <p class="muted">Затмения, смена сезонов и даты для наблюдения за планетами.</p>
+          <form id="sky-year-form" class="sky-year-form">
+            <label for="sky-year-city">Город для солнечных затмений</label>
+            <input id="sky-year-city" name="city" placeholder="Например, Новосибирск" maxlength="255"
+                   autocomplete="off" aria-describedby="sky-year-city-help">
+            <p class="muted" id="sky-year-city-help">По желанию. Покажем, какие солнечные затмения можно увидеть в этом городе.</p>
+            <label for="sky-year-input">Год</label>
+            <div class="sky-date-controls">
+              <input id="sky-year-input" name="year" type="number" min="1900" max="2100" required>
+              <button id="sky-year-show" class="action primary" type="submit">Показать</button>
+            </div>
+          </form>
+          <p id="sky-year-status" class="muted" role="status" hidden></p>
+          <div id="sky-year-cities" class="sky-city-options" aria-label="Варианты города" hidden></div>
+          <div id="sky-year-content" hidden>
+            <section id="sky-year-local" aria-labelledby="sky-year-local-title" hidden>
+              <h3 id="sky-year-local-title" tabindex="-1"></h3>
+              <p id="sky-year-local-summary" class="muted"></p>
+              <ul id="sky-year-local-events" class="sky-year-events"></ul>
+            </section>
+            <h3 id="sky-year-title"></h3>
+            <p class="muted">Время по часовому поясу устройства. Видимость затмения зависит от места наблюдения.</p>
+            <ul id="sky-year-events" class="sky-year-events"></ul>
+            <p class="muted">В противостоянии разница видимых долгот планеты и Солнца составляет 180°.</p>
+            <p class="muted">Видимость Меркурия и Венеры зависит от местного горизонта и погоды.</p>
+            <p id="sky-year-source" class="muted"></p>
+            <button id="sky-year-export" class="action secondary" type="button">Скачать события (.ics)</button>
+          </div>
+        </details>
+      </article>
+    </section>
+    <p id="notice" role="status" hidden></p>
+  </main>
+  <nav aria-label="Основное меню">
+    <a href="#catalog"><span aria-hidden="true">✧</span>Отчёты</a>
+    <a href="#sky"><span aria-hidden="true">☽</span>Небо</a>
+    <a href="#profile"><span aria-hidden="true">◎</span>Анкеты</a>
+    <a href="#library"><span aria-hidden="true">▤</span>Мои PDF</a>
+  </nav>
+  <dialog id="mini-chart-dialog" aria-labelledby="mini-chart-title">
+    <section class="panel">
+      <header class="report-practice-header">
+        <h2 id="mini-chart-title">Карта мини-разбора</h2>
+        <form method="dialog"><button type="submit" class="action secondary" aria-label="Закрыть">×</button></form>
+      </header>
+      <p id="mini-chart-profile" class="muted" hidden></p>
+      <p id="mini-chart-status" role="status" hidden></p>
+      <div id="mini-chart-content" class="chart-review-ui"></div>
+    </section>
+  </dialog>
+  <dialog id="mini-week-dialog" aria-labelledby="mini-week-title">
+    <section class="panel">
+      <header class="report-practice-header">
+        <h2 id="mini-week-title">Проба на 7 дней</h2>
+        <form method="dialog"><button type="submit" class="action secondary" aria-label="Закрыть">×</button></form>
+      </header>
+      <p id="mini-week-profile" class="muted"></p>
+      <p id="mini-week-action"></p>
+      <p id="mini-week-dates" class="muted" hidden></p>
+      <p id="mini-week-status" role="status" hidden></p>
+      <button id="mini-week-start" class="action primary" type="button" hidden>Начать пробу</button>
+      <div id="mini-week-reminder" class="practice-result" hidden>
+        <p id="mini-week-reminder-time" class="muted"></p>
+        <button id="mini-week-reminder-toggle" type="button" class="action secondary"></button>
+      </div>
+      <form id="mini-week-form" hidden>
+        <div id="mini-week-fields" class="mini-week-fields"></div>
+        <p class="muted">Запиши целые минуты, если засекал время. Укажи 0, если приступил сразу.</p>
+        <div id="mini-week-timings" class="mini-week-fields"></div>
+        <p id="mini-week-comparison" class="practice-result" aria-live="polite" hidden></p>
+        <div id="mini-week-takeaway" class="mini-week-fields"></div>
+        <div id="mini-week-stored" class="practice-result-saved" hidden></div>
+        <div class="dialog-actions">
+          <button id="mini-week-save" type="submit" class="action primary">Сохранить ответы</button>
+          <button id="mini-week-calendar" type="button" class="action secondary">Скачать дату сверки (.ics)</button>
+        </div>
+      </form>
+      <button id="mini-week-compare-reports" class="action secondary" type="button" hidden>Сравнить полные отчёты</button>
+      <button id="mini-week-repeat" class="action secondary" type="button" hidden>Начать новую неделю</button>
+      <details id="mini-week-history" class="practice-result practice-overview" hidden>
+        <summary id="mini-week-history-label">История проб</summary>
+        <p id="mini-week-history-status" class="muted" role="status" hidden></p>
+        <div id="mini-week-history-entries"></div>
+        <div class="dialog-actions">
+          <button id="mini-week-history-newer" class="action secondary" type="button" hidden>Новее</button>
+          <button id="mini-week-history-older" class="action secondary" type="button" hidden>Раньше</button>
+        </div>
+      </details>
+    </section>
+  </dialog>
+  <dialog id="checkout-dialog" aria-labelledby="checkout-title">
+    <form id="checkout-form" class="panel">
+      <h2 id="checkout-title">Для кого отчёт</h2>
+      <label>Для кого отчёт
+        <select id="checkout-profile" name="birth_profile_id" aria-describedby="checkout-profile-details" required></select>
+      </label>
+      <p id="checkout-profile-details" hidden></p>
+      <button id="checkout-birth-time" class="action secondary" type="button" aria-haspopup="dialog" hidden>Проверить время рождения</button>
+      <div id="partner-settings" hidden>
+        <label>Вторая анкета
+          <select id="checkout-partner" name="partner_profile_id" aria-describedby="checkout-partner-details"></select>
+        </label>
+        <p id="checkout-partner-details" hidden></p>
+        <button id="checkout-partner-birth-time" class="action secondary" type="button" aria-haspopup="dialog" hidden>Проверить время второй анкеты</button>
+        <p class="muted">Для сравнения двух карт. Новую анкету можно сохранить кнопкой ниже.</p>
+      </div>
+      <section class="practice-overview" id="checkout-report-contents" aria-labelledby="checkout-contents-heading" aria-live="polite" hidden>
+        <h3 id="checkout-contents-heading">Что войдёт в PDF</h3>
+        <p id="checkout-contents-description"></p>
+      </section>
+      <label id="checkout-finance-focus-label" hidden>Задача финансового плана
+        <select id="checkout-finance-focus" name="finance_focus"></select>
+      </label>
+      <label id="checkout-child-focus-label" hidden>Ситуация для наблюдений
+        <select id="checkout-child-focus" name="child_focus"></select>
+      </label>
+      <details id="checkout-covers" class="cover-choice" hidden>
+        <summary>Оформление PDF</summary>
+        <label>Тема обложки
+          <select id="checkout-cover-theme" name="cover_theme"><option value="">По умолчанию</option></select>
+        </label>
+        <img id="checkout-cover-preview" width="141" height="200" alt="" hidden>
+      </details>
+      <fieldset id="solar-settings" hidden>
+        <legend>Параметры соляра</legend>
+        <label>Год цикла
+          <input id="solar-year" name="year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+                 placeholder="Ближайший цикл">
+        </label>
+        <label>Город, где встретишь соляр
+          <input id="solar-city" name="city" maxlength="255" placeholder="Место рождения">
+        </label>
+        <button id="solar-preview" class="action secondary" type="button">Сравнить с городом рождения</button>
+        <section id="solar-preview-result" class="practice-overview" aria-live="polite" hidden></section>
+        <p>Пустые поля означают ближайший цикл и город рождения.</p>
+        <fieldset id="solar-place-selection" hidden>
+          <legend>Уточни город соляра</legend>
+          <div id="solar-place-options" aria-live="polite"></div>
+        </fieldset>
+      </fieldset>
+      <div id="checkout-trial" hidden>
+        <button id="report-trial" class="action secondary" type="button" aria-controls="report-trial-result">Попробовать бесплатно</button>
+        <section id="report-trial-result" class="practice-overview report-trial" aria-label="Бесплатная проба" aria-live="polite" hidden></section>
+      </div>
+      <div id="checkout-terms" class="checkout-terms" hidden>
+        <a id="checkout-terms-link" target="_blank" rel="noopener">Условия покупки</a>
+        <label class="terms-agreement"><input id="checkout-terms-accepted" type="checkbox"> Я прочитал(а) и принимаю условия</label>
+      </div>
+      <p id="checkout-message" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button id="checkout-pay" class="action primary" type="submit">Открыть счёт</button>
+        <button id="checkout-add-profile" class="action secondary" type="button">Добавить анкету</button>
+        <button id="checkout-cancel" class="action secondary" type="button">Назад</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="checkout-birth-time-dialog" aria-labelledby="checkout-birth-time-title">
+    <div class="panel">
+      <div class="report-practice-header">
+        <h2 id="checkout-birth-time-title" tabindex="-1">Сравнить время</h2>
+        <form method="dialog"><button class="action secondary" type="submit" aria-label="Закрыть проверку">×</button></form>
+      </div>
+      <p id="checkout-birth-time-profile" class="muted"></p>
+      <label id="checkout-birth-time-profile-label" hidden>Анкета для сравнения
+        <select id="checkout-birth-time-profiles"></select>
+      </label>
+      <div id="checkout-birth-time-content"></div>
+      <p id="checkout-birth-time-requirement" class="muted" hidden>Для этого отчёта понадобится анкета с точным временем рождения.</p>
+      <form method="dialog" class="dialog-actions">
+        <button class="action primary" type="submit">К оформлению</button>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="saved-trial-dialog" aria-labelledby="saved-trial-title">
+    <div class="panel">
+      <div class="report-practice-header">
+        <h2 id="saved-trial-title">Сохранённая проба</h2>
+        <form method="dialog"><button class="action secondary" type="submit" aria-label="Закрыть пробу">×</button></form>
+      </div>
+      <button id="saved-trial-practice-back" class="action secondary" type="button" hidden>К неделе отчёта</button>
+      <div id="saved-trial-content" hidden>
+        <form id="saved-trial-form">
+          <p id="saved-trial-current" class="practice-result-saved" tabindex="-1" hidden></p>
+          <section id="saved-trial-exercise" class="practice-overview report-trial" aria-label="Упражнение"></section>
+          <button id="saved-trial-pdf" class="action secondary" type="button">Скачать рабочий лист PDF</button>
+          <div class="practice-result">
+            <label id="saved-trial-note-label" for="saved-trial-note">Моё наблюдение</label>
+            <textarea id="saved-trial-note" rows="4" maxlength="600"></textarea>
+            <div class="dialog-actions">
+              <button id="saved-trial-save" class="action primary" type="submit">Сохранить заметку</button>
+              <button id="saved-trial-delete" class="action secondary" type="button">Удалить пробу</button>
+            </div>
+          </div>
+        </form>
+        <form id="saved-trial-review-form" class="practice-result">
+          <h3>Повторная сверка</h3>
+          <label for="saved-trial-review-day">Дата сверки</label>
+          <input id="saved-trial-review-day" type="date">
+          <label for="saved-trial-review-note">Что получилось при повторной проверке</label>
+          <textarea id="saved-trial-review-note" rows="3" maxlength="600"></textarea>
+          <div class="dialog-actions">
+            <button id="saved-trial-review-save" class="action secondary" type="submit">Сохранить сверку</button>
+            <button id="saved-trial-review-calendar" class="action secondary" type="button" hidden>В календарь (.ics)</button>
+            <button id="saved-trial-reminder" class="action secondary" type="button"
+                    aria-describedby="saved-trial-reminder-status" hidden>Напомнить в Telegram</button>
+          </div>
+          <p id="saved-trial-reminder-status" class="muted" role="status" hidden></p>
+        </form>
+        <button id="saved-trial-reload" class="action secondary" type="button" hidden>Показать сохранённый вариант</button>
+        <button id="saved-trial-buy" class="action secondary" type="button" hidden>К настройкам отчёта</button>
+      </div>
+      <p id="saved-trial-status" class="muted" role="status" hidden></p>
+    </div>
+  </dialog>
+  <dialog id="report-reading-dialog" aria-labelledby="report-reading-title">
+    <div class="panel">
+      <div class="report-practice-header">
+        <h2 id="report-reading-title"></h2>
+        <form method="dialog"><button type="submit" class="action secondary" aria-label="Закрыть отчёт">×</button></form>
+      </div>
+      <p id="report-reading-status" role="status" class="muted" hidden></p>
+      <div id="report-reading-content" hidden>
+        <div id="report-reading-example" hidden>
+          <p class="muted">Фрагменты отчёта по вымышленной анкете.</p>
+          <button id="report-reading-sample-pdf" class="action secondary" type="button">Открыть пример PDF</button>
+          <button id="report-reading-sample-worksheet" class="action secondary" type="button" hidden>Рабочий лист · 1 стр.</button>
+          <button id="report-reading-sample-trial" class="action secondary" type="button" hidden>Попробовать бесплатно</button>
+        </div>
+        <details id="report-reading-calculation" class="practice-result practice-overview" hidden>
+          <summary id="report-reading-calculation-title">Как рассчитан этот отчёт</summary>
+          <dl id="report-reading-calculation-facts"></dl>
+          <button id="report-reading-positions" class="action secondary" type="button" hidden>Скачать положения карты (.csv)</button>
+          <button id="report-reading-sky" class="action secondary" type="button" hidden>Сравнить небо тогда и сейчас</button>
+          <button id="report-reading-solar-sky" class="action secondary" type="button" hidden>Небо в минуту соляра</button>
+          <button id="report-reading-birth-sky" class="action secondary" type="button" hidden>Небо в минуту рождения</button>
+          <button id="report-reading-partner-sky" class="action secondary" type="button" hidden>Небо для второй карты</button>
+          <div id="report-reading-current" hidden>
+            <p class="muted">В отчёте сохранён исходный расчёт. Календарь покажет ближайшие четыре недели по основной анкете, начиная с сегодняшнего дня.</p>
+            <button id="report-reading-current-calendar" class="action secondary" type="button">Открыть актуальные транзиты</button>
+          </div>
+        </details>
+        <details id="report-reading-chart" class="practice-result practice-overview" hidden>
+          <summary>Разобрать карту</summary>
+          <div id="report-reading-chart-content" class="chart-review-ui"></div>
+        </details>
+        <label>Оглавление <select id="report-reading-chapter"></select></label>
+        <label id="report-reading-month-label" hidden>
+          <span id="report-reading-month-caption">Личный месяц</span> <select id="report-reading-month"></select>
+        </label>
+        <div class="reading-chapter-controls">
+          <div class="reading-progress">
+            <p id="report-reading-position" class="muted" aria-live="polite"></p>
+            <button id="report-reading-start" type="button" hidden>С начала</button>
+          </div>
+          <button id="report-reading-bookmark" class="action secondary" type="button" hidden>Добавить закладку</button>
+        </div>
+        <details id="report-reading-bookmarks" class="practice-result practice-overview" hidden>
+          <summary id="report-reading-bookmarks-label">Мои закладки</summary>
+          <ul id="report-reading-bookmarks-list" class="reading-saved-list"></ul>
+        </details>
+        <details id="report-reading-house-notes" class="practice-result practice-overview" hidden>
+          <summary>Мои наблюдения</summary>
+          <ul id="report-reading-house-notes-list" class="reading-saved-list"></ul>
+        </details>
+        <p id="report-reading-bookmark-status" class="muted" role="status" hidden></p>
+        <p id="report-reading-position-status" class="muted" role="status" hidden></p>
+        <article id="report-reading-article">
+          <h3 id="report-reading-heading" tabindex="-1"></h3>
+          <div id="report-reading-body"></div>
+        </article>
+        <div class="report-actions reading-step-actions" role="group" aria-label="Навигация по главам">
+          <button id="report-reading-prev" class="action secondary" type="button">Предыдущая</button>
+          <button id="report-reading-next" class="action primary" type="button">Следующая</button>
+        </div>
+        <div class="report-actions reading-related">
+          <button id="report-reading-practice" class="action secondary" type="button" hidden>Открыть план</button>
+          <button id="report-reading-month-plan" class="action secondary" type="button" hidden>Месяцы отчёта</button>
+          <button id="report-reading-solar" class="action secondary" type="button" hidden>Годовой дневник</button>
+          <button id="report-reading-pdf" class="action secondary" type="button" hidden>Скачать PDF</button>
+        </div>
+        <section id="report-first-step" class="practice-result" aria-labelledby="report-first-step-title" hidden>
+          <h3 id="report-first-step-title"></h3>
+          <div id="report-first-step-choices" class="report-actions"></div>
+          <p id="report-first-step-help" hidden></p>
+          <button id="report-first-step-open" class="action secondary" type="button" hidden>К первому упражнению</button>
+          <p id="report-first-step-status" class="muted" role="status" hidden></p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="report-months-dialog" aria-labelledby="report-months-heading">
+    <div class="panel report-practice-panel">
+      <header class="report-practice-header">
+        <h2 id="report-months-heading">Месяцы отчёта</h2>
+        <form method="dialog"><button id="report-months-close" type="submit" class="action secondary" aria-label="Закрыть">×</button></form>
+      </header>
+      <p id="report-months-title" class="muted"></p>
+      <p id="report-months-focus" class="muted" hidden></p>
+      <p id="report-months-status" role="status" hidden></p>
+      <button id="report-months-reload" class="action secondary" type="button" hidden>Обновить запись</button>
+      <div id="report-months-content" hidden>
+        <details id="report-months-unfinished" class="practice-result" hidden>
+          <summary id="report-months-unfinished-count"></summary>
+          <ul id="report-months-unfinished-items"></ul>
+        </details>
+        <div id="report-months-year" class="practice-result" hidden>
+          <p id="report-months-year-label">12 месяцев, начиная с месяца выпуска. Сверки в конце каждого месяца.</p>
+          <button id="report-months-calendar" class="action secondary" type="button">Скачать календарь (.ics)</button>
+          <div id="report-months-upcoming" hidden>
+            <p class="muted"><time id="report-months-upcoming-date"></time></p>
+            <button id="report-months-open-upcoming" class="action secondary" type="button">К ближайшей сверке</button>
+          </div>
+          <details class="report-month-overview" id="report-months-overview">
+            <summary id="report-months-overview-title"></summary>
+            <div class="report-month-tiles" id="report-months-tiles"></div>
+          </details>
+          <details class="practice-result" id="report-month-blocks" hidden>
+            <summary>Сверки за три месяца</summary>
+            <details class="practice-result" id="quarter-review-example" hidden>
+              <summary>Заполненный пример</summary>
+              <p class="muted">Вымышленная ситуация</p>
+              <h3 data-quarter-example-title></h3>
+              <ol data-quarter-example-observations></ol>
+              <p><strong>Вывод</strong><br><span data-quarter-example-summary></span></p>
+              <p><strong>Следующий шаг</strong><br><span data-quarter-example-step></span></p>
+            </details>
+            <div id="report-month-block-items"></div>
+            <template id="report-quarter-editor">
+              <form class="practice-result">
+                <label><span data-review-summary-label>Вывод за три месяца</span><textarea name="summary" rows="3"></textarea></label>
+                <label>Следующий шаг<textarea name="next_step" rows="2"></textarea></label>
+                <div data-quarter-conflict hidden></div>
+                <div class="report-actions">
+                  <button class="action primary" type="submit">Сохранить итог сверки</button>
+                  <button class="action secondary" type="button" data-quarter-delete hidden>Очистить итог сверки</button>
+                </div>
+                <p class="muted" data-quarter-status role="status" hidden></p>
+              </form>
+            </template>
+          </details>
+          <details class="practice-result" id="report-year-review" hidden>
+            <summary id="report-year-review-heading">Итог года отчёта</summary>
+            <p data-year-review-period></p>
+            <div data-year-review-sources></div>
+            <p class="muted" id="report-year-review-question" data-year-review-question></p>
+            <div data-year-review-editor></div>
+            <section class="practice-result" id="report-year-followup" aria-labelledby="report-year-followup-heading" hidden>
+              <h3 id="report-year-followup-heading" tabindex="-1">Сверка следующего шага</h3>
+              <p class="practice-result-saved" data-year-followup-step></p>
+              <p class="muted" role="status" data-year-followup-status hidden></p>
+              <p class="practice-result-saved" data-year-followup-saved hidden></p>
+              <form id="report-year-followup-form" aria-label="Сверка следующего шага">
+                <label>Дата сверки <input type="date" name="review_on" required></label>
+                <label>Что получилось <textarea name="result" rows="3"></textarea></label>
+                <div class="report-actions">
+                  <button class="primary action" type="submit">Назначить сверку</button>
+                  <button class="secondary action" type="button" id="report-year-followup-remove" hidden>Удалить сверку</button>
+                </div>
+              </form>
+              <button class="action secondary" id="report-year-followup-calendar" type="button" hidden>Скачать событие (.ics)</button>
+              <div id="report-year-reminder" class="practice-result" hidden>
+                <p class="muted" id="report-year-reminder-status" role="status"></p>
+                <button class="action secondary" id="report-year-reminder-toggle" type="button">Напомнить в Telegram</button>
+              </div>
+            </section>
+            <details class="practice-result" id="report-year-history" hidden>
+              <summary>История итогов</summary>
+              <div id="report-year-history-items"></div>
+            </details>
+          </details>
+        </div>
+        <section id="report-months-reminders" class="practice-result" aria-labelledby="report-months-reminders-title" hidden>
+          <h3 id="report-months-reminders-title">Напоминания в Telegram</h3>
+          <p id="report-months-reminders-time" class="muted"></p>
+          <button id="report-months-reminders-toggle" class="action secondary" type="button"></button>
+        </section>
+        <label>Месяц <select id="report-months-period"></select></label>
+        <button id="report-year-review-open" class="action secondary" type="button" hidden>К итогу года</button>
+        <section class="practice-result" aria-labelledby="report-months-theme">
+          <h3 id="report-months-theme" tabindex="-1"></h3>
+          <p id="report-months-source" class="muted" hidden></p>
+          <dl id="report-months-formula" class="report-month-formulas muted" hidden></dl>
+          <p id="report-months-action"></p>
+          <ol id="report-months-questions"></ol>
+          <div id="report-month-invitation"></div>
+        </section>
+        <details id="report-month-previous-quarter" class="practice-result practice-overview" hidden>
+          <summary>Из предыдущей трёхмесячной сверки</summary>
+          <div id="report-month-previous-quarter-content"></div>
+          <button class="action secondary" type="button" data-reuse-month-step hidden>Взять шаг из сверки</button>
+          <button class="action secondary" type="button" id="report-month-previous-quarter-open">К сверке</button>
+        </details>
+        <details id="report-month-birthday" class="practice-result practice-overview" hidden>
+          <summary id="report-month-birthday-title">Проба по числу дня рождения</summary>
+          <ul data-birthday-actions></ul>
+          <p data-birthday-instruction></p>
+          <p><strong>Через неделю</strong> · <span data-birthday-question></span></p>
+          <button class="action secondary" type="button" data-reuse-month-step hidden>Взять пробу на неделю</button>
+        </details>
+        <details id="report-month-year-practice" class="practice-result practice-overview" hidden>
+          <summary id="report-month-year-title">Шаг личного года</summary>
+          <p class="muted" data-year-formula></p>
+          <p data-year-action></p>
+          <p><strong>Что записать</strong> · <span data-year-evidence></span></p>
+          <p data-year-question></p>
+          <div data-personal-year-step hidden>
+            <p><strong>Сохранённый шаг из «Моего личного года»</strong></p>
+            <p class="practice-result-saved" data-personal-year-text></p>
+            <button class="action secondary" type="button" data-reuse-month-step="personal-year" hidden>Взять мой шаг на месяц</button>
+          </div>
+          <button class="action secondary" type="button" data-reuse-month-step hidden>Взять шаг из главы</button>
+        </details>
+        <details id="report-month-finance" class="practice-result practice-overview" hidden>
+          <summary>Замеры и следующий шаг</summary>
+          <p>Из четырёхнедельного финансового плана этого отчёта.</p>
+          <div class="finance-measurement-comparison" data-finance-rows></div>
+          <section data-finance-control hidden>
+            <h4>Повторный и контрольный замеры</h4>
+            <div class="finance-measurement-comparison" data-finance-control-rows></div>
+          </section>
+          <div data-finance-choice></div>
+          <button class="action secondary" type="button" data-reuse-month-step hidden>Взять шаг на месяц</button>
+        </details>
+        <details id="report-month-pair" class="practice-result practice-overview" hidden>
+          <summary id="report-month-pair-title">Шаг из парной сверки</summary>
+          <p class="practice-result-saved" data-pair-step></p>
+          <p>По чему каждый из вас заметит результат?</p>
+          <button class="action secondary" type="button" data-reuse-month-step hidden>Взять шаг в черновик</button>
+        </details>
+        <details id="report-month-support" class="practice-result practice-overview" hidden>
+          <summary id="report-month-support-title"></summary>
+          <p><strong>Что заметили</strong></p>
+          <p class="practice-result-saved" data-child-observed></p>
+          <div data-child-decision hidden>
+            <p><strong>Что попробуете дальше</strong></p>
+            <p class="practice-result-saved" data-child-step></p>
+            <p data-child-question></p>
+          </div>
+          <button class="action secondary" type="button" data-reuse-month-step hidden>Взять шаг в черновик</button>
+        </details>
+        <details id="report-month-career" class="practice-result practice-overview" hidden>
+          <summary id="report-month-career-title"></summary>
+          <div id="report-month-career-observation" hidden>
+            <p><strong>Как сравнились пробы</strong></p>
+            <p id="report-month-career-observed" class="practice-result-saved"></p>
+          </div>
+          <p><strong>Следующая проба</strong></p>
+          <p id="report-month-career-intention" class="practice-result-saved"></p>
+          <button id="report-month-career-back" class="action secondary" type="button">К карьерной сверке</button>
+          <button class="action secondary" type="button" data-reuse-month-step hidden>Взять шаг и дату в черновик</button>
+        </details>
+        <details id="report-month-week-reference" class="practice-result practice-overview" hidden>
+          <summary id="report-month-week-reference-title">Что взять из недельного плана</summary>
+          <div id="report-month-week-choice" hidden>
+            <label for="report-month-source-week">Запись недели</label>
+            <select id="report-month-source-week"></select>
+          </div>
+          <p><strong data-week-title></strong></p>
+          <p class="practice-result-saved"></p>
+          <p data-review-question></p>
+          <button class="action secondary" type="button" data-reuse-month-step hidden>Взять в черновик шага</button>
+        </details>
+        <details id="report-month-recent" class="practice-result practice-overview" hidden>
+          <summary></summary>
+          <p class="practice-result-saved" data-month-source-step hidden></p>
+          <p class="practice-result-saved" data-month-source-result></p>
+          <p data-review-question></p>
+          <button class="action secondary" type="button" data-reuse-month-step hidden>Взять шаг за основу</button>
+          <button class="action secondary" type="button" data-compare-month-result hidden>Сравнить итоги</button>
+        </details>
+        <details id="report-month-personal" class="practice-result practice-overview" hidden>
+          <summary>Запись из «Личного месяца»</summary>
+          <p class="practice-result-saved" data-personal-text></p>
+          <p data-personal-question></p>
+          <p class="muted" data-personal-limit hidden>Для итога выбери часть записи до 600 символов.</p>
+          <button id="report-month-personal-copy" class="action secondary" type="button" hidden>Подставить в черновик итога</button>
+        </details>
+        <details id="report-month-daily" class="practice-result practice-overview" hidden>
+          <summary>Дневные наблюдения</summary>
+          <p data-daily-status class="muted" aria-live="polite"></p>
+          <p data-daily-question hidden></p>
+          <ul data-daily-list></ul>
+        </details>
+        <details id="report-month-previous" class="practice-result practice-overview" hidden>
+          <summary id="report-month-previous-title"></summary>
+          <p class="muted" id="report-month-previous-basis"></p>
+          <p class="practice-result-saved" data-month-source-step hidden></p>
+          <p class="practice-result-saved" id="report-month-previous-note" data-month-source-result></p>
+          <p id="report-month-previous-question" data-review-question></p>
+          <button class="action secondary" type="button" data-reuse-month-step hidden>Взять шаг за основу</button>
+          <button class="action secondary" type="button" data-compare-month-result hidden>Сравнить итоги по теме</button>
+        </details>
+        <form id="report-months-form" class="practice-result">
+          <p id="report-months-saved" class="practice-result-saved" hidden></p>
+          <label for="report-months-intention" id="report-months-intention-label">Мой шаг на месяц</label>
+          <textarea id="report-months-intention" rows="2" aria-describedby="report-months-intention-hint"></textarea>
+          <p id="report-months-intention-hint" class="muted"></p>
+          <label for="report-months-review-on">Дата сверки</label>
+          <input id="report-months-review-on" type="date" aria-describedby="report-months-review-hint">
+          <p id="report-months-review-hint" class="muted">Если оставить поле пустым, сверка будет в последний день месяца.</p>
+          <label for="report-months-note" id="report-months-label">Моё наблюдение</label>
+          <textarea id="report-months-note" rows="5" aria-describedby="report-months-hint"></textarea>
+          <p id="report-months-hint" class="muted"></p>
+          <div class="report-actions">
+            <button id="report-months-save" class="action primary" type="submit">Сохранить запись</button>
+            <button id="report-months-delete" class="action secondary" type="button" hidden>Удалить запись</button>
+          </div>
+        </form>
+        <details id="report-month-review" class="practice-result practice-overview" hidden>
+          <summary id="report-month-review-title">Сохранённые итоги</summary>
+          <div id="report-month-review-controls" class="solar-review-controls" hidden>
+            <label>Первый месяц<select id="report-month-review-first" aria-label="Первый месяц"></select></label>
+            <label>Второй месяц<select id="report-month-review-second" aria-label="Второй месяц"></select></label>
+          </div>
+          <div id="report-month-review-cards" class="solar-review-comparison" aria-live="polite"></div>
+          <p id="report-month-review-question" hidden></p>
+          <button id="report-month-notes-download" class="action secondary" type="button">Скачать записи (.txt)</button>
+        </details>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="report-practice-dialog" aria-labelledby="report-practice-heading">
+    <div class="panel report-practice-panel">
+      <header class="report-practice-header">
+        <h2 id="report-practice-heading">План на четыре недели</h2>
+        <form method="dialog"><button id="report-practice-close" type="submit" class="action secondary" aria-label="Закрыть">×</button></form>
+      </header>
+      <p id="report-practice-title" class="muted"></p>
+      <p id="report-practice-source" class="muted" hidden>Дополнительная практика для этого отчёта.</p>
+      <p id="report-practice-status" role="status" class="muted" hidden></p>
+      <button id="report-practice-reload" class="action secondary" type="button" hidden>Загрузить план</button>
+      <div id="report-practice-content" hidden>
+        <div class="report-practice-meter">
+          <progress id="report-practice-meter" max="4" value="0" aria-label="Выполненные недели"></progress>
+          <span id="report-practice-count"></span>
+        </div>
+        <button id="report-practice-own-reviews" class="action secondary" type="button">Сверки этого отчёта</button>
+        <section id="vip-start" class="practice-result" aria-labelledby="practice-vip-start-title" hidden>
+          <h3 id="practice-vip-start-title">С чего начать</h3>
+          <p>Выбери одну тему. В заметке запиши, когда начнёшь, сколько времени выделишь и по какому факту оценишь результат.</p>
+          <div id="practice-vip-choices"></div>
+          <aside id="practice-vip-month" hidden>
+            <h4>Вопрос личного месяца</h4>
+            <p id="practice-vip-formula" class="muted"></p>
+            <p id="practice-vip-question"></p>
+          </aside>
+          <details id="vip-goal" class="practice-vip-choice" hidden>
+            <summary>План одной цели</summary>
+            <p id="practice-vip-goal-action"></p>
+            <dl id="practice-vip-goal-fields"></dl>
+            <button id="practice-vip-goal-insert" type="button" class="action secondary">Добавить план в запись</button>
+          </details>
+        </section>
+        <section id="report-practice-conversation" class="practice-result" aria-labelledby="practice-conversation-title" hidden>
+          <h3 id="practice-conversation-title">Десять минут для разговора</h3>
+          <details id="practice-pair-perspectives" class="practice-overview" hidden>
+            <summary>Два взгляда на одну ситуацию</summary>
+            <div id="practice-pair-topics"></div>
+          </details>
+          <h4 id="practice-conversation-topic"></h4>
+          <p id="practice-conversation-basis" class="muted"></p>
+          <p id="practice-conversation-situation"></p>
+          <p id="practice-conversation-question"></p>
+          <ol id="practice-conversation-steps"></ol>
+          <p id="practice-conversation-result"></p>
+          <details id="practice-pair-example" class="practice-overview" hidden>
+            <summary></summary>
+            <ul></ul>
+          </details>
+          <button id="practice-conversation-insert" type="button" class="action secondary">Вставить шаблон заметки</button>
+          <details id="practice-pair-cards" class="practice-overview" hidden>
+            <summary>Карточки для двоих</summary>
+            <div id="practice-pair-card-items"></div>
+          </details>
+        </section>
+        <section id="child-observations" class="practice-result" aria-labelledby="practice-observations-title" hidden>
+          <h3 id="practice-observations-title">Лист наблюдений на неделю</h3>
+          <p class="muted">Упражнение для взрослого · <span id="practice-observations-age"></span></p>
+          <p id="practice-observations-situation"></p>
+          <p>Запишите два обычных эпизода и два похожих эпизода с одним изменением. В каждой записи отметьте день, обстановку и то, что сделал или сказал ребёнок.</p>
+          <p id="practice-observations-change"></p>
+          <p id="practice-observations-observe"></p>
+          <details>
+            <summary>Пример записи</summary>
+            <p id="practice-observations-example"></p>
+          </details>
+          <details id="child-comparison-example" hidden>
+            <summary></summary>
+            <p id="child-comparison-intro" class="muted"></p>
+            <p id="child-comparison-setting"></p>
+            <ol id="child-comparison-episodes" role="list"></ol>
+            <p><strong>Что можно сравнить</strong> <span id="child-comparison-summary"></span></p>
+            <p><strong>Следующая проба</strong> <span id="child-comparison-step"></span></p>
+          </details>
+          <p>В конце недели сравните записи и решите, что повторить или упростить.</p>
+          <button id="practice-observations-insert" type="button" class="action secondary">Вставить шаблон наблюдений</button>
+          <details id="child-support-review" hidden>
+            <summary>Сверка поддержки</summary>
+            <section id="child-support-notes" class="practice-result" aria-labelledby="child-support-notes-title" hidden>
+              <h4 id="child-support-notes-title">Наблюдения первой недели</h4>
+              <div id="child-support-groups"></div>
+              <p id="child-support-decision" hidden></p>
+            </section>
+            <p id="child-support-action"></p>
+            <p id="child-support-example"></p>
+            <p id="child-support-step" hidden></p>
+            <p id="child-support-day" hidden></p>
+            <p id="child-support-date-hint" class="muted">Чтобы скачать событие, сохрани день, месяц и год в поле «Дата сверки».</p>
+            <button id="child-support-calendar" type="button" class="action secondary" hidden>Скачать дату сверки (.ics)</button>
+            <div id="child-support-actions"></div>
+            <section id="child-support-outcome" class="practice-result" aria-labelledby="child-support-outcome-title" hidden>
+              <h4 id="child-support-outcome-title">Итог повторной сверки</h4>
+              <p id="child-support-outcome-step"></p>
+              <section id="child-support-comparison" aria-labelledby="child-support-comparison-title" hidden>
+                <h5 id="child-support-comparison-title"></h5>
+                <div id="child-support-comparison-results" class="solar-review-comparison"></div>
+                <p id="child-support-comparison-question"></p>
+              </section>
+              <p id="child-support-outcome-status" class="muted" role="status"></p>
+              <button id="child-support-month" type="button" class="action secondary" hidden>Продолжить в плане месяца</button>
+              <div id="child-support-outcome-draft" hidden></div>
+              <form id="child-support-outcome-form">
+                <label>Что заметили при повторе<textarea name="observed" maxlength="160" rows="3"></textarea></label>
+                <label>Что попробуете дальше<textarea name="decision" maxlength="160" rows="3"></textarea></label>
+                <button type="submit" class="action secondary">Сохранить итог</button>
+              </form>
+              <details id="child-support-outcome-history" hidden>
+                <summary>Прежние сверки поддержки</summary>
+                <div></div>
+              </details>
+            </section>
+          </details>
+        </section>
+        <details id="relationship-practice" class="practice-result practice-overview" hidden>
+          <summary id="relationship-practice-heading"></summary>
+          <p id="relationship-practice-basis" class="muted" hidden></p>
+          <p id="relationship-practice-lead" hidden></p>
+          <p id="relationship-practice-intro"></p>
+          <h4 id="relationship-practice-case" hidden></h4>
+          <section id="pair-checkin" class="practice-result" aria-labelledby="pair-checkin-title" hidden>
+            <h4 id="pair-checkin-title">Сохранено после разговора</h4>
+            <ul id="pair-checkin-fields"></ul>
+            <div class="journal-actions">
+              <button id="pair-checkin-download" type="button" class="action secondary" hidden>Скачать дату сверки (.ics)</button>
+            </div>
+            <form id="pair-checkin-date-form" hidden>
+              <label>Новая дата сверки
+                <input id="pair-checkin-date" type="date" min="1900-01-01" max="2100-12-31" required>
+              </label>
+              <button type="submit" class="action secondary">Сохранить дату</button>
+            </form>
+            <p id="pair-checkin-date-status" class="muted" role="status" hidden></p>
+            <div id="pair-checkin-reminder" class="journal-actions" hidden>
+              <button id="pair-checkin-reminder-toggle" type="button" class="action secondary" hidden>Напомнить в Telegram</button>
+              <p id="pair-checkin-reminder-time" class="muted"></p>
+              <p id="pair-checkin-reminder-status" class="muted" role="status" hidden></p>
+            </div>
+          </section>
+          <div id="pair-agreement" hidden>
+            <form id="pair-agreement-form">
+              <h4>Наблюдения после пробы</h4>
+              <p>Запишите по одному наблюдению от каждого. Можно сохранить одно и вернуться за вторым.</p>
+              <p id="pair-agreement-legacy" hidden></p>
+              <div id="pair-agreement-fields"></div>
+              <button type="submit" class="action secondary">Сохранить сверку</button>
+              <button id="pair-agreement-month" type="button" class="action secondary" hidden>Перенести пробу в план месяца</button>
+              <p id="pair-agreement-status" class="muted" role="status" hidden></p>
+            </form>
+          </div>
+          <ul id="relationship-practice-fields" aria-label="Шаги упражнения"></ul>
+          <p id="relationship-practice-example" class="practice-comparison-question" hidden></p>
+          <div id="relationship-practice-actions"></div>
+        </details>
+        <section id="relationship-request-review" class="practice-result practice-overview"
+                 aria-labelledby="relationship-request-review-heading" hidden>
+          <h3 id="relationship-request-review-heading" tabindex="-1"></h3>
+          <p id="relationship-request-review-intro"></p>
+          <details id="relationship-request-previous" hidden>
+            <summary>Из второй недели</summary>
+            <ul id="relationship-request-previous-fields"></ul>
+          </details>
+          <p id="relationship-request-review-empty" class="muted" hidden>
+            Можешь записать просьбу и отклик во второй неделе или подвести итог по памяти.
+          </p>
+          <div id="relationship-request-review-actions"></div>
+          <h4 id="relationship-request-review-case" hidden></h4>
+          <ul id="relationship-request-review-fields" aria-label="Вопросы для сверки"></ul>
+          <p id="relationship-request-review-decision" class="practice-comparison-question"></p>
+        </section>
+        <section id="report-practice-finance" class="practice-result" aria-labelledby="report-practice-finance-title" hidden>
+          <h3 id="report-practice-finance-title">Финансовые даты отчёта</h3>
+          <p id="report-practice-finance-range" class="muted"></p>
+          <details id="report-practice-finance-details">
+            <summary>Даты и вопросы</summary>
+            <ol id="report-practice-finance-list"></ol>
+          </details>
+          <button id="report-practice-finance-download" type="button" class="action secondary">Скачать финансовые даты (.ics)</button>
+        </section>
+        <section id="finance-current" class="practice-result" aria-labelledby="finance-current-title" hidden>
+          <h3 id="finance-current-title">Ближайшие 30 дней</h3>
+          <p>Новый период рассчитывается по карте из отчёта. Даты PDF и прошлые замеры сохранены.</p>
+          <button id="finance-current-load" type="button" class="action secondary">Рассчитать от сегодня</button>
+          <p id="finance-current-status" class="muted" role="status"></p>
+          <button id="finance-current-download" type="button" class="action secondary" hidden>Скачать период (.ics)</button>
+          <button id="finance-current-worksheet" type="button" class="action secondary" hidden>Открыть свои замеры</button>
+          <details id="finance-note-history" class="practice-result" hidden>
+            <summary>Записанные итоги</summary>
+            <ul></ul>
+            <button id="finance-results-download" type="button" class="action secondary">Скачать итоги (.txt)</button>
+          </details>
+          <div id="finance-note-compare"></div>
+          <template id="finance-note-compare-template">
+            <details class="practice-result">
+              <summary>Сравнить финансовые итоги</summary>
+              <form>
+                <div class="solar-review-controls">
+                  <label>Тема <select name="topic"></select></label>
+                  <label>Первая дата <select name="first"></select></label>
+                  <label>Вторая дата <select name="second"></select></label>
+                </div>
+                <button type="submit" class="action secondary">Сравнить даты</button>
+              </form>
+              <p class="muted" role="status"></p>
+              <div class="solar-review-comparison"></div>
+              <p data-compare-question hidden></p>
+            </details>
+          </template>
+          <ol id="finance-current-events" hidden></ol>
+          <template id="finance-previous-note">
+            <details class="practice-result" hidden>
+              <summary></summary>
+              <p class="practice-result-saved" data-finance-previous-text></p>
+              <p data-finance-previous-question></p>
+            </details>
+          </template>
+          <template id="finance-date-note">
+            <details class="practice-result">
+              <summary>Записать итог</summary>
+              <form>
+                <label>Итог <textarea rows="3" maxlength="600"></textarea></label>
+                <p class="muted" data-current-note hidden></p>
+                <p class="muted" role="status"></p>
+                <button class="action secondary" type="submit">Сохранить итог</button>
+              </form>
+            </details>
+          </template>
+        </section>
+        <details id="finance-worksheet" class="practice-result practice-overview" hidden>
+          <summary>Рабочий лист проверки</summary>
+          <h3 id="finance-worksheet-label"></h3>
+          <p id="finance-worksheet-setup"></p>
+          <p id="finance-worksheet-timeline" class="muted" hidden></p>
+          <section id="finance-measurements" aria-label="Числовые замеры" hidden>
+            <div id="finance-repeat" class="practice-result" hidden>
+              <p id="finance-repeat-day"></p>
+              <div class="report-actions">
+                <button id="finance-repeat-schedule" class="action secondary" type="button">Выбрать дату начала плана</button>
+                <button id="finance-repeat-calendar" class="action secondary" type="button" hidden>Скачать дату замера (.ics)</button>
+                <button id="finance-repeat-open" class="action secondary" type="button">К повторному замеру</button>
+              </div>
+            </div>
+            <div id="finance-measurement-forms" class="finance-measurement-forms"></div>
+            <div id="finance-measurement-comparison" class="finance-measurement-comparison" aria-live="polite"></div>
+            <section id="finance-followup" class="practice-result" aria-labelledby="finance-followup-title" hidden>
+              <h4 id="finance-followup-title"></h4>
+              <p id="finance-followup-question"></p>
+              <p id="finance-followup-status" class="muted" hidden></p>
+              <div id="finance-followup-fields" class="finance-measurement-forms"></div>
+              <button type="button" id="finance-followup-calendar" class="action secondary" hidden>Скачать дату сверки (.ics)</button>
+              <div id="finance-followup-reminder" class="journal-actions" hidden>
+                <button id="finance-followup-reminder-toggle" type="button" class="action secondary" hidden>Напомнить о сверке</button>
+                <p id="finance-followup-reminder-time" class="muted"></p>
+                <p id="finance-followup-reminder-status" class="muted" role="status" hidden></p>
+              </div>
+              <section id="finance-control" aria-labelledby="finance-control-title" hidden>
+                <h4 id="finance-control-title">Контрольный замер</h4>
+                <p class="muted">Сравни те же показатели в похожих условиях.</p>
+                <div id="finance-control-fields" class="finance-measurement-forms"></div>
+                <div id="finance-control-comparison" class="finance-measurement-comparison"></div>
+              </section>
+            </section>
+          </section>
+          <ul id="finance-worksheet-rows" aria-label="Показатели для двух замеров"></ul>
+          <details>
+            <summary>Пример заполнения</summary>
+            <p id="finance-worksheet-example"></p>
+          </details>
+          <p id="finance-worksheet-decision" class="practice-comparison-question"></p>
+          <div id="finance-worksheet-actions" class="journal-actions"></div>
+        </details>
+        <section id="practice-career-continuation" class="practice-continuation" aria-labelledby="practice-career-heading" hidden>
+          <h3 id="practice-career-heading">Следующая карьерная сверка</h3>
+          <p id="practice-career-caption" class="muted"></p>
+          <button id="practice-career-open" type="button" class="action secondary" hidden>Открыть месяц сверки</button>
+        </section>
+        <details id="report-practice-results" class="practice-result practice-overview" hidden>
+          <summary>Итоги практики</summary>
+          <section id="practice-comparison" aria-labelledby="practice-comparison-title" hidden>
+            <h3 id="practice-comparison-title">Сравнить недели</h3>
+            <div id="practice-comparison-controls" class="solar-review-controls" hidden>
+              <label>Первая неделя<select id="practice-comparison-first"></select></label>
+              <label>Вторая неделя<select id="practice-comparison-second"></select></label>
+            </div>
+            <div id="practice-comparison-cards" class="solar-review-comparison" aria-live="polite"></div>
+            <p id="practice-comparison-question" class="practice-comparison-question"></p>
+          </section>
+          <section id="practice-month-continuation" class="practice-continuation" aria-labelledby="practice-month-heading" hidden>
+            <h3 id="practice-month-heading"></h3>
+            <p id="practice-month-caption" class="muted"></p>
+            <p id="practice-month-action"></p>
+            <p id="practice-month-prompt">Возьми один вывод из недель и проверь его в этом упражнении.</p>
+            <button id="practice-month-open" type="button" class="action secondary"></button>
+          </section>
+          <details id="practice-results-list" open>
+            <summary id="practice-results-list-heading" hidden>Все результаты</summary>
+            <ul id="report-practice-result-items" aria-label="Сохранённые результаты и отметки"></ul>
+          </details>
+          <button id="report-practice-results-download" type="button" class="action secondary">Скачать итоги (.txt)</button>
+          <p id="report-practice-export-archive" class="muted" hidden>В файл войдут и записи к прежним версиям плана.</p>
+          <section id="report-practice-repeat" aria-labelledby="practice-repeat-heading" hidden>
+            <h3 id="practice-repeat-heading">Повтор упражнения</h3>
+            <section id="report-practice-repeat-active" hidden>
+              <p id="report-practice-repeat-context"></p>
+              <p id="report-practice-repeat-action"></p>
+              <p id="report-practice-repeat-criterion" class="muted"></p>
+              <p id="report-practice-repeat-original" class="practice-result-saved" hidden></p>
+              <form id="report-practice-repeat-result-form">
+                <label>Что изменилось после повтора?
+                  <textarea id="report-practice-repeat-result" rows="3" maxlength="600" required></textarea>
+                </label>
+                <button type="submit" class="action secondary">Сохранить результат повтора</button>
+                <button id="report-practice-repeat-cancel" type="button" class="action secondary">Убрать дату</button>
+              </form>
+              <button id="report-practice-repeat-download" class="action secondary" type="button">Скачать событие (.ics)</button>
+              <div id="report-practice-repeat-reminder" class="practice-result" hidden>
+                <p id="report-practice-repeat-reminder-time" class="muted"></p>
+                <button id="report-practice-repeat-reminder-toggle" class="action secondary"
+                        type="button">Напомнить в Telegram</button>
+              </div>
+            </section>
+            <form id="report-practice-repeat-form" class="solar-review-controls">
+              <label>Упражнение<select id="report-practice-repeat-week" required></select></label>
+              <label>Дата повтора<input id="report-practice-repeat-day" type="date" required></label>
+              <button id="report-practice-repeat-save" class="action secondary" type="submit">Запланировать повтор</button>
+            </form>
+            <p id="report-practice-repeat-status" role="status" class="muted" hidden></p>
+            <details id="report-practice-repeat-history" hidden>
+              <summary>История повторов</summary>
+              <ul id="report-practice-repeat-entries"></ul>
+            </details>
+          </section>
+        </details>
+        <form id="report-practice-schedule">
+          <label>Дата начала<input id="report-practice-start" type="date" max="9999-12-04" required></label>
+          <button id="report-practice-save" type="submit" class="action secondary">Сохранить дату</button>
+        </form>
+        <div id="report-practice-export" hidden>
+          <button id="report-practice-download" type="button" class="action secondary">Скачать 4 даты сверки</button>
+          <p class="muted">Открой файл .ics в своём календаре. При переносе плана скачай файл заново и удали прежние события.</p>
+        </div>
+        <section id="report-practice-reminders" aria-labelledby="reminders-heading" hidden>
+          <h3 id="reminders-heading">Напоминания в Telegram</h3>
+          <p id="reminders-timezone" class="muted"></p>
+          <p class="muted">Бот напомнит в день сверки, если неделя ещё открыта.</p>
+          <button id="report-practice-reminder-toggle" type="button" class="action secondary">Включить напоминания</button>
+        </section>
+        <ol id="report-practice-weeks" class="report-practice-weeks"></ol>
+        <details id="report-practice-archive" class="practice-result" hidden>
+          <summary>Записи к прежним версиям плана</summary>
+          <div id="report-practice-archive-items"></div>
+          <p id="report-practice-archive-status" class="muted" role="status"></p>
+        </details>
+        <button id="report-practice-journal" class="action secondary" type="button" hidden>Открыть личный дневник</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="solar-journal-dialog" aria-labelledby="solar-journal-title">
+    <div class="panel">
+      <header class="report-practice-header">
+        <h2 id="solar-journal-title">Годовой дневник</h2>
+        <form method="dialog"><button type="submit" class="action secondary" aria-label="Закрыть">×</button></form>
+      </header>
+      <p id="solar-journal-report" class="muted"></p>
+      <p id="solar-journal-status" role="status" class="muted" hidden></p>
+      <button id="solar-journal-reload" class="action secondary" type="button" hidden>Загрузить сохранённые записи</button>
+      <div id="solar-journal-content" hidden>
+        <p id="solar-journal-focus" class="muted" hidden></p>
+        <section id="solar-measurement-reviews" class="solar-journal-step" aria-labelledby="solar-measurement-reviews-title" hidden>
+          <h4 id="solar-measurement-reviews-title">Незавершённые замеры</h4>
+          <ul id="solar-measurement-review-items"></ul>
+        </section>
+        <section id="solar-cycle-links" class="solar-journal-step" aria-label="Соседние циклы" hidden>
+          <div id="solar-previous-cycle" hidden>
+            <h4 id="solar-previous-cycle-title"></h4>
+            <p id="solar-previous-cycle-goal" class="practice-result-saved"></p>
+            <div class="dialog-actions">
+              <button id="solar-cycle-source" class="action secondary" type="button">К записи прошлого цикла</button>
+              <button id="solar-cycle-carry" class="action secondary" type="button">Взять в черновик приоритета</button>
+            </div>
+          </div>
+          <button id="solar-cycle-next" class="action secondary" type="button" hidden></button>
+        </section>
+        <details id="solar-trial-priority" class="solar-journal-step" hidden>
+          <summary>Приоритет из бесплатной пробы</summary>
+          <dl id="solar-trial-priority-fields"></dl>
+          <button id="solar-trial-carry" class="action secondary" type="button">Подставить в черновик первого периода</button>
+        </details>
+        <div class="report-practice-meter">
+          <progress id="solar-journal-meter" max="12" value="0" aria-label="Периоды с наблюдениями"></progress>
+          <span id="solar-journal-count"></span>
+        </div>
+        <details id="solar-quarter-overview" class="practice-result practice-overview" hidden>
+          <summary>Кварталы соляра</summary>
+          <label class="solar-journal-choice">Квартал<select id="solar-quarter-select"></select></label>
+          <p><strong id="solar-quarter-title"></strong></p>
+          <p id="solar-quarter-dates" class="muted"></p>
+          <p id="solar-quarter-action"></p>
+          <p id="solar-quarter-question" hidden></p>
+          <div id="solar-quarter-transit"></div>
+          <p id="solar-quarter-count"></p>
+          <div id="solar-quarter-priorities"></div>
+          <ul id="solar-quarter-periods" aria-label="Периоды выбранного квартала"></ul>
+          <p id="solar-quarter-reflection" hidden></p>
+          <button id="solar-quarter-next" class="action secondary" type="button" hidden>К сверке следующего квартала</button>
+        </details>
+        <details id="solar-journal-review" class="practice-result practice-overview" hidden>
+          <summary>Итоги соляра</summary>
+          <div id="solar-review-controls" class="solar-review-controls" hidden>
+            <label>Первый период<select id="solar-review-first"></select></label>
+            <label>Второй период<select id="solar-review-second"></select></label>
+          </div>
+          <div id="solar-review-comparison" class="solar-review-comparison"></div>
+          <p id="solar-review-question"></p>
+          <section id="solar-review-upcoming" class="report-practice-week" aria-labelledby="solar-review-upcoming-title" hidden>
+            <h3 id="solar-review-upcoming-title">Ближайшая незаполненная сверка</h3>
+            <p id="solar-review-upcoming-date" class="muted"></p>
+            <p id="solar-review-upcoming-action"></p>
+            <button id="solar-review-open-upcoming" class="action secondary" type="button">Открыть сверку</button>
+          </section>
+          <details id="solar-review-history">
+            <summary>Все заполненные периоды</summary>
+            <ul id="solar-review-recorded"></ul>
+          </details>
+          <button id="solar-review-download" class="action secondary" type="button">Скачать записи (.txt)</button>
+        </details>
+        <section id="solar-journal-reminders" class="report-practice-week" aria-labelledby="solar-reminders-title" hidden>
+          <h3 id="solar-reminders-title">Напоминания в Telegram</h3>
+          <p id="solar-reminders-description" class="muted"></p>
+          <p id="solar-reminders-zone" class="muted" hidden></p>
+          <button id="solar-reminders-toggle" class="action secondary" type="button">Включить напоминания</button>
+        </section>
+        <label class="solar-journal-choice">Период соляра<select id="solar-journal-period"></select></label>
+        <section class="report-practice-week solar-journal-period" aria-labelledby="solar-journal-theme">
+          <p id="solar-journal-dates" class="muted"></p>
+          <details id="solar-goal-journal-example" class="solar-journal-step" hidden>
+            <summary id="solar-goal-example-heading"></summary>
+            <p id="solar-goal-example-intro"></p>
+            <p><strong id="solar-goal-example-case"></strong></p>
+            <ol id="solar-goal-example-stages"></ol>
+            <button id="solar-goal-example-measure" type="button" class="action secondary">Начать свой замер</button>
+          </details>
+          <section id="solar-journal-step" class="solar-journal-step" aria-labelledby="solar-journal-step-title" hidden>
+            <h4 id="solar-journal-step-title"></h4>
+            <p id="solar-journal-step-action"></p>
+            <p><strong>Что записать</strong> · <span id="solar-journal-step-record"></span></p>
+          </section>
+          <section id="solar-priority" class="solar-journal-step" aria-labelledby="solar-priority-title" hidden>
+            <h4 id="solar-priority-title">Мой приоритет</h4>
+            <p id="solar-priority-goal" class="practice-result-saved"></p>
+            <p id="solar-priority-indicator-row"><strong>Признак результата</strong> <span id="solar-priority-indicator"></span></p>
+            <p id="solar-priority-baseline-row"><strong>Исходная точка</strong> <span id="solar-priority-baseline"></span></p>
+            <button id="solar-priority-source" type="button" class="action secondary" hidden></button>
+          </section>
+          <h3 id="solar-journal-theme"></h3>
+          <p id="solar-journal-action"></p>
+          <button id="solar-measurement-previous" class="action secondary" type="button" hidden></button>
+          <details id="solar-measurement" class="solar-journal-step">
+            <summary id="solar-measurement-title">Личные замеры</summary>
+            <p>Сравни один показатель в похожих условиях. До пробы и после можно записать по два значения.</p>
+            <div class="finance-measurement-forms">
+              <form id="solar-measurement-form">
+                <label>Показатель и единица
+                  <input id="solar-measurement-metric" maxlength="120" placeholder="Время до черновика, минуты">
+                </label>
+                <label>До пробы · 1 <input data-solar-measurement inputmode="decimal" maxlength="22"></label>
+                <label>До пробы · 2 <input data-solar-measurement inputmode="decimal" maxlength="22"></label>
+                <label>После изменения · 1 <input data-solar-measurement inputmode="decimal" maxlength="22"></label>
+                <label>После изменения · 2 <input data-solar-measurement inputmode="decimal" maxlength="22"></label>
+                <div class="report-actions">
+                  <button class="action primary" id="solar-measurement-save" type="submit">Сохранить замеры</button>
+                  <button class="action secondary" id="solar-measurement-delete" type="button" hidden>Удалить замеры</button>
+                </div>
+              </form>
+            </div>
+            <p id="solar-measurement-status" role="status" hidden></p>
+            <p id="solar-measurement-saved" class="practice-result-saved" hidden></p>
+            <div id="solar-measurement-results" class="finance-measurement-comparison" hidden>
+              <strong>Сохранённое сравнение</strong>
+              <p id="solar-measurement-summary-metric" class="muted"></p>
+              <dl>
+                <div><dt>Среднее до</dt><dd id="solar-measurement-before"></dd></div>
+                <div><dt>Среднее после</dt><dd id="solar-measurement-after"></dd></div>
+                <div><dt>Разница</dt><dd id="solar-measurement-difference"></dd></div>
+              </dl>
+            </div>
+          </details>
+          <section id="solar-cycle-period-comparison" class="solar-journal-step" aria-label="Сравнение двух циклов" hidden>
+            <button id="solar-cycle-compare-open" class="action secondary" type="button"
+                    aria-controls="solar-cycle-compare-results" aria-expanded="false">Сравнить с прошлым циклом</button>
+            <p id="solar-cycle-compare-status" class="muted" role="status" hidden></p>
+            <div id="solar-cycle-compare-results" hidden>
+              <h4 id="solar-cycle-compare-title"></h4>
+              <div id="solar-cycle-compare-cards" class="solar-review-comparison"></div>
+              <p id="solar-cycle-compare-question"></p>
+            </div>
+          </section>
+          <form id="solar-journal-form" class="practice-result">
+            <button id="solar-priority-insert" class="action secondary" type="button">Вставить шаблон приоритета</button>
+            <section id="solar-quarter-template" aria-labelledby="solar-quarter-template-title" hidden>
+              <h4 id="solar-quarter-template-title">Квартальная сверка</h4>
+              <p id="solar-quarter-template-fields" class="muted"></p>
+              <button id="solar-quarter-insert" class="action secondary" type="button">Добавить шаблон сверки</button>
+            </section>
+            <label><span id="solar-journal-question"></span><textarea id="solar-journal-note" rows="4"></textarea></label>
+            <p id="solar-journal-previous" class="practice-result-saved muted" hidden></p>
+            <div class="report-actions">
+              <button id="solar-journal-save" type="submit" class="action primary">Сохранить запись</button>
+              <button id="solar-journal-delete" type="button" class="action secondary" hidden>Удалить запись</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </dialog>
+  <template id="practice-result-editor">
+    <details class="practice-result">
+      <summary>Мой результат</summary>
+      <form>
+        <label>Запись за неделю<textarea rows="3" placeholder="Что получилось? Что попробуешь дальше?"></textarea></label>
+        <p class="practice-result-saved muted" hidden></p>
+        <div class="report-actions">
+          <button type="submit" class="action secondary">Сохранить запись</button>
+          <button type="button" class="action secondary" hidden>Удалить запись</button>
+        </div>
+        <p role="status" class="muted" hidden></p>
+      </form>
+    </details>
+  </template>
+  <template id="practice-trial-note">
+    <details class="practice-result">
+      <summary>Заметка из бесплатной пробы</summary>
+      <p class="muted" data-trial-created></p>
+      <div data-trial-initial>
+        <p class="practice-result-saved"></p>
+        <div class="report-actions">
+          <button type="button" class="action secondary">Добавить в запись недели</button>
+        </div>
+      </div>
+      <p class="muted" data-trial-review-date hidden></p>
+      <div data-trial-review hidden>
+        <strong>Итог сверки</strong>
+        <p class="practice-result-saved"></p>
+        <div class="report-actions">
+          <button type="button" class="action secondary">Добавить итог сверки</button>
+        </div>
+      </div>
+      <p role="status" class="muted" hidden></p>
+    </details>
+  </template>
+  <template id="product-card">
+    <article class="product">
+      <div class="product-top"><span class="product-icon"></span><span class="tag"></span></div>
+      <h3></h3><p class="description"></p>
+      <p class="report-picker-preview" hidden>
+        <strong class="report-picker-preview-heading"></strong>
+        <span class="report-picker-preview-text"></span>
+      </p>
+      <details>
+        <summary>Что внутри</summary>
+        <ul></ul>
+        <p class="result"></p>
+        <p class="birth-details" hidden><strong>Данные для расчёта</strong><br><span></span></p>
+        <p class="calculation-period" hidden><strong>Период расчёта</strong><br><span></span></p>
+      </details>
+      <div class="product-actions">
+        <button class="action secondary product-trial" type="button" hidden>Попробовать бесплатно</button>
+        <a class="action secondary product-trial-link" hidden>Попробовать в Telegram</a>
+        <button class="action secondary product-checkout" type="button"></button>
+        <button class="action sample-link sample-reading" type="button" hidden>Читать пример</button>
+        <button class="action sample-link pair-sample-reading" type="button" hidden>Читать для двоих</button>
+        <a class="action sample-link sample-pdf" target="_blank" rel="noopener" hidden>Пример PDF</a>
+        <a class="action sample-link pair-sample-link" target="_blank" rel="noopener" hidden>Пример для двоих</a>
+      </div>
+      <details class="date-only-samples" hidden>
+        <summary>Примеры без точного времени</summary>
+        <div class="product-actions date-only-personal" hidden></div>
+        <div class="product-actions date-only-pair" hidden></div>
+      </details>
+      <details class="finance-focus-samples focus-samples" hidden>
+        <summary>Примеры по финансовым задачам</summary>
+        <div class="finance-focus-sample-list focus-sample-list"></div>
+      </details>
+      <details class="child-focus-samples focus-samples" hidden>
+        <summary>Примеры детского отчёта по ситуациям</summary>
+        <p class="muted">Во всех PDF одна вымышленная анкета. Меняется ситуация и задания для наблюдения.</p>
+        <div class="focus-sample-list"></div>
+      </details>
+      <details class="child-observation-samples" hidden>
+        <summary>Примеры упражнений по возрасту</summary>
+        <p class="muted">Возраст в персональной пробе рассчитается по дате рождения ребёнка.</p>
+        <label>Возраст в примере
+          <select class="child-example-age"></select>
+        </label>
+        <label>Ситуация
+          <select class="child-example-focus"></select>
+        </label>
+        <p data-child-example="situation"></p>
+        <dl class="calculation-facts">
+          <dt>Что попробовать</dt><dd data-child-example="change"></dd>
+          <dt>Что заметить</dt><dd data-child-example="observe"></dd>
+          <dt>Пример записи</dt><dd data-child-example="example"></dd>
+          <dt>Как вернуться к наблюдению</dt><dd data-child-example="review"></dd>
+        </dl>
+        <div class="product-actions">
+          <button class="action secondary child-example-trial" type="button" hidden>Попробовать эту ситуацию</button>
+          <a class="action secondary child-example-trial-link" hidden>Попробовать эту ситуацию в Telegram</a>
+        </div>
+      </details>
+      <p class="muted product-payment-note" hidden></p>
+    </article>
+  </template>
+</body>
+</html>

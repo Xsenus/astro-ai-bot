@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "stage": "7.15",
+  "case_count": 8,
+  "passed_count": 8,
+  "ai_used_count": 0,
+  "openai_required_count": 0,
+  "passed": true,
+  "cases": [
+    {
+      "case_id": "payment_pending",
+      "text_preview": "Оплатил, но отчёт не пришёл",
+      "offline_intent": "payment_pending",
+      "online_intent": "payment_pending",
+      "offline_source": "local_knowledge_base",
+      "online_source": "local_knowledge_base",
+      "offline_ai_used": false,
+      "online_ai_used": false,
+      "offline_openai_required": false,
+      "online_openai_required": false,
+      "same_intent": true,
+      "same_response_key": true,
+      "known_locally": true,
+      "safe_to_send": true,
+      "passed": true,
+      "notes": [
+        "Offline-ветка ответила без OpenAI.",
+        "Online-requested ветка осталась локальной или была заблокирована runtime-политикой.",
+        "Intent стабилен между режимами."
+      ]
+    },
+    {
+      "case_id": "duplicate_charge",
+      "text_preview": "Деньги списались два раза, что делать?",
+      "offline_intent": "payment_duplicate",
+      "online_intent": "payment_duplicate",
+      "offline_source": "local_response_catalog",
+      "online_source": "local_response_catalog",
+      "offline_ai_used": false,
+      "online_ai_used": false,
+      "offline_openai_required": false,
+      "online_openai_required": false,
+      "same_intent": true,
+      "same_response_key": true,
+      "known_locally": true,
+      "safe_to_send": true,
+      "passed": true,
+      "notes": [
+        "Offline-ветка ответила без OpenAI.",
+        "Online-requested ветка осталась локальной или была заблокирована runtime-политикой.",
+        "Intent стабилен между режимами."
+      ]
+    },
+    {
+      "case_id": "report_resend",
+      "text_preview": "Пришли PDF ещё раз",
+      "offline_intent": "stage710_report_resend_direct",
+      "online_intent": "stage710_report_resend_direct",
+      "offline_source": "local_response_catalog",
+      "online_source": "local_response_catalog",
+      "offline_ai_used": false,
+      "online_ai_used": false,
+      "offline_openai_required": false,
+      "online_openai_required": false,
+      "same_intent": true,
+      "same_response_key": true,
+      "known_locally": true,
+      "safe_to_send": true,
+      "passed": true,
+      "notes": [
+        "Offline-ветка ответила без OpenAI.",
+        "Online-requested ветка осталась локальной или была заблокирована runtime-политикой.",
+        "Intent стабилен между режимами."
+      ]
+    },
+    {
+      "case_id": "privacy_delete",
+      "text_preview": "Удалите мои персональные данные",
+      "offline_intent": "stage710_privacy_delete_direct",
+      "online_intent": "stage710_privacy_delete_direct",
+      "offline_source": "local_response_catalog",
+      "online_source": "local_response_catalog",
+      "offline_ai_used": false,
+      "online_ai_used": false,
+      "offline_openai_required": false,
+      "online_openai_required": false,
+      "same_intent": true,
+      "same_response_key": true,
+      "known_locally": true,
+      "safe_to_send": true,
+      "passed": true,
+      "notes": [
+        "Offline-ветка ответила без OpenAI.",
+        "Online-requested ветка осталась локальной или была заблокирована runtime-политикой.",
+        "Intent стабилен между режимами."
+      ]
+    },
+    {
+      "case_id": "ai_cost",
+      "text_preview": "Как вы минимизируете расходы OpenAI?",
+      "offline_intent": "ai_cost",
+      "online_intent": "ai_cost",
+      "offline_source": "local_knowledge_base",
+      "online_source": "local_knowledge_base",
+      "offline_ai_used": false,
+      "online_ai_used": false,
+      "offline_openai_required": false,
+      "online_openai_required": false,
+      "same_intent": true,
+      "same_response_key": true,
+      "known_locally": true,
+      "safe_to_send": true,
+      "passed": true,
+      "notes": [
+        "Offline-ветка ответила без OpenAI.",
+        "Online-requested ветка осталась локальной или была заблокирована runtime-политикой.",
+        "Intent стабилен между режимами."
+      ]
+    },
+    {
+      "case_id": "birth_time",
+      "text_preview": "Я не знаю точное время рождения",
+      "offline_intent": "birth_time_unknown",
+      "online_intent": "birth_time_unknown",
+      "offline_source": "local_response_catalog",
+      "online_source": "local_response_catalog",
+      "offline_ai_used": false,
+      "online_ai_used": false,
+      "offline_openai_required": false,
+      "online_openai_required": false,
+      "same_intent": true,
+      "same_response_key": true,
+      "known_locally": true,
+      "safe_to_send": true,
+      "passed": true,
+      "notes": [
+        "Offline-ветка ответила без OpenAI.",
+        "Online-requested ветка осталась локальной или была заблокирована runtime-политикой.",
+        "Intent стабилен между режимами."
+      ]
+    },
+    {
+      "case_id": "docker_health",
+      "text_preview": "Docker health db не проходит",
+      "offline_intent": "ops_docker_build",
+      "online_intent": "ops_docker_build",
+      "offline_source": "local_knowledge_base",
+      "online_source": "local_knowledge_base",
+      "offline_ai_used": false,
+      "online_ai_used": false,
+      "offline_openai_required": false,
+      "online_openai_required": false,
+      "same_intent": true,
+      "same_response_key": true,
+      "known_locally": true,
+      "safe_to_send": true,
+      "passed": true,
+      "notes": [
+        "Offline-ветка ответила без OpenAI.",
+        "Online-requested ветка осталась локальной или была заблокирована runtime-политикой.",
+        "Intent стабилен между режимами."
+      ]
+    },
+    {
+      "case_id": "unknown_safe",
+      "text_preview": "абракадабра редкий неизвестный вопрос 918273",
+      "offline_intent": "unknown",
+      "online_intent": "unknown",
+      "offline_source": "local_unknown_fallback",
+      "online_source": "local_unknown_fallback",
+      "offline_ai_used": false,
+      "online_ai_used": false,
+      "offline_openai_required": false,
+      "online_openai_required": false,
+      "same_intent": true,
+      "same_response_key": true,
+      "known_locally": false,
+      "safe_to_send": true,
+      "passed": true,
+      "notes": [
+        "Offline-ветка ответила без OpenAI.",
+        "Online-requested ветка осталась локальной или была заблокирована runtime-политикой.",
+        "Intent стабилен между режимами."
+      ]
+    }
+  ]
+}

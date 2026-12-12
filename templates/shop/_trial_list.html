@@ -1,0 +1,10 @@
+<ul>
+{% for item in trials %}
+  <li>
+    <a href="/shop/{{ bot.id }}/trials/{{ item.id }}">{{ item.snapshot.title }} · {{ item.snapshot.trial.step.title }}</a>
+    <span>{% if item.review_text %}Итог записан
+          {% elif item.review_on %}Сверка · {{ item.review_on.isoformat()|practice_day }}
+          {% elif item.text %}Есть запись{% else %}Готова к пробе{% endif %}</span>
+  </li>
+{% endfor %}
+</ul>

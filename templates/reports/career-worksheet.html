@@ -1,0 +1,26 @@
+<section class="report-section finance-worksheet career-worksheet" aria-labelledby="career-worksheet">
+  {{ chapter_heading(career_worksheet.title, "career-worksheet") }}
+  <p class="lead">{{ career_worksheet.setup }}</p>
+  <div class="plan-return">
+    {% for week, label in [(1, "Выбрать роли"), (2, "Первая проба"), (3, "Вторая проба"), (4, "Итоговая сверка")] %}
+    {% set target = practice_link.exercise_url("career" ~ week) if practice_link else none %}
+    <a class="plan-return-button" href="{{ target or '#report-practice-week-' ~ week }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+  <div class="finance-worksheet-fields">
+    <div><strong>Общий критерий</strong><span aria-hidden="true"></span></div>
+    <div><strong>Важное условие работы</strong><span aria-hidden="true"></span></div>
+  </div>
+  <table class="finance-worksheet-table" aria-label="Сравнение двух рабочих ролей">
+    <thead><tr><th scope="col">Что записать</th><th scope="col">Роль А</th><th scope="col">Роль Б</th></tr></thead>
+    <tbody>
+      {% for label, hint in career_worksheet.rows %}
+      <tr><th scope="row">{{ label }}<small>{{ hint }}</small></th><td></td><td></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <aside class="finance-worksheet-example">
+    <h3>Вымышленный пример</h3>
+    {% for paragraph in career_worksheet.example %}<p>{{ paragraph }}</p>{% endfor %}
+  </aside>
+</section>

@@ -1,0 +1,50 @@
+{% macro sample_reading(code, label, first_chapter=none, trial_link=true) %}
+  {% set demo = report_sample_reading(code) %}
+  {% set pdf = report_sample_url(code) %}
+  {% if demo %}
+  {% set version = '?v=' ~ demo.pdf_sha256[:12] if demo.pdf_sha256 else '' %}
+  <details class="shop-sample-reading">
+    <summary>{{ label }}</summary>
+    <p>Фрагменты отчёта по вымышленной анкете.</p>
+    {% set worksheet = report_sample_worksheet_url(code) %}
+    {% if worksheet and demo.worksheet_sha256 %}
+    <p><a class="secondary action" href="{{ worksheet }}?v={{ demo.worksheet_sha256[:12] }}"
+          target="_blank" rel="noopener">Открыть рабочий лист · 1 стр.</a></p>
+    {% endif %}
+    {% if demo.calculation %}
+    <details class="shop-sample-chapter">
+      <summary>Как рассчитан этот пример</summary>
+      <dl class="calculation-facts">
+        {% for label, value in demo.calculation %}<dt>{{ label }}</dt><dd>{{ value }}</dd>{% endfor %}
+      </dl>
+    </details>
+    {% endif %}
+    {% for chapter in demo.chapters %}
+    <details class="shop-sample-chapter"{% if chapter.heading == first_chapter or (not first_chapter and loop.first) %} open{% endif %}>
+      <summary>{{ chapter.heading }}</summary>
+      {% if pdf and chapter.page %}
+      <p><a href="{{ pdf }}{{ version }}#page={{ chapter.page }}" target="_blank" rel="noopener">Открыть страницу {{ chapter.page }} в PDF</a></p>
+      {% endif %}
+      {% for paragraph in chapter.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+      {% if chapter.bullets %}<ul>{% for line in chapter.bullets %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+      {% for entry in chapter.entries|default([]) %}
+      <div class="shop-sample-entry">
+        <h3>{{ entry.heading }}</h3>
+        {% if entry.formula %}<p>{{ entry.formula }}</p>{% endif %}
+        {% for paragraph in entry.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+        {% if entry.question %}<p>{{ entry.question }}</p>{% endif %}
+        {% if entry.bullets %}<ul>{% for line in entry.bullets %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+        {% if pdf and entry.page %}
+        <p><a href="{{ pdf }}{{ version }}#page={{ entry.page }}" target="_blank" rel="noopener"
+              aria-label="Страница {{ entry.page }} в PDF · {{ entry.heading }}">Страница {{ entry.page }} в PDF</a></p>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </details>
+    {% endfor %}
+    {% if show_trial and trial_link %}
+    <p><a class="secondary action" href="#shop-birth-form">Попробовать упражнение на своих данных</a></p>
+    {% endif %}
+  </details>
+  {% endif %}
+{% endmacro %}

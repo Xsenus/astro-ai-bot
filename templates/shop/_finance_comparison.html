@@ -1,0 +1,14 @@
+{% macro finance_comparison(rows, first_label="Первый", second_label="Повторный") %}
+<div class="finance-measurement-comparison">
+  {% for row in rows if row.first != "—" or row.second != "—" %}
+  <article>
+    <h3>{{ row.label }}</h3>
+    <dl>
+      <div><dt>{{ first_label }}</dt><dd>{{ row.first }}</dd></div>
+      <div><dt>{{ second_label }}</dt><dd>{{ row.second }}</dd></div>
+      <div><dt>Разница</dt><dd>{{ row.delta }}</dd></div>
+    </dl>
+  </article>
+  {% endfor %}
+</div>
+{% endmacro %}

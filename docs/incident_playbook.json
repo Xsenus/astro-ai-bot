@@ -1,0 +1,524 @@
+{
+  "schema_version": "stage7.16.incident_playbook.v1",
+  "openai_required": false,
+  "rule_count": 16,
+  "example_count": 8,
+  "rules": [
+    {
+      "code": "docker_command_missing",
+      "component": "docker",
+      "severity": "critical",
+      "summary": "Docker недоступен, поэтому server/staging validation невозможна.",
+      "recommendations": [
+        "Установите Docker Engine и Compose plugin на VPS/CI.",
+        "Повторите ./scripts/staging_check.sh только после успешных docker --version и docker compose version."
+      ],
+      "docs": [
+        "docs/STAGING_DEPLOYMENT.md",
+        "docs/SERVER_VALIDATION.md"
+      ],
+      "pattern_count": 3
+    },
+    {
+      "code": "compose_config_failed",
+      "component": "docker-compose",
+      "severity": "error",
+      "summary": "Docker Compose config не проходит статическую проверку.",
+      "recommendations": [
+        "Запустите docker compose config и исправьте только указанную YAML/env ошибку.",
+        "Не меняйте бизнес-логику до зелёного compose config."
+      ],
+      "docs": [
+        "docs/SERVER_VALIDATION.md"
+      ],
+      "pattern_count": 3
+    },
+    {
+      "code": "docker_build_failed",
+      "component": "docker-build",
+      "severity": "error",
+      "summary": "Docker image не собирается из-за зависимости, системного пакета или Playwright/Chromium.",
+      "recommendations": [
+        "Проверьте Dockerfile и requirements.txt.",
+        "Если падает Playwright, проверьте установку chromium через python -m playwright install --with-deps chromium."
+      ],
+      "docs": [
+        "docs/TESTING_AND_QUALITY_GATES.md"
+      ],
+      "pattern_count": 4
+    },
+    {
+      "code": "python_dependency_missing",
+      "component": "python-runtime",
+      "severity": "error",
+      "summary": "Python-зависимость отсутствует в текущем окружении.",
+      "recommendations": [
+        "Для host validation установите python -m pip install -r requirements.txt.",
+        "Для Docker validation проверяйте зависимость внутри image, а не на host."
+      ],
+      "docs": [
+        "docs/TESTING_AND_QUALITY_GATES.md"
+      ],
+      "pattern_count": 2
+    },
+    {
+      "code": "postgres_connection_failed",
+      "component": "postgres",
+      "severity": "error",
+      "summary": "Приложение или Alembic не подключились к PostgreSQL.",
+      "recommendations": [
+        "Проверьте DATABASE_URL, hostname postgres внутри Docker Compose и healthcheck сервиса postgres.",
+        "Не публикуйте production DB наружу; используйте service hostname postgres внутри compose."
+      ],
+      "docs": [
+        "docs/SERVER_VALIDATION.md",
+        "docs/BACKUP_RESTORE.md"
+      ],
+      "pattern_count": 3
+    },
+    {
+      "code": "alembic_migration_failed",
+      "component": "alembic",
+      "severity": "error",
+      "summary": "Миграции Alembic не прошли.",
+      "recommendations": [
+        "Зафиксируйте точный revision и SQLAlchemy error.",
+        "Исправляйте только миграцию/schema mismatch, затем повторите alembic upgrade head дважды."
+      ],
+      "docs": [
+        "docs/TESTING_AND_QUALITY_GATES.md"
+      ],
+      "pattern_count": 3
+    },
+    {
+      "code": "health_db_failed",
+      "component": "healthcheck",
+      "severity": "error",
+      "summary": "DB healthcheck не проходит после запуска приложения.",
+      "recommendations": [
+        "Проверьте docker compose logs app postgres.",
+        "Убедитесь, что миграции и seed завершились до healthcheck."
+      ],
+      "docs": [
+        "docs/STAGING_DEPLOYMENT.md"
+      ],
+      "pattern_count": 3
+    },
+    {
+      "code": "pdf_browser_missing",
+      "component": "pdf-renderer",
+      "severity": "warning",
+      "summary": "PDF renderer не нашёл браузер или ушёл в fallback.",
+      "recommendations": [
+        "В Docker проверьте playwright install --with-deps chromium.",
+        "Если fallback PDF создан и flow не упал, это warning для качества, а не блокер платежа."
+      ],
+      "docs": [
+        "docs/AI_OPERATING_RUNBOOK.md"
+      ],
+      "pattern_count": 4
+    },
+    {
+      "code": "storage_permission_denied",
+      "component": "storage",
+      "severity": "error",
+      "summary": "Приложение не может записать отчёт или файл в storage.",
+      "recommendations": [
+        "Проверьте bind volume и права на storage/reports и storage/logos.",
+        "Не отдавайте storage публичным static mount без admin auth."
+      ],
+      "docs": [
+        "docs/SECURITY_NOTES.md"
+      ],
+      "pattern_count": 3
+    },
+    {
+      "code": "webhook_invalid_signature",
+      "component": "payment-webhook",
+      "severity": "warning",
+      "summary": "Webhook отклонён из-за неверной подписи или секрета.",
+      "recommendations": [
+        "Проверьте webhook_secret для конкретного bot_id/provider.",
+        "Сравнение должно оставаться constant-time, секрет не выводить в лог."
+      ],
+      "docs": [
+        "docs/SECURITY_NOTES.md",
+        "docs/AI_COST_MINIMIZATION.md"
+      ],
+      "pattern_count": 4
+    },
+    {
+      "code": "payment_amount_currency_mismatch",
+      "component": "payment-processing",
+      "severity": "error",
+      "summary": "Платёжное событие не совпало с заказом по сумме, валюте, order_id или bot_id.",
+      "recommendations": [
+        "Отклоните webhook и проверьте provider payload.",
+        "Не создавайте отчёт до успешной сверки суммы, валюты и multi-bot принадлежности."
+      ],
+      "docs": [
+        "docs/SECURITY_NOTES.md"
+      ],
+      "pattern_count": 4
+    },
+    {
+      "code": "duplicate_webhook_or_payment",
+      "component": "payment-processing",
+      "severity": "info",
+      "summary": "Повторный webhook/платёж обработан идемпотентно.",
+      "recommendations": [
+        "Проверьте, что report_count не растёт.",
+        "Логируйте duplicate как info, если state не меняется."
+      ],
+      "docs": [
+        "docs/ANSWER_SCENARIO_MATRIX.md"
+      ],
+      "pattern_count": 4
+    },
+    {
+      "code": "openai_live_blocked",
+      "component": "ai-provider",
+      "severity": "info",
+      "summary": "Live OpenAI отключён штатно; система должна использовать локальный каталог, шаблоны и кэш.",
+      "recommendations": [
+        "Оставьте AI_PROVIDER=mock для staging smoke.",
+        "Для live AI нужен отдельный production/sandbox этап и явный allowlist продуктов."
+      ],
+      "docs": [
+        "docs/AI_DECISION_ENGINE.md",
+        "docs/AI_COST_MINIMIZATION.md"
+      ],
+      "pattern_count": 4
+    },
+    {
+      "code": "telegram_live_blocked",
+      "component": "telegram-runtime",
+      "severity": "info",
+      "summary": "Live Telegram calls отключены, доставка симулируется безопасно.",
+      "recommendations": [
+        "Для staging smoke это ожидаемое поведение.",
+        "Live token/webhook validation выполнять отдельным этапом."
+      ],
+      "docs": [
+        "docs/STAGE5_TELEGRAM_RUNTIME_CHECKLIST.md"
+      ],
+      "pattern_count": 3
+    },
+    {
+      "code": "production_secret_invalid",
+      "component": "configuration",
+      "severity": "critical",
+      "summary": "Production-конфигурация содержит placeholder, короткий секрет или неверный Fernet key.",
+      "recommendations": [
+        "Сгенерируйте реальные секреты и не логируйте значения.",
+        "SEED_DEMO_DATA=false и STAGING_SMOKE_ENABLED=false обязательны для production."
+      ],
+      "docs": [
+        "docs/PRODUCTION_READINESS_CHECKLIST.md",
+        "docs/SECURITY_NOTES.md"
+      ],
+      "pattern_count": 4
+    },
+    {
+      "code": "pytest_or_coverage_failed",
+      "component": "tests",
+      "severity": "error",
+      "summary": "Тесты или coverage gate не прошли.",
+      "recommendations": [
+        "Зафиксируйте первый failing test и исправляйте только его причину.",
+        "Не снижайте порог coverage без отдельного решения."
+      ],
+      "docs": [
+        "docs/TESTING_AND_QUALITY_GATES.md",
+        "docs/TEST_COVERAGE_MATRIX.md"
+      ],
+      "pattern_count": 4
+    }
+  ],
+  "examples": [
+    {
+      "name": "docker_missing",
+      "status": "critical",
+      "severity": "critical",
+      "summary": "Найдено сигналов: 1; максимальная серьёзность: critical; компоненты: docker.",
+      "signals": [
+        {
+          "code": "docker_command_missing",
+          "component": "docker",
+          "severity": "critical",
+          "summary": "Docker недоступен, поэтому server/staging validation невозможна.",
+          "evidence": [
+            "[preflight] FAIL docker command not found. Install Docker before running Docker validation."
+          ],
+          "recommendations": [
+            "Установите Docker Engine и Compose plugin на VPS/CI.",
+            "Повторите ./scripts/staging_check.sh только после успешных docker --version и docker compose version."
+          ],
+          "docs": [
+            "docs/STAGING_DEPLOYMENT.md",
+            "docs/SERVER_VALIDATION.md"
+          ]
+        }
+      ],
+      "command": "docker_missing",
+      "ai_used": false,
+      "ai_skipped_reason": "external_ai_disabled_by_runtime_settings",
+      "openai_required": false,
+      "safe_metadata": {
+        "signal_count": 1,
+        "components": [
+          "docker"
+        ],
+        "context_keys": []
+      }
+    },
+    {
+      "name": "dependency_missing",
+      "status": "needs_attention",
+      "severity": "error",
+      "summary": "Найдено сигналов: 1; максимальная серьёзность: error; компоненты: python-runtime.",
+      "signals": [
+        {
+          "code": "python_dependency_missing",
+          "component": "python-runtime",
+          "severity": "error",
+          "summary": "Python-зависимость отсутствует в текущем окружении.",
+          "evidence": [
+            "ModuleNotFoundError: No module named 'asyncpg'"
+          ],
+          "recommendations": [
+            "Для host validation установите python -m pip install -r requirements.txt.",
+            "Для Docker validation проверяйте зависимость внутри image, а не на host."
+          ],
+          "docs": [
+            "docs/TESTING_AND_QUALITY_GATES.md"
+          ]
+        }
+      ],
+      "command": "dependency_missing",
+      "ai_used": false,
+      "ai_skipped_reason": "external_ai_disabled_by_runtime_settings",
+      "openai_required": false,
+      "safe_metadata": {
+        "signal_count": 1,
+        "components": [
+          "python-runtime"
+        ],
+        "context_keys": []
+      }
+    },
+    {
+      "name": "db_health",
+      "status": "needs_attention",
+      "severity": "error",
+      "summary": "Найдено сигналов: 1; максимальная серьёзность: error; компоненты: healthcheck.",
+      "signals": [
+        {
+          "code": "health_db_failed",
+          "component": "healthcheck",
+          "severity": "error",
+          "summary": "DB healthcheck не проходит после запуска приложения.",
+          "evidence": [
+            "curl -f http://localhost:8000/health/db returned 500 unhealthy"
+          ],
+          "recommendations": [
+            "Проверьте docker compose logs app postgres.",
+            "Убедитесь, что миграции и seed завершились до healthcheck."
+          ],
+          "docs": [
+            "docs/STAGING_DEPLOYMENT.md"
+          ]
+        }
+      ],
+      "command": "db_health",
+      "ai_used": false,
+      "ai_skipped_reason": "external_ai_disabled_by_runtime_settings",
+      "openai_required": false,
+      "safe_metadata": {
+        "signal_count": 1,
+        "components": [
+          "healthcheck"
+        ],
+        "context_keys": []
+      }
+    },
+    {
+      "name": "webhook_signature",
+      "status": "needs_attention",
+      "severity": "warning",
+      "summary": "Найдено сигналов: 1; максимальная серьёзность: warning; компоненты: payment-webhook.",
+      "signals": [
+        {
+          "code": "webhook_invalid_signature",
+          "component": "payment-webhook",
+          "severity": "warning",
+          "summary": "Webhook отклонён из-за неверной подписи или секрета.",
+          "evidence": [
+            "POST /webhooks/payments/yookassa/1 -> 403 invalid signature"
+          ],
+          "recommendations": [
+            "Проверьте webhook_secret для конкретного bot_id/provider.",
+            "Сравнение должно оставаться constant-time, секрет не выводить в лог."
+          ],
+          "docs": [
+            "docs/SECURITY_NOTES.md",
+            "docs/AI_COST_MINIMIZATION.md"
+          ]
+        }
+      ],
+      "command": "webhook_signature",
+      "ai_used": false,
+      "ai_skipped_reason": "external_ai_disabled_by_runtime_settings",
+      "openai_required": false,
+      "safe_metadata": {
+        "signal_count": 1,
+        "components": [
+          "payment-webhook"
+        ],
+        "context_keys": []
+      }
+    },
+    {
+      "name": "payment_mismatch",
+      "status": "needs_attention",
+      "severity": "error",
+      "summary": "Найдено сигналов: 1; максимальная серьёзность: error; компоненты: payment-processing.",
+      "signals": [
+        {
+          "code": "payment_amount_currency_mismatch",
+          "component": "payment-processing",
+          "severity": "error",
+          "summary": "Платёжное событие не совпало с заказом по сумме, валюте, order_id или bot_id.",
+          "evidence": [
+            "payment processing failed: amount mismatch and bot_id mismatch"
+          ],
+          "recommendations": [
+            "Отклоните webhook и проверьте provider payload.",
+            "Не создавайте отчёт до успешной сверки суммы, валюты и multi-bot принадлежности."
+          ],
+          "docs": [
+            "docs/SECURITY_NOTES.md"
+          ]
+        }
+      ],
+      "command": "payment_mismatch",
+      "ai_used": false,
+      "ai_skipped_reason": "external_ai_disabled_by_runtime_settings",
+      "openai_required": false,
+      "safe_metadata": {
+        "signal_count": 1,
+        "components": [
+          "payment-processing"
+        ],
+        "context_keys": []
+      }
+    },
+    {
+      "name": "pdf_fallback",
+      "status": "needs_attention",
+      "severity": "warning",
+      "summary": "Найдено сигналов: 1; максимальная серьёзность: warning; компоненты: pdf-renderer.",
+      "signals": [
+        {
+          "code": "pdf_browser_missing",
+          "component": "pdf-renderer",
+          "severity": "warning",
+          "summary": "PDF renderer не нашёл браузер или ушёл в fallback.",
+          "evidence": [
+            "Executable doesn't exist at chromium path; PDF fallback created"
+          ],
+          "recommendations": [
+            "В Docker проверьте playwright install --with-deps chromium.",
+            "Если fallback PDF создан и flow не упал, это warning для качества, а не блокер платежа."
+          ],
+          "docs": [
+            "docs/AI_OPERATING_RUNBOOK.md"
+          ]
+        }
+      ],
+      "command": "pdf_fallback",
+      "ai_used": false,
+      "ai_skipped_reason": "external_ai_disabled_by_runtime_settings",
+      "openai_required": false,
+      "safe_metadata": {
+        "signal_count": 1,
+        "components": [
+          "pdf-renderer"
+        ],
+        "context_keys": []
+      }
+    },
+    {
+      "name": "live_ai_disabled",
+      "status": "needs_attention",
+      "severity": "info",
+      "summary": "Найдено сигналов: 1; максимальная серьёзность: info; компоненты: ai-provider.",
+      "signals": [
+        {
+          "code": "openai_live_blocked",
+          "component": "ai-provider",
+          "severity": "info",
+          "summary": "Live OpenAI отключён штатно; система должна использовать локальный каталог, шаблоны и кэш.",
+          "evidence": [
+            "smoke_ai_report: live_ai_calls=false, ALLOW_LIVE_AI_CALLS=false"
+          ],
+          "recommendations": [
+            "Оставьте AI_PROVIDER=mock для staging smoke.",
+            "Для live AI нужен отдельный production/sandbox этап и явный allowlist продуктов."
+          ],
+          "docs": [
+            "docs/AI_DECISION_ENGINE.md",
+            "docs/AI_COST_MINIMIZATION.md"
+          ]
+        }
+      ],
+      "command": "live_ai_disabled",
+      "ai_used": false,
+      "ai_skipped_reason": "external_ai_disabled_by_runtime_settings",
+      "openai_required": false,
+      "safe_metadata": {
+        "signal_count": 1,
+        "components": [
+          "ai-provider"
+        ],
+        "context_keys": []
+      }
+    },
+    {
+      "name": "production_secret",
+      "status": "critical",
+      "severity": "critical",
+      "summary": "Найдено сигналов: 1; максимальная серьёзность: critical; компоненты: configuration.",
+      "signals": [
+        {
+          "code": "production_secret_invalid",
+          "component": "configuration",
+          "severity": "critical",
+          "summary": "Production-конфигурация содержит placeholder, короткий секрет или неверный Fernet key.",
+          "evidence": [
+            "Production configuration validation failed: ADMIN_PASSWORD too short, Fernet key invalid"
+          ],
+          "recommendations": [
+            "Сгенерируйте реальные секреты и не логируйте значения.",
+            "SEED_DEMO_DATA=false и STAGING_SMOKE_ENABLED=false обязательны для production."
+          ],
+          "docs": [
+            "docs/PRODUCTION_READINESS_CHECKLIST.md",
+            "docs/SECURITY_NOTES.md"
+          ]
+        }
+      ],
+      "command": "production_secret",
+      "ai_used": false,
+      "ai_skipped_reason": "external_ai_disabled_by_runtime_settings",
+      "openai_required": false,
+      "safe_metadata": {
+        "signal_count": 1,
+        "components": [
+          "configuration"
+        ],
+        "context_keys": []
+      }
+    }
+  ]
+}

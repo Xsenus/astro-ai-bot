@@ -1,0 +1,134 @@
+# Include inside http {}. Replace astro.example.com with the certificate hostname.
+map "$request_method:$uri" $astro_public_route {
+    default 0;
+
+    ~^(GET|HEAD):/miniapp/[0-9]+(/(catalog|sky(/(moon|year))?|account|orders|reports/[0-9]+(/(reading|practice(-calendar\.ics|-results\.txt)?|solar-calendar\.ics))?|journal/[0-9]+(/export\.txt)?|transits/[0-9]+|numerology/[0-9]+(/calendar\.ics)?|calendar/practice\.ics))?$ 1;
+    ~^POST:/miniapp/[0-9]+/(profile|solar-preview|(checkout|report-trial)/[0-9]+)$ 1;
+    ~^(GET|HEAD):/miniapp/[0-9]+/saved-trials(/[0-9]+(/(worksheet\.pdf|review\.ics))?)?$ 1;
+    ~^POST:/miniapp/[0-9]+/report-trial/worksheet\.pdf$ 1;
+    ~^(GET|HEAD):/miniapp/[0-9]+/reading-queue$ 1;
+    ~^(GET|HEAD):/miniapp/[0-9]+/birth-time-comparison/[0-9]+$ 1;
+    ~^(GET|HEAD):/miniapp/[0-9]+/calendar/(aspect-reviews|trial-reviews)\.ics$ 1;
+    ~^(GET|HEAD):/miniapp/[0-9]+/reports/[0-9]+/positions\.csv$ 1;
+    ~^POST:/miniapp/[0-9]+/(house|chart)-observations$ 1;
+    ~^POST:/miniapp/[0-9]+/chart-observations/export\.txt$ 1;
+    ~^POST:/miniapp/[0-9]+/saved-trials$ 1;
+    ~^(PUT|DELETE):/miniapp/[0-9]+/saved-trials/[0-9]+$ 1;
+    ~^PUT:/miniapp/[0-9]+/saved-trials/[0-9]+/(review|reminder)$ 1;
+    ~^(GET|HEAD):/miniapp/[0-9]+/mini-report/[0-9]+$ 1;
+    ~^(GET|HEAD):/miniapp/[0-9]+/mini-chart/[0-9]+$ 1;
+    ~^(GET|HEAD):/miniapp/[0-9]+/mini-practice/[0-9]+(/(calendar\.ics|history))?$ 1;
+    ~^PUT:/miniapp/[0-9]+/mini-practice/[0-9]+/(start|note|reminders|repeat)$ 1;
+    ~^POST:/miniapp/[0-9]+/orders/[0-9]+/(restore-pdf|resume-report)$ 1;
+    ~^PUT:/miniapp/[0-9]+/journal/[0-9]+/[0-9][0-9][0-9][0-9]-[0-9][0-9]$ 1;
+    ~^PUT:/miniapp/[0-9]+/numerology/[0-9]+/reminders$ 1;
+    ~^(GET|HEAD):/miniapp/[0-9]+/daily-notes/[0-9]+(/(week|month|export\.txt|[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]))?$ 1;
+    ~^(GET|HEAD):/miniapp/[0-9]+/transits/[0-9]+/observation$ 1;
+    ~^PUT:/miniapp/[0-9]+/daily-notes/[0-9]+/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$ 1;
+    ~^PUT:/miniapp/[0-9]+/reports/[0-9]+/practice(/([1-4](/result|/measurements|/finance-followup)?|reminders|finance-followup/reminder|pair-checkin-date|support-outcome|repeat))?$ 1;
+    ~^(GET|HEAD):/miniapp/[0-9]+/reports/[0-9]+/solar-journal(\.txt)?$ 1;
+    ~^(GET|HEAD):/miniapp/[0-9]+/reports/[0-9]+/practice/finance-current$ 1;
+    ~^(GET|HEAD):/miniapp/[0-9]+/reports/[0-9]+/practice/finance-compare$ 1;
+    "~^PUT:/miniapp/[0-9]+/reports/[0-9]+/practice/finance-current/[0-9]{4}-[0-9]{2}-[0-9]{2}$" 1;
+    ~^(GET|HEAD):/miniapp/[0-9]+/reports/[0-9]+/months(\.(ics|txt))?$ 1;
+    ~^POST:/miniapp/[0-9]+/reports/[0-9]+/months$ 1;
+    ~^PUT:/miniapp/[0-9]+/reports/[0-9]+/months/(reminders|[0-9][0-9][0-9][0-9]-[0-9][0-9])$ 1;
+    ~^PUT:/miniapp/[0-9]+/reports/[0-9]+/solar-journal/([1-9]|1[0-2]|reminders)$ 1;
+    ~^PUT:/miniapp/[0-9]+/reports/[0-9]+/solar-journal/([1-9]|1[0-2])/measurement$ 1;
+    "~^PUT:/miniapp/[0-9]+/reports/[0-9]+/reading-(bookmarks|house-notes|position)/[a-f0-9]{24}$" 1;
+    ~^PUT:/miniapp/[0-9]+/reports/[0-9]+/reading-open$ 1;
+    ~^PUT:/miniapp/[0-9]+/reports/[0-9]+/reading-first-step$ 1;
+    "~^PUT:/miniapp/[0-9]+/reports/[0-9]+/reading-house-notes/[a-f0-9]{24}/reminder$" 1;
+    "~^PUT:/miniapp/[0-9]+/reports/[0-9]+/reading-aspect-notes/[a-f0-9]{16}(/reminder)?$" 1;
+    "~^(GET|HEAD):/miniapp/[0-9]+/reports/[0-9]+/reading-house-notes/[a-f0-9]{24}/review\.ics$" 1;
+    ~^(GET|HEAD):/miniapp/assets/miniapp\.(css|js)$ 1;
+
+    ~^(GET|HEAD):/shop/[0-9]+(/orders/[0-9]+(/(pdf|practice(-calendar\.ics|-results\.txt)?|solar-calendar\.ics))?)?$ 1;
+    ~^(GET|HEAD|POST):/shop/[0-9]+/products/[0-9]+$ 1;
+    ~^POST:/shop/[0-9]+/products/[0-9]+/trial-worksheet\.pdf$ 1;
+    ~^(GET|HEAD):/shop/[0-9]+/trials(/(calendar\.ics|[0-9]+(/(worksheet\.pdf|review\.ics))?))?$ 1;
+    ~^POST:/shop/[0-9]+/trials/[0-9]+$ 1;
+    ~^(GET|HEAD):/shop/[0-9]+/aspect-reviews\.ics$ 1;
+    ~^(GET|HEAD):/shop/[0-9]+/orders/[0-9]+/positions\.csv$ 1;
+    ~^(GET|HEAD):/shop/[0-9]+/orders/[0-9]+/chart-observations\.txt$ 1;
+    ~^(GET|HEAD):/shop/[0-9]+/orders/[0-9]+/reviews$ 1;
+    ~^POST:/shop/[0-9]+/orders/[0-9]+/(pay|confirm)$ 1;
+    ~^POST:/shop/[0-9]+/orders/[0-9]+/first-step$ 1;
+    "~^POST:/shop/[0-9]+/orders/[0-9]+/aspect-notes/[a-f0-9]{16}$" 1;
+    ~^POST:/shop/[0-9]+/orders/[0-9]+/practice(/[1-4](/result|/measurements|/finance-followup)?)?$ 1;
+    ~^POST:/shop/[0-9]+/orders/[0-9]+/practice/(pair-checkin-date|support-outcome|repeat)$ 1;
+    "~^POST:/shop/[0-9]+/orders/[0-9]+/practice/finance-current/[0-9]{4}-[0-9]{2}-[0-9]{2}$" 1;
+    ~^(GET|HEAD):/shop/[0-9]+/orders/[0-9]+/solar-journal(\.txt)?$ 1;
+    ~^(GET|HEAD):/shop/[0-9]+/orders/[0-9]+/months(\.(ics|txt))?$ 1;
+    ~^POST:/shop/[0-9]+/orders/[0-9]+/months(/[0-9][0-9][0-9][0-9]-[0-9][0-9])?$ 1;
+    ~^POST:/shop/[0-9]+/orders/[0-9]+/months/[0-9][0-9][0-9][0-9]-[0-9][0-9]/followup$ 1;
+    ~^POST:/shop/[0-9]+/orders/[0-9]+/solar-journal/([1-9]|1[0-2])$ 1;
+    ~^POST:/shop/[0-9]+/orders/[0-9]+/solar-journal/([1-9]|1[0-2])/measurement$ 1;
+    ~^(GET|HEAD):/report-assets/(shop\.css|shop-(birth-form|practice)\.js|chart-review\.(css|js)|pair-card-copy\.js|relationship-wheel\.css|telegram/miniapp-hero\.jpg)$ 1;
+    ~^(GET|HEAD):/report-assets/samples/((free_mini_report|finance_report(_income|_work)?|career_report|relationship_report|relationship_pair_report|child_report(_start|_rest)?)(_date_only)?|solar_year_report|vip_all_reports)\.pdf$ 1;
+    ~^(GET|HEAD):/report-assets/samples/reading\.json$ 1;
+    ~^(GET|HEAD):/report-assets/samples/worksheets/((finance_report(_income|_work)?|career_report|relationship_report|relationship_pair_report|child_report(_start|_rest)?)(_date_only)?|solar_year_report|vip_all_reports)\.pdf$ 1;
+    ~^(GET|HEAD):/report-assets/covers/(all-covers\.jpg|(orbit|eclipse|atlas|nebula|lunar|comet|dawn|mars|binary|blueprint|zodiac|ocean|saturn|orion|corona|galaxy|jupiter|pleiades|cassiopeia|neptune)\.webp)$ 1;
+
+    ~^POST:/telegram/webhook/[0-9]+$ 1;
+    ~^POST:/webhooks/payments/(yookassa|prodamus|crypto_pay|crypto_pay_testnet)/[0-9]+$ 1;
+}
+
+server {
+    listen 80;
+    server_name astro.example.com;
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/astro-acme;
+        try_files $uri =404;
+    }
+
+    location / {
+        return 308 https://astro.example.com$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl;
+    server_name astro.example.com;
+    ssl_certificate /etc/letsencrypt/live/astro.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/astro.example.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    client_max_body_size 2m;
+    proxy_http_version 1.1;
+    proxy_set_header Host $server_name;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_connect_timeout 5s;
+    proxy_read_timeout 120s;
+
+    location / {
+        if ($astro_public_route = 0) { return 404; }
+        # Pass the same normalized path that was checked above, plus the original query.
+        proxy_pass http://127.0.0.1:8000$uri$is_args$args;
+    }
+}
+
+# Operator access through an SSH local forward or on the server itself.
+server {
+    listen 127.0.0.1:8443 ssl;
+    server_name astro.example.com;
+    ssl_certificate /etc/letsencrypt/live/astro.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/astro.example.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    client_max_body_size 25m;
+    proxy_http_version 1.1;
+    proxy_set_header Host $server_name:$server_port;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_connect_timeout 5s;
+    proxy_read_timeout 120s;
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+    }
+}

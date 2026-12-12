@@ -1,0 +1,30 @@
+<section class="report-section solar-roadmap" aria-labelledby="solar-roadmap-title">
+  {{ chapter_heading("Годовой план действий", "solar-roadmap-title") }}
+  <p class="lead">12 шагов от первого наблюдения до следующего солнечного возвращения</p>
+  {% if solar_months.annual_focus %}<p class="solar-roadmap-theme"><strong>Тема соляра</strong> · {{ solar_months.annual_focus }}</p>{% endif %}
+  <p>В годовом дневнике запиши приоритет, признак результата и исходную точку. Начать можно с текущего периода.</p>
+  <div class="solar-roadmap-grid">
+    {% for periods in solar_months.periods | batch(3) %}
+    {% set quarter = solar_quarters.get(loop.index) %}
+    <article class="solar-roadmap-quarter">
+      <h3>Квартал {{ loop.index }}{% if quarter %} · {{ quarter.title }}{% endif %}</h3>
+      <ol start="{{ periods[0].number }}">
+        {% for period in periods %}
+        {% set step = period.roadmap_step %}
+        {% set link = practice_link.journal_period_url(period.number) if practice_link else none %}
+        <li>
+          <h4>{{ step.title }}</h4>
+          <p class="solar-roadmap-date">Сверка
+            {% if link %}<a class="solar-review-link" href="{{ link }}">{% endif %}
+            <time datetime="{{ period.review_date }}">{{ period.review_date | date_ru }}</time>
+            {% if link %}</a>{% endif %}
+          </p>
+          <p>{{ step.action }}</p>
+          <p class="solar-roadmap-record"><strong>Что записать</strong> · {{ step.record }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+    </article>
+    {% endfor %}
+  </div>
+</section>

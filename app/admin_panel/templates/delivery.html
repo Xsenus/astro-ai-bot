@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+{% block title %}Выдача PDF{% endblock %}
+{% block content %}
+{% if not bot %}
+  <p class="card">Добавьте бота, чтобы проверить его выдачу.</p>
+{% else %}
+<form method="get" class="card toolbar" action="/admin/delivery">
+  <div><label for="delivery-bot">Бот</label><select id="delivery-bot" name="bot_id">
+    {% for item in bots %}<option value="{{ item.id }}"{% if item.id == bot.id %} selected{% endif %}>{{ item.name }}</option>{% endfor %}
+  </select></div>
+  <div><label for="delivery-stage">Этап</label><select id="delivery-stage" name="stage">
+    <option value="">Все незавершённые этапы</option>
+    {% for key, info in stages.items() %}
+    <option value="{{ key }}"{% if stage == key %} selected{% endif %}>{{ info[0] }} · {{ queue.counts.get(key, 0) }}</option>
+    {% endfor %}
+  </select></div>
+  <button class="btn" type="submit">Показать</button>
+</form>
+
+<div class="grid section">
+  <section class="card" aria-labelledby="delivery-runtime">
+    <h2 id="delivery-runtime">Состояние процесса</h2>
+    <p>Обработка оплаченных заказов · <strong>{{ recovery_worker }}</strong></p>
+    <p>Очередь отправки PDF · <strong>{{ delivery_worker }}</strong></p>
+    <p>Получение обновлений Telegram · <strong>{{ 'Опрос запущен' if polling else 'Вебхук включён в настройках' if settings.bot_webhook_enabled else 'Опрос не запущен' }}</strong></p>
+    <p>Токен бота · <strong>{{ 'Сохранён' if bot.telegram_token_encrypted else 'Отсутствует' }}</strong></p>
+    <p>Mini App · <strong>{{ 'Адрес задан' if public_miniapp else 'Адрес отсутствует' }}</strong></p>
+    {% if public_miniapp %}<p><a href="{{ public_miniapp }}" target="_blank" rel="noopener noreferrer">Открыть адрес Mini App</a></p>{% endif %}
+    <p><a href="/admin/bots/{{ bot.id }}/telegram">Настройки Telegram</a></p>
+  </section>
+  <section class="card" aria-labelledby="delivery-payments">
+    <h2 id="delivery-payments">Оплата для {{ bot.name }}</h2>
+    {% if methods %}
+      {% for method in methods %}
+      <p><strong>{{ method.label }}</strong> · {{ method.status }}<br><span class="muted">{{ method.detail }}</span></p>
+      {% endfor %}
+    {% elif configuration_unreadable %}
+      <p>Параметры оплаты не удалось прочитать.</p>
+    {% else %}
+      <p>Бот не активирован.</p>
+    {% endif %}
+    <p><a href="/admin/payment-settings?bot_id={{ bot.id }}">Настройки оплаты</a></p>
+  </section>
+</div>
+
+<section class="card section" aria-labelledby="delivery-queue">
+  <h2 id="delivery-queue">Заказы в работе · {{ queue.total }}</h2>
+  {% if queue.orders %}
+  <div class="delivery-table">
+    <table>
+      <thead><tr><th scope="col">Заказ</th><th scope="col">Этап</th><th scope="col">Оплата и попытки</th><th scope="col">Отчёт</th></tr></thead>
+      <tbody>
+      {% for order in queue.orders %}
+        {% set info = stages[order.stage] %}
+        <tr>
+          <td><a href="/admin/orders/{{ order.order_id }}">№{{ order.order_id }}</a><br>{{ order.product_title }}</td>
+          <td><span class="badge {{ info[2] }}">{{ info[0] }}</span><br><span class="muted">{{ info[1] }}</span></td>
+          <td>{{ order.paid_at|delivery_time_utc }}{% if order.telegram_pdf_attempt_count %}<br>Попыток · {{ order.telegram_pdf_attempt_count }}{% endif %}
+            {% if order.telegram_pdf_retry_at %}<br>Повтор · {{ order.telegram_pdf_retry_at|delivery_time_utc }}{% endif %}</td>
+          <td>{% if order.report_id %}<a href="/admin/reports/{{ order.report_id }}">№{{ order.report_id }}</a>{% else %}—{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if queue.next_before %}<p><a class="btn secondary" href="/admin/delivery?bot_id={{ bot.id }}&amp;stage={{ stage }}&amp;before={{ queue.next_before }}">Показать более ранние</a></p>{% endif %}
+  {% else %}
+  <p>{{ "На выбранном этапе заказов нет." if stage else "У оплаченных заказов нет незавершённых этапов." }}</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

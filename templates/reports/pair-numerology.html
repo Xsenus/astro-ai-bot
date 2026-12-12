@@ -1,0 +1,74 @@
+{% set first_name = (profile.name or "")|trim or "Первая анкета" %}
+{% set second_name = (profile.partner_name or "")|trim or "Вторая анкета" %}
+{% set has_pair_birthdays = pair_numerology.first.birthday and pair_numerology.second.birthday %}
+<section class="report-section number-section number-section-full pair-numbers{% if has_pair_birthdays %} pair-numbers-with-birthdays{% endif %}" aria-labelledby="pair-numbers-title">
+  {{ chapter_heading("Числа для двоих", "pair-numbers-title") }}
+  <p class="number-method">Нумерологические числа подсказывают темы для разговора и недельной практики.</p>
+  <div class="number-summary">
+    {% for name, person in [(first_name, pair_numerology.first), (second_name, pair_numerology.second)] %}
+    <article class="number-tile">
+      <h3>{{ name }}</h3>
+      <p class="number-method">Число жизненного пути</p>
+      <div class="number-value"><strong>{{ person.life_path }}</strong><span>{{ person.life_theme }}</span></div>
+      <p class="number-formula">{{ person.formula }}</p>
+      <p class="number-method">Личный год на дату выпуска · {{ person.year_number }}</p>
+      {% if person.year_formula %}<p class="pair-cycle-formula">{{ person.year_formula }}</p>{% endif %}
+      {% if person.birthday %}
+      <div class="pair-birthday">
+        <p class="birthday-heading">Число дня рождения · {{ person.birthday.number }} · {{ person.birthday.theme }}</p>
+        <p>{{ person.birthday.practice }}</p>
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  <p class="number-method">В числе пути сохраняем 11, 22 и 33. Для личного года складываем день и месяц рождения с календарным годом, для личного месяца — число года с номером месяца. Обе суммы сводим до одной цифры.</p>
+  {% if has_pair_birthdays %}
+  <p class="number-method">У каждого число дня рождения равно дню месяца.</p>
+  {% if pair_numerology.birthday_practice %}<aside class="number-exercise pair-birthday-exercise">
+    <h3>{% if birthday_url %}<a class="number-month-link" href="{{ birthday_url }}" aria-label="Открыть пробу по числам дня рождения">{% endif %}Как попробовать два подхода{% if birthday_url %}</a>{% endif %}</h3>
+    <ol>
+      {% for step in pair_numerology.birthday_practice %}<li>{{ step }}</li>{% endfor %}
+    </ol>
+  </aside>{% endif %}
+  {% endif %}
+  <h3 class="pair-numbers-calendar">Три месяца для разговора</h3>
+  <p class="number-method">Месяцы считаются по часовому поясу первой анкеты, поэтому даты общие для обоих.</p>
+  <div class="pair-numbers-months">
+    {% for month in (pair_numerology.months[:3] if number_year else pair_numerology.months) %}
+    <article class="pair-numbers-month" id="report-pair-month-{{ month.period }}">
+      {% set month_link = practice_link.report_month_url(month.period) if practice_link else none %}
+      <header>
+        <h4><time datetime="{{ month.period }}">{% if month_link %}<a class="number-month-link" href="{{ month_link }}">{{ month.label }}</a>{% else %}{{ month.label }}{% endif %}</time></h4>
+        {% if number_year %}
+        {% set review = number_year[loop.index0].review_on %}
+        <p>Сверка <time datetime="{{ review.isoformat() }}">{{ review.strftime("%d.%m.%Y") }}</time></p>
+        {% endif %}
+      </header>
+      {% set year_changed = not loop.first and month.period[-2:] == "01" %}
+      <div class="pair-numbers-questions">
+      {% for name, entry in [(pair_month_labels[0], month.first), (pair_month_labels[1], month.second)] %}
+        <div>
+          <p class="pair-numbers-theme">{{ name }} · {{ entry.number }} · {{ entry.theme }}</p>
+          {% if year_changed and entry.year_formula %}<p class="pair-cycle-formula">Год · {{ entry.year_formula }}</p>{% endif %}
+          {% if entry.formula %}<p class="pair-cycle-formula">Месяц · {{ entry.formula }}</p>{% endif %}
+          <p>{{ entry.question }}</p>
+        </div>
+      {% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <aside class="number-exercise">
+    <h3>Одна проба на неделю</h3>
+    <p>По очереди ответьте на свои вопросы. Выберите один общий шаг и дату сверки. Через неделю каждый называет одно наблюдаемое изменение.</p>
+    {% if practice_link and practice_link.report_months_url %}
+    <p>Нажмите на название месяца, чтобы открыть оба вопроса и записать общий итог.</p>
+    {% elif pair_numerology.following_months and not number_year %}
+    <p>У владельца отчёта в разделе «Месяцы отчёта» есть 12 месяцев с вопросами для обоих и календарь сверок.</p>
+    {% elif not number_year %}
+    <p>Запишите итог на третьей неделе в Mini App, в плане этого отчёта.</p>
+    {% endif %}
+    {% if number_year %}<p><a class="number-month-link" href="#report-number-year">Открыть обзор всех 12 месяцев</a></p>{% endif %}
+  </aside>
+</section>

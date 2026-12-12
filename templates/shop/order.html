@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+{% block title %}Заказ №{{ order.id }}{% endblock %}
+{% block scripts %}
+  {% if charts %}
+  <link rel="stylesheet" href="/report-assets/chart-review.css?v=saved-birth-time">
+  {% if pair_wheel %}<link rel="stylesheet" href="/report-assets/relationship-wheel.css?v=1">{% endif %}
+  <script defer src="/report-assets/chart-review.js?v=saved-birth-time"></script>
+  {% endif %}
+{% endblock %}
+{% block content %}
+{% macro report_recovery(action) %}
+<form method="post" action="/shop/{{ bot.id }}/orders/{{ order.id }}/confirm">
+  <input name="csrf" value="{{ csrf }}" type="hidden">
+  <button class="primary action">{{ "Собрать PDF" if action == "restore_pdf" else "Продолжить подготовку отчёта" }}</button>
+</form>
+{% endmacro %}
+<section class="panel receipt">
+  <h1>Заказ №{{ order.id }}</h1>
+  <p>{{ order.product.title }} · {{ order.amount|rubles }} ₽ · {{ method_names[order.web_payment_method] }}</p>
+  {% if order.cover_theme in cover_themes %}<p>Оформление PDF · {{ cover_themes[order.cover_theme] }}</p>{% endif %}
+  {% if order.finance_focus in finance_focuses %}<p>Задача финансового плана · {{ finance_focuses[order.finance_focus] }}</p>{% endif %}
+  {% if order.finance_trial %}<p>Задача из сохранённой пробы · {{ order.finance_trial.step.title }}</p>{% endif %}
+  {% if order.child_focus in child_focuses %}<p>Ситуация для наблюдений · {{ child_focuses[order.child_focus] }}</p>{% endif %}
+  {% if order.partner_profile %}<p>Сравнение с анкетой · {{ order.partner_profile.name }}</p>{% endif %}
+  {% if checkout_contents %}
+  <section class="practice-result practice-overview" aria-labelledby="order-checkout-heading" id="order-checkout-contents">
+    <h2 id="order-checkout-heading">Что войдёт в PDF</h2>
+    <p class="muted">Анкета · {{ checkout_profile.name }} · {{ checkout_profile.birth_date.strftime('%d.%m.%Y') }} ·
+      {{ checkout_profile.birth_time.strftime('%H:%M') if checkout_profile.birth_time else 'время неизвестно' }} · {{ checkout_profile.birth_city }}</p>
+    <p>{{ checkout_contents }}</p>
+    <p><a href="/shop/{{ bot.id }}/products/{{ order.product_id }}#shop-birth-form">Вернуться к анкете</a></p>
+  </section>
+  {% endif %}
+  {% if order.terms_accepted_url %}<p><a href="{{ order.terms_accepted_url }}" target="_blank" rel="noopener">Принятые условия покупки</a></p>{% endif %}
+  {% if order.web_payment_test %}<p class="notice">Тестовый заказ. Списание реальных денег не предусмотрено.</p>{% endif %}
+  {% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
+  {% if report %}
+    <p>Оплата подтверждена. Отчёт готов.</p>
+    {% if practice_summary and practice_summary.started %}
+      <p>{{ practice_summary.completed }} из 4 выполнено{% if practice_summary.next_title %}. Далее · {{ practice_summary.next_title }}{% endif %}{% if practice_summary.next_review_on %}. Сверка {{ practice_summary.next_review_on|practice_day }}{% endif %}</p>
+    {% endif %}
+    <div class="shop-actions">
+      {% if practice_summary %}
+        {% set continuing = practice_summary.started and practice_summary.next_week %}
+        <a class="primary action" href="/shop/{{ bot.id }}/orders/{{ order.id }}/practice{% if continuing %}#week-{{ practice_summary.next_week }}{% endif %}">
+          {% if continuing %}Продолжить план{% elif practice_summary.source == "additional" and not practice_summary.started %}Открыть практику{% else %}Открыть план{% endif %}
+        </a>
+      {% endif %}
+      <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ order.id }}/reviews">Сверки этого отчёта</a>
+      {% if pdf_available %}
+        <a class="{% if practice_summary %}secondary{% else %}primary{% endif %} action" href="/shop/{{ bot.id }}/orders/{{ order.id }}/pdf">Скачать PDF</a>
+      {% elif report_action == "restore_pdf" %}
+        {{ report_recovery(report_action) }}
+      {% else %}
+        <p>PDF недоступен. Обратись в поддержку и укажи номер заказа.</p>
+      {% endif %}
+      {% if report_months_available %}
+        <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ order.id }}/months">{{ 'Дополнительный план' if additional_month_plan else 'Месяцы отчёта' }}</a>
+      {% elif add_month_plan_label %}
+        <form method="post" action="/shop/{{ bot.id }}/orders/{{ order.id }}/months">
+          <input name="csrf" value="{{ csrf }}" type="hidden">
+          <button class="secondary action">{{ add_month_plan_label }}</button>
+        </form>
+        <p class="muted">Бесплатно, по анкете этого заказа. Первый период · текущий месяц.</p>
+      {% endif %}
+      {% if solar_reviews_available %}
+        <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ order.id }}/solar-calendar.ics">Скачать 4 сверки (.ics)</a>
+      {% endif %}
+      {% if solar_months_available %}
+        <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ order.id }}/solar-journal">Годовой дневник</a>
+        <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ order.id }}/solar-calendar.ics?period=month">Скачать 12 сверок (.ics)</a>
+      {% endif %}
+    </div>
+    {% if first_step_feedback %}
+    <section class="practice-result practice-overview" id="report-first-step" aria-labelledby="report-first-step-title">
+      <h2 id="report-first-step-title">{{ first_step_feedback.question }}</h2>
+      <form method="post" action="/shop/{{ bot.id }}/orders/{{ order.id }}/first-step" class="shop-actions">
+        <input name="csrf" value="{{ csrf }}" type="hidden">
+        {% for value, label in first_step_feedback.choices.items() %}
+        <button class="secondary action" type="submit" name="choice" value="{{ value }}"
+                aria-pressed="{{ 'true' if value == first_step_feedback.answer else 'false' }}">{{ '✓ ' if value == first_step_feedback.answer else '' }}{{ label }}</button>
+        {% endfor %}
+        {% if first_step_feedback.answer %}
+        <button class="secondary action" type="submit" name="choice" value="clear">Убрать ответ</button>
+        {% endif %}
+      </form>
+      {% if first_step_feedback.message %}
+      <p>{% if first_step_feedback.answer == 'example' %}<strong>Пример.</strong> {% endif %}{{ first_step_feedback.message }}</p>
+      <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ order.id }}/practice#week-1">{{ first_step_feedback.action }}</a>
+      {% endif %}
+    </section>
+    {% endif %}
+    {% if calculation_facts %}
+    <details class="methodology" id="order-calculation">
+      <summary>Как рассчитан этот отчёт</summary>
+      <dl class="calculation-facts">
+        {% for label, value in calculation_facts %}
+        <dt>{{ label }}</dt><dd>{{ value }}</dd>
+        {% endfor %}
+      </dl>
+        {% if calculation_sky %}
+          <a class="secondary action" href="/miniapp/{{ bot.id }}?{{ calculation_sky.query }}&amp;compare={{ 'transit' if calculation_sky.is_transit else 'report' }}">Сравнить небо тогда и сейчас</a>
+        {% endif %}
+        {% if solar_return_sky %}
+          <a class="secondary action" href="/miniapp/{{ bot.id }}?{{ solar_return_sky }}&amp;compare=solar">Небо в минуту соляра</a>
+        {% endif %}
+        {% if birth_sky.natal %}
+          <a class="secondary action" href="/miniapp/{{ bot.id }}?{{ birth_sky.natal }}&amp;compare=birth">Небо в минуту рождения</a>
+        {% endif %}
+        {% if birth_sky.partner %}
+          <a class="secondary action" href="/miniapp/{{ bot.id }}?{{ birth_sky.partner }}&amp;compare=birth">Небо для второй карты</a>
+        {% endif %}
+      {% if charts and order.amount > 0 %}
+        <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ order.id }}/positions.csv">Скачать положения карты (.csv)</a>
+      {% endif %}
+    </details>
+    {% endif %}
+    {% if charts %}
+    <details class="methodology" id="order-chart-review"{% if aspect_key %} open{% endif %}>
+      <summary>Разобрать карту</summary>
+      {% if pair_wheel %}
+      <details class="pair-chart-review" data-pair-review>
+        <summary>Сравнить две карты</summary>
+        <p class="pair-wheel-key"><span class="first">Первая карта · внутри</span><span class="second">Вторая карта · снаружи</span></p>
+        {% include "relationship-wheel.html" %}
+        {% if pair_wheel.aspects %}
+        <ul data-pair-aspects aria-label="Связи на схеме">
+          {% for aspect in pair_wheel.aspects %}<li>{{ aspect.name }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </details>
+      {% endif %}
+      {% if not aspect_draft %}
+      <div class="chart-review-ui" data-chart-review="{{ charts|tojson|forceescape }}"
+           {% if aspect_key %}data-chart-aspect="{{ aspect_key }}"{% endif %}
+           {% if aspect_notes_available %}data-aspect-notes="{{ aspect_notes|tojson|forceescape }}"
+           data-aspect-notes-url="/shop/{{ bot.id }}/orders/{{ order.id }}/aspect-notes" data-aspect-csrf="{{ csrf }}"
+           data-aspect-calendar-url="/shop/{{ bot.id }}/aspect-reviews.ics?order_id={{ order.id }}"
+           data-aspect-export-url="/shop/{{ bot.id }}/orders/{{ order.id }}/chart-observations.txt"{% endif %} hidden></div>
+      {% endif %}
+      <div class="chart-review-fallback">
+        {% if aspect_notes %}
+        <details class="chart-aspect-index">
+          <summary>Мои записи по аспектам</summary>
+          <ul>{% for chart in charts %}{% for aspect in chart.aspects if aspect.key in aspect_notes %}
+            <li><a href="?aspect={{ aspect.key }}#aspect-{{ aspect.key }}">{{ aspect.first }} и {{ aspect.second }} · {{ aspect.type }}</a></li>
+          {% endfor %}{% endfor %}</ul>
+          <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ order.id }}/chart-observations.txt">Скачать наблюдения (.txt)</a>
+        </details>
+        {% endif %}
+        {% for chart in charts %}
+        <details{% if chart.key == aspect_chart %} open{% endif %}>
+          <summary>{{ chart.title }}</summary>
+          {% if not chart.wheel %}<p>В этой анкете показаны знаки, устойчивые в течение суток рождения.</p>{% endif %}
+          {% if chart.moon_transition %}<p class="chart-moon-transition">{{ chart.moon_transition }}</p>{% endif %}
+          {% if chart.time_comparison %}
+            {% with comparison=chart.time_comparison %}{% include "_birth_time_comparison.html" %}{% endwith %}
+          {% endif %}
+          <ul>
+            {% for row in chart.rows %}
+            <li><strong>{{ row.name }} · {{ row.sign }}</strong>{% if row.longitude %} · долгота {{ row.longitude }}{% endif %}{% if row.house %} · дом {{ row.house }}{% endif %}<br>{{ row.question }}</li>
+            {% endfor %}
+          </ul>
+          {% if chart.houses %}
+          <details class="chart-review-houses">
+            <summary>12 домов карты</summary>
+            <ol>{% for house in chart.houses %}
+              <li><strong>{{ house.theme }} · {{ house.sign }}</strong>
+                {% if house.points %} · {{ house.points|join(", ") }}{% endif %}<br>{{ house.question }}</li>
+            {% endfor %}</ol>
+          </details>
+          {% endif %}
+          {% if chart.aspects %}
+          <h3>Аспекты из отчёта</h3>
+          <ul>{% for aspect in chart.aspects %}
+            <li><details id="aspect-{{ aspect.key }}"{% if aspect.key == aspect_key %} open{% endif %}>
+              <summary>{{ aspect.first }} и {{ aspect.second }} · {{ aspect.type }}</summary>
+              <p>Отклонение от точного угла · {{ aspect.orb }}</p>
+              {% if aspect.practice %}<div class="chart-aspect-practice">
+                <p class="chart-aspect-label">Что попробовать</p><p>{{ aspect.practice.action }}</p>
+                <p class="chart-aspect-label">Что записать</p>
+                <dl>{% for record in aspect.practice.records %}
+                  <dt>{{ record.point }} · {{ record.theme }}</dt><dd>{{ record.evidence }}</dd>
+                {% endfor %}</dl>
+                {% if aspect_notes_available %}
+                  {% if aspect.key == aspect_key %}
+                    {% include "_aspect_note.html" %}
+                  {% else %}
+                    <p><a href="?aspect={{ aspect.key }}#aspect-{{ aspect.key }}">{{ "Открыть запись" if aspect.key in aspect_notes else "Записать практику" }}</a></p>
+                  {% endif %}
+                {% endif %}
+              </div>{% else %}<p>{{ aspect.question }}</p>{% endif %}
+            </details></li>
+          {% endfor %}</ul>
+          {% endif %}
+          <p class="muted">Источник положений · {{ chart.source }}</p>
+        </details>
+        {% endfor %}
+      </div>
+    </details>
+    {% endif %}
+  {% elif order.status == "refunded" %}
+    <p>Оплата возвращена.</p>
+  {% elif payment and payment.status in ("failed", "cancelled") or order.status in ("failed", "cancelled") %}
+    <p>Счёт закрыт. Можно оформить новый заказ.</p>
+    <a class="secondary action" href="/shop/{{ bot.id }}/products/{{ order.product_id }}">Вернуться к отчёту</a>
+  {% elif payment and payment.status == "succeeded" %}
+    <p>Оплата подтверждена.</p>
+    {% if report_months_available %}
+      <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ order.id }}/months">Месяцы отчёта</a>
+    {% endif %}
+    {% if report_action in ["resume_report", "restore_pdf"] %}
+    {{ report_recovery(report_action) }}
+    {% elif report_action == "needs_help" %}
+    <p>Подготовка отчёта прервалась. Обратись в поддержку и укажи номер заказа.</p>
+    {% else %}
+    <p>Готовим отчёт. Обнови страницу, чтобы проверить статус.</p>
+    <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ order.id }}">Обновить статус</a>
+    {% endif %}
+  {% elif payment %}
+    {% if pay_url %}
+      <a class="primary action" href="{{ pay_url }}" rel="noreferrer">Перейти к оплате</a>
+    {% endif %}
+    <form method="post" action="/shop/{{ bot.id }}/orders/{{ order.id }}/confirm">
+      <input name="csrf" value="{{ csrf }}" type="hidden">
+      <button class="{% if simulated %}primary{% else %}secondary{% endif %} action">
+        {% if simulated and payment.status == "pending" %}Подтвердить тестовую оплату{% else %}Проверить оплату и отчёт{% endif %}
+      </button>
+    </form>
+  {% elif terms_changed %}
+    <p>Для нового счёта нужно подтвердить актуальные условия покупки.</p>
+    <a class="secondary action" href="/shop/{{ bot.id }}/products/{{ order.product_id }}">Вернуться к оформлению</a>
+  {% else %}
+    <form method="post" action="/shop/{{ bot.id }}/orders/{{ order.id }}/pay">
+      <input name="csrf" value="{{ csrf }}" type="hidden">
+      <button class="primary action">Открыть счёт</button>
+    </form>
+  {% endif %}
+  <p>Заказ и скачивание доступны в этом браузере.</p>
+</section>
+{% endblock %}

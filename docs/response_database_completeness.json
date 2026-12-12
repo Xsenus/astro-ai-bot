@@ -1,0 +1,66 @@
+{
+  "message_count": 74051,
+  "intent_count": 74000,
+  "pattern_count": 150876,
+  "topic_count": 8,
+  "covered_topics": 8,
+  "passed": true,
+  "topics": [
+    {
+      "topic": "products",
+      "required_count": 6,
+      "covered_count": 6,
+      "missing_items": [],
+      "passed": true
+    },
+    {
+      "topic": "zodiac_signs",
+      "required_count": 12,
+      "covered_count": 12,
+      "missing_items": [],
+      "passed": true
+    },
+    {
+      "topic": "planets",
+      "required_count": 10,
+      "covered_count": 10,
+      "missing_items": [],
+      "passed": true
+    },
+    {
+      "topic": "houses_aspects",
+      "required_count": 17,
+      "covered_count": 17,
+      "missing_items": [],
+      "passed": true
+    },
+    {
+      "topic": "payments",
+      "required_count": 8,
+      "covered_count": 8,
+      "missing_items": [],
+      "passed": true
+    },
+    {
+      "topic": "reports_pdf",
+      "required_count": 6,
+      "covered_count": 6,
+      "missing_items": [],
+      "passed": true
+    },
+    {
+      "topic": "ai_cost_privacy",
+      "required_count": 7,
+      "covered_count": 7,
+      "missing_items": [],
+      "passed": true
+    },
+    {
+      "topic": "ops_staging",
+      "required_count": 10,
+      "covered_count": 10,
+      "missing_items": [],
+      "passed": true
+    }
+  ]
+}

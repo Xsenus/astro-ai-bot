@@ -1,0 +1,43 @@
+{% set saved = aspect_notes.get(aspect.key) %}
+{% set draft = aspect_draft if aspect_draft and aspect_draft.key == aspect.key else none %}
+{% set shown = draft or saved %}
+<section class="chart-aspect-note" aria-label="Моя практика">
+  <h4>Моя практика</h4>
+  {% if draft %}
+    <p role="alert">{{ draft.error }} Черновик остался в полях.</p>
+    {% if draft.conflict %}
+      <details>
+        <summary>Сохранённая запись</summary>
+        {% if saved %}
+        <dl>
+          <dt>Что попробовал</dt><dd>{{ saved.initial or "Запись пуста" }}</dd>
+          <dt>Дата сверки</dt><dd>{{ saved.review_on or "Дата не назначена" }}</dd>
+          <dt>Что изменилось</dt><dd>{{ saved.follow_up or "Итог не записан" }}</dd>
+        </dl>
+        {% else %}<p>Запись была очищена.</p>{% endif %}
+      </details>
+      <p><a href="/shop/{{ bot.id }}/orders/{{ order.id }}?aspect={{ aspect.key }}#aspect-{{ aspect.key }}">Открыть сохранённый вариант</a></p>
+    {% endif %}
+  {% endif %}
+  <form method="post" action="/shop/{{ bot.id }}/orders/{{ order.id }}/aspect-notes/{{ aspect.key }}#aspect-{{ aspect.key }}">
+    <input name="csrf" value="{{ csrf }}" type="hidden">
+    <input name="revision" value="{{ saved.revision if saved else '' }}" type="hidden">
+    <div class="chart-aspect-note-field">
+      <label for="aspect-initial-{{ aspect.key }}">Что попробовал</label>
+      <textarea id="aspect-initial-{{ aspect.key }}" name="initial" rows="3" maxlength="600">{{ shown.initial if shown else "" }}</textarea>
+    </div>
+    <div class="chart-aspect-note-field">
+      <label for="aspect-review-{{ aspect.key }}">Дата следующей сверки</label>
+      <input id="aspect-review-{{ aspect.key }}" name="review_on" type="date" min="0001-01-01" max="9999-12-31"
+             value="{{ shown.review_on or '' if shown else '' }}">
+    </div>
+    <div class="chart-aspect-note-field">
+      <label for="aspect-outcome-{{ aspect.key }}">Что изменилось</label>
+      <textarea id="aspect-outcome-{{ aspect.key }}" name="follow_up" rows="3" maxlength="600">{{ shown.follow_up if shown else "" }}</textarea>
+    </div>
+    <button class="action secondary" type="submit">{{ "Сохранить мой вариант" if draft and draft.conflict else "Сохранить практику" }}</button>
+    {% if saved and saved.review_on and not saved.follow_up %}
+      <a class="action secondary" href="/shop/{{ bot.id }}/aspect-reviews.ics?order_id={{ order.id }}&amp;aspect={{ aspect.key }}">Скачать сохранённую дату (.ics)</a>
+    {% endif %}
+  </form>
+</section>

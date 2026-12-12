@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+{% block title %}Сводка настроек{% endblock %}
+{% block content %}
+<div class="grid">
+  <div class="card"><h2>Боты</h2>{% for bot in bots %}<p><a href="/admin/bots/{{ bot.id }}"><b>{{ bot.name }}</b></a><br><span class="muted">{{ bot.brand_name }} · {{ bot.brand_primary_color }} / {{ bot.brand_secondary_color }}</span></p>{% endfor %}</div>
+  <div class="card"><h2>Платёжные провайдеры</h2>{% for s in payment_settings %}<p>Бот №{{ s.bot_id }} · <b>{{ s.provider }}</b>{% if s.is_active %} · по умолчанию{% endif %}<br><span class="muted">{{ settings_masks.get(s.id) }}</span></p>{% endfor %}<a class="btn secondary" href="/admin/payment-settings">Настроить способы оплаты</a></div>
+  <div class="card"><h2>PDF темы</h2>{% for s in report_settings %}<p>bot #{{ s.bot_id }} · {{ s.pdf_theme }} · {{ s.primary_color }} / {{ s.secondary_color }}</p>{% endfor %}<a class="btn secondary" href="/admin/report-settings">Открыть branding</a></div>
+</div>
+{% endblock %}

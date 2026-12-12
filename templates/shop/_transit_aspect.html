@@ -1,0 +1,13 @@
+{% macro transit_aspect(details, bot_id, day_label="") %}
+{% if details %}
+<p class="muted">
+  {% if day_label %}{{ day_label }}, {% endif %}<time datetime="{{ details.local_time }}">{{ details.clock }}</time> ({{ details.offset }}) · {{ details.label }}
+  {% if details.comparison_query %}
+  · <a href="/miniapp/{{ bot_id }}?{{ details.comparison_query }}" target="_blank" rel="noopener noreferrer">Сверить угол</a>
+  {% elif details.sky_query %}
+  · <a href="/miniapp/{{ bot_id }}?{{ details.sky_query }}" target="_blank" rel="noopener noreferrer">Небо в этот момент</a>
+  {% endif %}
+</p>
+{% if details.longitude_note %}<p class="muted">{{ details.longitude_note }}</p>{% endif %}
+{% endif %}
+{% endmacro %}

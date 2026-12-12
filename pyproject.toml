@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astro-ai-bot"
+version = "0.7.16"
+description = "Multi-bot Telegram astrology report MVP with staging validation scripts, deployment docs, backups, sandbox integrations, AI report quality checks and branded PDF reports."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<0.130",
+  "uvicorn[standard]>=0.30,<0.36",
+  "SQLAlchemy>=2.0,<2.1",
+  "greenlet>=3.0,<4.0",
+  "asyncpg>=0.29,<0.31",
+  "psycopg[binary]>=3.2,<4.0",
+  "alembic>=1.13,<1.16",
+  "pydantic>=2.8,<3.0",
+  "pydantic-settings>=2.4,<3.0",
+  "aiogram>=3.12,<4.0",
+  "redis>=5.0,<6.0",
+  "jinja2>=3.1,<4.0",
+  "python-multipart>=0.0.18,<0.0.21",
+  "itsdangerous>=2.2,<3.0",
+  "cryptography>=43.0,<47.0",
+  "httpx>=0.27,<0.29",
+  "celery>=5.4,<5.6",
+  "playwright>=1.46,<1.58",
+  "python-dotenv>=1.0,<2.0",
+  "astronomy-engine==2.1.19",
+  "geonamescache==3.0.2",
+  "tzdata>=2025.2"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9.1",
+  "pytest-asyncio>=0.23,<0.26",
+  "pytest-cov>=6.1,<7",
+  "lxml>=5,<7",
+  "pypdf>=6,<8",
+  "aiosqlite>=0.20,<0.22",
+  "ruff>=0.6,<0.15",
+  "coverage>=7.6,<8.0"
+]
+
+[project.scripts]
+astro-seed = "app.seed:run"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*", "scripts*"]
+
+[tool.setuptools.package-data]
+"app.services.astro" = ["geonames_regions.json"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+# Асинхронные сеансы SQLAlchemy переключают greenlet внутри потока.
+concurrency = ["thread", "greenlet"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008"]

@@ -1,0 +1,1488 @@
+{
+  "ai_policy_count": 3,
+  "channel_count": 3,
+  "intent_family_count": 12,
+  "missing_required_axes": [],
+  "passed": true,
+  "product_count": 6,
+  "sample_limit": 48,
+  "sample_scenarios": [
+    {
+      "ai_policy": "offline_only",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:offline_only",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "none",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "none"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::none::offline_only",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт none. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = offline_only.",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "ai_policy": "hybrid_allowed",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:hybrid_allowed",
+        "ai:allowed_but_not_required"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "none",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "none"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::none::hybrid_allowed",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт none. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = hybrid_allowed.",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "ai_policy": "ai_disabled",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:ai_disabled",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "none",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "none"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::none::ai_disabled",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт none. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = ai_disabled.",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "ai_policy": "offline_only",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:offline_only",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "queued",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "queued"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::queued::offline_only",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт queued. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = offline_only.",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "ai_policy": "hybrid_allowed",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:hybrid_allowed",
+        "ai:allowed_but_not_required"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "queued",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "queued"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::queued::hybrid_allowed",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт queued. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = hybrid_allowed.",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "ai_policy": "ai_disabled",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:ai_disabled",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "queued",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "queued"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::queued::ai_disabled",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт queued. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = ai_disabled.",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "ai_policy": "offline_only",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:offline_only",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "generating",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "generating"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::generating::offline_only",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт generating. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = offline_only.",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "ai_policy": "hybrid_allowed",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:hybrid_allowed",
+        "ai:allowed_but_not_required"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "generating",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "generating"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::generating::hybrid_allowed",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт generating. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = hybrid_allowed.",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "ai_policy": "ai_disabled",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:ai_disabled",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "generating",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "generating"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::generating::ai_disabled",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт generating. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = ai_disabled.",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "ai_policy": "offline_only",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:offline_only",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "ready",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "ready"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::ready::offline_only",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт ready. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = offline_only.",
+      "ui_actions": [
+        "open_my_reports",
+        "open_report_detail",
+        "resend_report"
+      ]
+    },
+    {
+      "ai_policy": "hybrid_allowed",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:hybrid_allowed",
+        "ai:allowed_but_not_required"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "ready",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "ready"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::ready::hybrid_allowed",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт ready. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = hybrid_allowed.",
+      "ui_actions": [
+        "open_my_reports",
+        "open_report_detail",
+        "resend_report"
+      ]
+    },
+    {
+      "ai_policy": "ai_disabled",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:ai_disabled",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "ready",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "ready"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::ready::ai_disabled",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт ready. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = ai_disabled.",
+      "ui_actions": [
+        "open_my_reports",
+        "open_report_detail",
+        "resend_report"
+      ]
+    },
+    {
+      "ai_policy": "offline_only",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:offline_only",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "pdf_failed",
+      "response_key": "scenario_report_pdf_failed",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "pdf_failed"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::pdf_failed::offline_only",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт pdf_failed. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = offline_only.",
+      "ui_actions": [
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "hybrid_allowed",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:hybrid_allowed",
+        "ai:allowed_but_not_required"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "pdf_failed",
+      "response_key": "scenario_report_pdf_failed",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "pdf_failed"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::pdf_failed::hybrid_allowed",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт pdf_failed. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = hybrid_allowed.",
+      "ui_actions": [
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "ai_disabled",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:ai_disabled",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "pdf_failed",
+      "response_key": "scenario_report_pdf_failed",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "pdf_failed"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::pdf_failed::ai_disabled",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт pdf_failed. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = ai_disabled.",
+      "ui_actions": [
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "offline_only",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:offline_only",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": true,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "failed_quality_check",
+      "response_key": "scenario_report_failed_quality_check",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "failed_quality_check"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::failed_quality_check::offline_only",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт failed_quality_check. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = offline_only.",
+      "ui_actions": [
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "hybrid_allowed",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:hybrid_allowed",
+        "ai:allowed_but_not_required"
+      ],
+      "channel": "telegram",
+      "human_required": true,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "failed_quality_check",
+      "response_key": "scenario_report_failed_quality_check",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "failed_quality_check"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::failed_quality_check::hybrid_allowed",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт failed_quality_check. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = hybrid_allowed.",
+      "ui_actions": [
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "ai_disabled",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:ai_disabled",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": true,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "failed_quality_check",
+      "response_key": "scenario_report_failed_quality_check",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "failed_quality_check"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::failed_quality_check::ai_disabled",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт failed_quality_check. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = ai_disabled.",
+      "ui_actions": [
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "offline_only",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:offline_only",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": true,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "failed",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "failed"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::failed::offline_only",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт failed. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = offline_only.",
+      "ui_actions": [
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "hybrid_allowed",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:hybrid_allowed",
+        "ai:allowed_but_not_required"
+      ],
+      "channel": "telegram",
+      "human_required": true,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "failed",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "failed"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::failed::hybrid_allowed",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт failed. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = hybrid_allowed.",
+      "ui_actions": [
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "ai_disabled",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:ai_disabled",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": true,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "none",
+      "product_code": "free_mini_report",
+      "report_status": "failed",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "none",
+        "report_status": "failed"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::none::failed::ai_disabled",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж none, отчёт failed. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = ai_disabled.",
+      "ui_actions": [
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "offline_only",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:offline_only",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "none",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "none"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::none::offline_only",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт none. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = offline_only.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support"
+      ]
+    },
+    {
+      "ai_policy": "hybrid_allowed",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:hybrid_allowed",
+        "ai:allowed_but_not_required"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "none",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "none"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::none::hybrid_allowed",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт none. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = hybrid_allowed.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support"
+      ]
+    },
+    {
+      "ai_policy": "ai_disabled",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:ai_disabled",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "none",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "none"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::none::ai_disabled",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт none. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = ai_disabled.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support"
+      ]
+    },
+    {
+      "ai_policy": "offline_only",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:offline_only",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "queued",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "queued"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::queued::offline_only",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт queued. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = offline_only.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support"
+      ]
+    },
+    {
+      "ai_policy": "hybrid_allowed",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:hybrid_allowed",
+        "ai:allowed_but_not_required"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "queued",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "queued"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::queued::hybrid_allowed",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт queued. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = hybrid_allowed.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support"
+      ]
+    },
+    {
+      "ai_policy": "ai_disabled",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:ai_disabled",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "queued",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "queued"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::queued::ai_disabled",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт queued. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = ai_disabled.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support"
+      ]
+    },
+    {
+      "ai_policy": "offline_only",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:offline_only",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "generating",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "generating"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::generating::offline_only",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт generating. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = offline_only.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support"
+      ]
+    },
+    {
+      "ai_policy": "hybrid_allowed",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:hybrid_allowed",
+        "ai:allowed_but_not_required"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "generating",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "generating"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::generating::hybrid_allowed",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт generating. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = hybrid_allowed.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support"
+      ]
+    },
+    {
+      "ai_policy": "ai_disabled",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:ai_disabled",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "generating",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "generating"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::generating::ai_disabled",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт generating. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = ai_disabled.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support"
+      ]
+    },
+    {
+      "ai_policy": "offline_only",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:offline_only",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "ready",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "ready"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::ready::offline_only",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт ready. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = offline_only.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support",
+        "open_my_reports",
+        "open_report_detail",
+        "resend_report"
+      ]
+    },
+    {
+      "ai_policy": "hybrid_allowed",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:hybrid_allowed",
+        "ai:allowed_but_not_required"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "ready",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "ready"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::ready::hybrid_allowed",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт ready. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = hybrid_allowed.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support",
+        "open_my_reports",
+        "open_report_detail",
+        "resend_report"
+      ]
+    },
+    {
+      "ai_policy": "ai_disabled",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:ai_disabled",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "ready",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "ready"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::ready::ai_disabled",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт ready. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = ai_disabled.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support",
+        "open_my_reports",
+        "open_report_detail",
+        "resend_report"
+      ]
+    },
+    {
+      "ai_policy": "offline_only",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:offline_only",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "pdf_failed",
+      "response_key": "scenario_report_pdf_failed",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "pdf_failed"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::pdf_failed::offline_only",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт pdf_failed. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = offline_only.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support",
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "hybrid_allowed",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:hybrid_allowed",
+        "ai:allowed_but_not_required"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "pdf_failed",
+      "response_key": "scenario_report_pdf_failed",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "pdf_failed"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::pdf_failed::hybrid_allowed",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт pdf_failed. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = hybrid_allowed.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support",
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "ai_disabled",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:ai_disabled",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "pdf_failed",
+      "response_key": "scenario_report_pdf_failed",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "pdf_failed"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::pdf_failed::ai_disabled",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт pdf_failed. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = ai_disabled.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support",
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "offline_only",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:offline_only",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": true,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "failed_quality_check",
+      "response_key": "scenario_report_failed_quality_check",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "failed_quality_check"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::failed_quality_check::offline_only",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт failed_quality_check. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = offline_only.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support",
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "hybrid_allowed",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:hybrid_allowed",
+        "ai:allowed_but_not_required"
+      ],
+      "channel": "telegram",
+      "human_required": true,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "failed_quality_check",
+      "response_key": "scenario_report_failed_quality_check",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "failed_quality_check"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::failed_quality_check::hybrid_allowed",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт failed_quality_check. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = hybrid_allowed.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support",
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "ai_disabled",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:ai_disabled",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": true,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "failed_quality_check",
+      "response_key": "scenario_report_failed_quality_check",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "failed_quality_check"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::failed_quality_check::ai_disabled",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт failed_quality_check. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = ai_disabled.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support",
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "offline_only",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:offline_only",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": true,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "failed",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "failed"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::failed::offline_only",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт failed. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = offline_only.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support",
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "hybrid_allowed",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:hybrid_allowed",
+        "ai:allowed_but_not_required"
+      ],
+      "channel": "telegram",
+      "human_required": true,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "failed",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "failed"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::failed::hybrid_allowed",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт failed. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = hybrid_allowed.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support",
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "ai_disabled",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:ai_disabled",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": true,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "pending",
+      "product_code": "free_mini_report",
+      "report_status": "failed",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "pending",
+        "report_status": "failed"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::pending::failed::ai_disabled",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж pending, отчёт failed. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = ai_disabled.",
+      "ui_actions": [
+        "open_my_orders",
+        "open_payment_detail",
+        "contact_support",
+        "open_my_reports",
+        "open_report_detail"
+      ]
+    },
+    {
+      "ai_policy": "offline_only",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:offline_only",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "succeeded",
+      "product_code": "free_mini_report",
+      "report_status": "none",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "succeeded",
+        "report_status": "none"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::succeeded::none::offline_only",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж succeeded, отчёт none. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = offline_only.",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "ai_policy": "hybrid_allowed",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:hybrid_allowed",
+        "ai:allowed_but_not_required"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "succeeded",
+      "product_code": "free_mini_report",
+      "report_status": "none",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "succeeded",
+        "report_status": "none"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::succeeded::none::hybrid_allowed",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж succeeded, отчёт none. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = hybrid_allowed.",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "ai_policy": "ai_disabled",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:ai_disabled",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "succeeded",
+      "product_code": "free_mini_report",
+      "report_status": "none",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "succeeded",
+        "report_status": "none"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::succeeded::none::ai_disabled",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж succeeded, отчёт none. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = ai_disabled.",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "ai_policy": "offline_only",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:offline_only",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "succeeded",
+      "product_code": "free_mini_report",
+      "report_status": "queued",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "succeeded",
+        "report_status": "queued"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::succeeded::queued::offline_only",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж succeeded, отчёт queued. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = offline_only.",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "ai_policy": "hybrid_allowed",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:hybrid_allowed",
+        "ai:allowed_but_not_required"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "succeeded",
+      "product_code": "free_mini_report",
+      "report_status": "queued",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "succeeded",
+        "report_status": "queued"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::succeeded::queued::hybrid_allowed",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж succeeded, отчёт queued. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = hybrid_allowed.",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "ai_policy": "ai_disabled",
+      "audit_tags": [
+        "channel:telegram",
+        "product:free_mini_report",
+        "intent_family:onboarding",
+        "ai_policy:ai_disabled",
+        "ai:not_used"
+      ],
+      "channel": "telegram",
+      "human_required": false,
+      "intent_family": "onboarding",
+      "order_status": "draft",
+      "payment_status": "succeeded",
+      "product_code": "free_mini_report",
+      "report_status": "queued",
+      "response_key": "product_free_mini_report",
+      "safe_metadata": {
+        "openai_required": false,
+        "order_status": "draft",
+        "payment_status": "succeeded",
+        "report_status": "queued"
+      },
+      "scenario_id": "telegram::free_mini_report::onboarding::draft::succeeded::queued::ai_disabled",
+      "text": "Локальный сценарий: тема onboarding, продукт free_mini_report, заказ draft, платёж succeeded, отчёт queued. Проверьте /my_reports, статус заказа и поддержку. OpenAI не требуется: политика AI = ai_disabled.",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    }
+  ],
+  "scenario_count": 190512
+}

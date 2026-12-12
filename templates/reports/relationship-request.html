@@ -1,0 +1,51 @@
+<section class="report-section relationship-request-sheet" aria-labelledby="relationship-request-title">
+  {{ chapter_heading(relationship_practice.heading, "relationship-request-title") }}
+  {% if relationship_practice.basis %}<p class="pair-basis">{{ relationship_practice.basis }}</p>{% endif %}
+  <p class="lead">{{ relationship_practice.lead }}</p>
+  <p><strong>Тема из плана</strong> {{ relationship_practice.intro }}</p>
+  <table class="finance-worksheet-table relationship-request-table" aria-label="Моя формулировка просьбы">
+    {% if relationship_practice.worked_case %}<caption>Вымышленный пример · {{ relationship_practice.worked_case.title }}</caption>{% endif %}
+    <thead><tr><th scope="col">Шаг</th><th scope="col">Пример</th><th scope="col">Моя формулировка</th></tr></thead>
+    <tbody>
+      {% for field in relationship_practice.fields %}
+      <tr>
+        <th scope="row">{{ field.label }}<small>{{ field.guidance }}</small></th>
+        <td>{{ field.example }}</td><td></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p>Для первой пробы выберите спокойный момент и небольшую просьбу, которую можно обсудить.</p>
+  <div class="plan-return">
+    {% if practice_link and practice_link.exercise_url("request") %}
+    <a class="plan-return-button" href="{{ practice_link.exercise_url('request') }}">Подготовить просьбу в личном плане</a>
+    {% endif %}
+    <a class="plan-return-button" href="#relationship-request-review-title">К сверке на четвёртой неделе</a>
+  </div>
+</section>
+<section class="report-section relationship-request-review" aria-labelledby="relationship-request-review-title">
+  {{ chapter_heading(request_review.heading, "relationship-request-review-title") }}
+  <p class="lead">{{ request_review.intro }}</p>
+  <table class="finance-worksheet-table relationship-request-table" aria-label="Мой итог разговора">
+    <caption>Продолжение примера · {{ request_review.case_title }}</caption>
+    <thead><tr><th scope="col">Что проверить</th><th scope="col">Пример записи</th><th scope="col">Мой итог</th></tr></thead>
+    <tbody>
+      {% for field in request_review.fields %}
+      <tr>
+        <th scope="row">{{ field.label }}<small>{{ field.guidance }}</small></th>
+        <td>{{ field.example }}</td><td></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <aside class="finance-worksheet-example">
+    <h3>Что делать дальше</h3>
+    <p>{{ request_review.decision }}</p>
+  </aside>
+  <div class="plan-return">
+    {% if practice_link and practice_link.exercise_url("requestreview") %}
+    <a class="plan-return-button" href="{{ practice_link.exercise_url('requestreview') }}">Открыть сверку в личном плане</a>
+    {% endif %}
+    <a class="plan-return-button" href="#relationship-request-title">Вернуться к формулировке просьбы</a>
+  </div>
+</section>

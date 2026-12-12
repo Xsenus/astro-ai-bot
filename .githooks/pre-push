@@ -1,0 +1,9 @@
+#!/bin/sh
+# Проверяем целевую ветку, включая отправку под другим именем и удаление.
+while read -r local_ref local_id remote_ref remote_id; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "Публикация напрямую в main запрещена. Отправьте отдельную ветку и откройте pull request." >&2
+    exit 1
+  fi
+done
+exit 0

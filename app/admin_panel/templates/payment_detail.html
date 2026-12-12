@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block title %}Платёж #{{ payment.id }}{% endblock %}
+{% block content %}
+<div class="grid"><div class="card"><h2>Payment</h2><p>bot #{{ payment.bot_id }}<br>order #{{ payment.order_id }}<br>provider: {{ payment.provider }}<br>status: <span class="badge">{{ payment.status }}</span></p>{% if payment.provider == 'mock' and payment.status != 'succeeded' %}<form method="post" action="/admin/payments/{{ payment.id }}/mock-paid"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn">mock paid</button></form>{% endif %}</div><div class="card"><h2>Payment URL</h2>{% if payment.payment_url %}<a href="{{ payment.payment_url }}">{{ payment.payment_url }}</a>{% else %}<p class="muted">Нет URL.</p>{% endif %}</div></div>
+{% if can_refund_stars %}
+<section class="card section" aria-labelledby="stars-refund-title">
+  <h2 id="stars-refund-title">Возврат Stars</h2>
+  <p>{{ payment.order.amount | int }} Stars вернутся плательщику заказа №{{ payment.order_id }}.</p>
+  <form method="post" action="/admin/payments/{{ payment.id }}/refund-stars">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <p><label><input type="checkbox" name="confirmed" value="true" required> Подтверждаю полный возврат.</label></p>
+    <button class="btn danger" type="submit">Вернуть Stars</button>
+  </form>
+</section>
+{% endif %}
+<h2 class="section">Raw payload</h2><div class="pre">{{ payment.raw_payload }}</div>
+{% endblock %}

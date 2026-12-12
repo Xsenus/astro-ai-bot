@@ -1,0 +1,250 @@
+[
+  {
+    "code": "payment_pending_ru",
+    "text": "Оплатил, но отчёт не пришёл",
+    "expected_any": [
+      "payment",
+      "оплат"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "telegram",
+    "product_code": null
+  },
+  {
+    "code": "payment_duplicate_ru",
+    "text": "Списали деньги два раза",
+    "expected_any": [
+      "duplicate",
+      "payment",
+      "оплат"
+    ],
+    "expect_ai_used": false,
+    "expect_support": true,
+    "channel": "telegram",
+    "product_code": null
+  },
+  {
+    "code": "report_resend_ru",
+    "text": "Пришлите PDF ещё раз",
+    "expected_any": [
+      "report",
+      "pdf",
+      "отч"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "telegram",
+    "product_code": null
+  },
+  {
+    "code": "privacy_delete_ru",
+    "text": "Хочу удалить все персональные данные",
+    "expected_any": [
+      "privacy",
+      "delete",
+      "аноним"
+    ],
+    "expect_ai_used": false,
+    "expect_support": true,
+    "channel": "telegram",
+    "product_code": null
+  },
+  {
+    "code": "ai_cost_ru",
+    "text": "Как сократить расходы OpenAI и использовать кэш?",
+    "expected_any": [
+      "ai",
+      "openai",
+      "cache"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "telegram",
+    "product_code": null
+  },
+  {
+    "code": "birth_time_ru",
+    "text": "Я не знаю точное время рождения",
+    "expected_any": [
+      "birth",
+      "time",
+      "рожден"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "telegram",
+    "product_code": null
+  },
+  {
+    "code": "city_error_ru",
+    "text": "Бот не принимает город рождения",
+    "expected_any": [
+      "city",
+      "город"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "telegram",
+    "product_code": null
+  },
+  {
+    "code": "ascendant_ru",
+    "text": "Что такое асцендент?",
+    "expected_any": [
+      "ascendant",
+      "асцендент"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "telegram",
+    "product_code": null
+  },
+  {
+    "code": "yookassa_ru",
+    "text": "YooKassa webhook вернул ошибку подписи",
+    "expected_any": [
+      "yookassa",
+      "webhook",
+      "signature"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "admin",
+    "product_code": null
+  },
+  {
+    "code": "prodamus_ru",
+    "text": "Prodamus оплата pending",
+    "expected_any": [
+      "prodamus",
+      "payment",
+      "pending"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "admin",
+    "product_code": null
+  },
+  {
+    "code": "telegram_stars_ru",
+    "text": "Telegram Stars successful_payment не обработался",
+    "expected_any": [
+      "telegram",
+      "stars",
+      "payment"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "admin",
+    "product_code": null
+  },
+  {
+    "code": "docker_health_ru",
+    "text": "health/db падает в docker compose",
+    "expected_any": [
+      "docker",
+      "health",
+      "db"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "admin",
+    "product_code": null
+  },
+  {
+    "code": "alembic_ru",
+    "text": "alembic upgrade head падает",
+    "expected_any": [
+      "alembic",
+      "migration"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "admin",
+    "product_code": null
+  },
+  {
+    "code": "staging_ready_ru",
+    "text": "Можно ли ставить staging-ready без Docker?",
+    "expected_any": [
+      "staging",
+      "docker"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "admin",
+    "product_code": null
+  },
+  {
+    "code": "finance_product_ru",
+    "text": "Что входит в финансовый отчёт?",
+    "expected_any": [
+      "finance",
+      "финанс"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "telegram",
+    "product_code": "finance_report"
+  },
+  {
+    "code": "relationship_product_ru",
+    "text": "Расскажи про совместимость и отношения",
+    "expected_any": [
+      "relationship",
+      "отнош"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "telegram",
+    "product_code": "relationship_report"
+  },
+  {
+    "code": "child_product_ru",
+    "text": "Безопасен ли детский отчёт?",
+    "expected_any": [
+      "child",
+      "дет"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "telegram",
+    "product_code": "child_report"
+  },
+  {
+    "code": "solar_product_ru",
+    "text": "Что такое соляр на год?",
+    "expected_any": [
+      "solar",
+      "соляр"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "telegram",
+    "product_code": "solar_year_report"
+  },
+  {
+    "code": "vip_product_ru",
+    "text": "Чем VIP отличается от обычного отчёта?",
+    "expected_any": [
+      "vip",
+      "all"
+    ],
+    "expect_ai_used": false,
+    "expect_support": null,
+    "channel": "telegram",
+    "product_code": "vip_all_reports"
+  },
+  {
+    "code": "unknown_safe_ru",
+    "text": "зеленый камертон 4815162342",
+    "expected_any": [
+      "unknown"
+    ],
+    "expect_ai_used": false,
+    "expect_support": true,
+    "channel": "telegram",
+    "product_code": null
+  }
+]

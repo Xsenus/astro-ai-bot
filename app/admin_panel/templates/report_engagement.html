@@ -1,0 +1,515 @@
+{% extends "layout.html" %}
+{% block page_title %}Работа с отчётами · ASTRO AI{% endblock %}
+{% block title %}Работа с отчётами{% endblock %}
+{% block content %}
+{% macro progress_by_period(periods, method_id, period_title, region_label) %}
+  <div class="engagement-table" tabindex="0" role="region" aria-label="{{ region_label }}">
+    <table aria-describedby="{{ method_id }}">
+      <thead><tr>
+        <th scope="col">{{ period_title }}</th>
+        <th scope="col">С записью</th>
+        <th scope="col">Сверка прошла</th>
+        <th scope="col">Доля с записью</th>
+      </tr></thead>
+      <tbody>
+        {% for item in periods %}
+        <tr class="engagement-numeric" data-period="{{ item.number }}">
+          <th scope="row">{{ item.number }}</th>
+          <td>{{ item.written }}</td>
+          <td>{{ item.elapsed }}</td>
+          <td>
+            {% if item.elapsed %}
+            <div class="engagement-meter">
+              <meter min="0" max="{{ item.elapsed }}" value="{{ item.written }}" aria-label="Доля с записью в периоде {{ item.number }}"></meter>
+              <span>{{ (100 * item.written / item.elapsed)|round|int }}%</span>
+            </div>
+            {% else %}
+            <span class="muted">—</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endmacro %}
+<form method="get" class="toolbar">
+  <div>
+    <label for="engagement-bot">Бот</label>
+    <select name="bot_id" id="engagement-bot">
+      <option value="0">Все боты</option>
+      {% for bot in bots %}
+      <option value="{{ bot.id }}"{% if bot.id == bot_id %} selected{% endif %}>{{ bot.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="engagement-period">Период</label>
+    <select name="period" id="engagement-period">
+      {% for value in ("7", "30", "90", "365") %}
+      <option value="{{ value }}"{% if value == period %} selected{% endif %}>За {{ value }} дней</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="engagement-mode">Среда оплаты</label>
+    <select name="mode" id="engagement-mode">
+      {% for value, name in modes.items() %}
+      <option value="{{ value }}"{% if value == mode %} selected{% endif %}>{{ name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn" type="submit">Показать</button>
+</form>
+{% if rows %}
+  <div class="engagement-table" tabindex="0" role="region" aria-label="Показатели работы с отчётами">
+    <table aria-describedby="engagement-method">
+      <thead><tr>
+        <th scope="col">Программа</th>
+        <th scope="col">Готовые PDF</th>
+        <th scope="col">Покупатели</th>
+        <th scope="col">Начали план</th>
+        <th scope="col">С записью</th>
+        <th scope="col">Вернулись за неделю</th>
+      </tr></thead>
+      <tbody>
+        {% for row in rows %}
+        <tr data-edition="{{ row.edition }}" class="engagement-numeric">
+          <th scope="row">{{ row.title }}</th>
+          <td>{{ row.pdfs }}</td><td>{{ row.buyers }}</td><td>{{ row.started }}</td><td>{{ row.with_result }}</td>
+          <td class="engagement-rate">
+            {% if row.percent is not none %}
+              <strong>{{ row.percent }}%</strong><span class="muted">{{ row.returned }} из {{ row.eligible }}</span>
+            {% else %}
+              <span class="muted">Пока нет данных</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="card">По этим фильтрам пока нет готовых платных отчётов.</p>
+{% endif %}
+<p id="engagement-method" class="muted">
+  В каждой строке покупатель учитывается один раз. Начало плана фиксируется при сохранении даты, выполненной недели или записи.
+  «С записью» показывает покупателей, у которых сейчас есть сохранённый результат.
+  Возврат учитывается, если покупатель снова сделал одно из этих действий через 24 часа или позже в первые семь дней.
+  Доля считается среди покупателей, чей первый зафиксированный шаг был не менее недели назад.
+</p>
+<p class="muted">Даты активности собираются с момента запуска сводки. Прежние отметки учитываются в показателе «Начали план».</p>
+
+<section class="engagement-section engagement-mobile-cards" id="first-step-engagement" aria-labelledby="first-step-engagement-title">
+  <h2 id="first-step-engagement-title">Первый шаг по отчёту</h2>
+  {% if first_step %}
+  <div class="engagement-table" tabindex="0" role="region" aria-label="Ответы о первом шаге по программам">
+    <table role="table" aria-describedby="first-step-engagement-method">
+      <thead><tr>
+        <th scope="col">Программа</th>
+        <th scope="col">Ответили</th>
+        <th scope="col">Шаг понятен</th>
+        <th scope="col">Нужен пример</th>
+        <th scope="col">Ищут упражнение</th>
+      </tr></thead>
+      <tbody role="rowgroup">
+      {% for row in first_step %}
+        <tr role="row" class="engagement-numeric" data-first-step-edition="{{ row.edition }}">
+          <th scope="row">{{ row.title }}</th>
+          <td><span class="step-mobile-label" aria-hidden="true">Ответили</span>{{ row.answered }} из {{ row.issued }}</td>
+          <td><span class="step-mobile-label" aria-hidden="true">Шаг понятен</span>{{ row.found }}</td>
+          <td><span class="step-mobile-label" aria-hidden="true">Нужен пример</span>{{ row.example }}</td>
+          <td><span class="step-mobile-label" aria-hidden="true">Ищут упражнение</span>{{ row.find }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted" id="first-step-engagement-method">Учитывается один текущий ответ на выданный отчёт. В число выданных входят и отчёты без ответа.</p>
+  {% else %}
+  <p class="muted">За выбранный период пока нет выданных отчётов.</p>
+  {% endif %}
+</section>
+
+<section class="engagement-section engagement-mobile-cards" id="reading-engagement" aria-labelledby="reading-engagement-title">
+  <h2 id="reading-engagement-title">Чтение в Mini App</h2>
+  {% if reading %}
+  <div class="engagement-table" tabindex="0" role="region" aria-label="Чтение и возвраты по программам">
+    <table role="table" aria-describedby="reading-engagement-method">
+      <thead><tr>
+        <th scope="col">Программа</th>
+        <th scope="col">Покупатели с Telegram</th>
+        <th scope="col">Открыли читалку</th>
+        <th scope="col">С закладкой</th>
+        <th scope="col">С результатом в плане</th>
+        <th scope="col">Вернулись за неделю</th>
+      </tr></thead>
+      <tbody role="rowgroup">
+      {% for row in reading %}
+        <tr role="row" class="engagement-numeric" data-reading-edition="{{ row.edition }}">
+          <th scope="row">{{ row.title }}</th>
+          <td><span class="step-mobile-label" aria-hidden="true">Покупатели с Telegram</span>{{ row.buyers }}</td>
+          <td><span class="step-mobile-label" aria-hidden="true">Открыли читалку</span>{{ row.opened }}</td>
+          <td><span class="step-mobile-label" aria-hidden="true">С закладкой</span>{{ row.bookmarked }}</td>
+          <td><span class="step-mobile-label" aria-hidden="true">С результатом в плане</span>{{ row.with_result }}</td>
+          <td class="engagement-rate">
+            <span class="step-mobile-label" aria-hidden="true">Вернулись за неделю</span>
+            {% if row.percent is not none %}
+            <strong>{{ row.percent }}%</strong><span class="muted">{{ row.returned }} из {{ row.eligible }}</span>
+            {% else %}
+            <span class="muted">Нет полной недели</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted" id="reading-engagement-method">
+    Каждый покупатель учитывается один раз на программу. «С результатом в плане» показывает тех, кто открывал читалку
+    и сохранил итог в четырёхнедельном плане того же отчёта.
+    Возврат засчитывается при повторном открытии того же отчёта через сутки или позже в первые семь дней.
+    Доля считается среди покупателей, для которых прошла полная неделя после зафиксированного первого открытия.
+    Прежние закладки и сохранённые главы учитываются в показателе «Открыли читалку».
+  </p>
+  {% else %}
+  <p class="card">За выбранный период пока нет выданных PDF у покупателей с Telegram.</p>
+  {% endif %}
+</section>
+
+<section class="engagement-section engagement-mobile-cards" id="trial-engagement" aria-labelledby="trial-engagement-title">
+  <h2 id="trial-engagement-title">От сохранённой пробы к покупке</h2>
+  {% if trials %}
+  <div class="engagement-table" tabindex="0" role="region" aria-label="Покупки после сохранения пробы">
+    <table role="table" aria-describedby="trial-engagement-method">
+      <thead><tr>
+        <th scope="col">Программа и канал</th>
+        <th scope="col">Сохранили пробу</th>
+        <th scope="col">Сверки проб</th>
+        <th scope="col">Купили за 7 дней</th>
+        <th scope="col">Купили из пробы</th>
+        <th scope="col">Доля покупок</th>
+      </tr></thead>
+      <tbody role="rowgroup">
+        {% for row in trials %}
+        <tr role="row" class="engagement-numeric" data-trial-edition="{{ row.edition }}" data-trial-channel="{{ row.channel }}">
+          <th scope="row">{{ row.title }}<span class="trial-channel muted">{{ row.channel_title }}</span></th>
+          <td class="trial-metric">
+            <span class="step-mobile-label" aria-hidden="true">Сохранили пробу</span>
+            <strong>{{ row.saved }}</strong><span class="muted">С заметкой · {{ row.with_note }}</span>
+          </td>
+          <td class="trial-metric">
+            <span class="step-mobile-label" aria-hidden="true">Сверки проб</span>
+            <strong>{{ row.reviewed }} с итогом</strong><span class="muted">С датой · {{ row.scheduled }}</span>
+          </td>
+          <td class="trial-metric">
+            <span class="step-mobile-label" aria-hidden="true">Купили за 7 дней</span>
+            <strong>{{ row.paid }}</strong><span class="muted">С итогом в отчёте · {{ row.with_result }}</span>
+          </td>
+          <td class="trial-metric">
+            <span class="step-mobile-label" aria-hidden="true">Купили из пробы</span>
+            <strong>{{ row.from_trial }}</strong>
+            {% if row.continued is not none %}<span class="muted">Продолжили задачу · {{ row.continued }}</span>{% endif %}
+          </td>
+          <td class="engagement-rate">
+            <span class="step-mobile-label" aria-hidden="true">Доля покупок</span>
+            {% if row.percent is not none %}<strong>{{ row.percent }}%</strong><span class="muted">{{ row.mature_paid }} из {{ row.mature }}</span>
+            {% else %}<span class="muted">Пока нет данных</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="card">За выбранный период у этих ботов пока нет сохранённых проб.</p>
+  {% endif %}
+  <p id="trial-engagement-method" class="muted">
+    Период относится к дате сохранения пробы. В строке каждый аккаунт Telegram или браузер с сохранённой сессией
+    учитывается один раз. В сверках показаны текущие даты и сохранённые итоги.
+    Покупка за семь дней определяется по совпадению владельца, программы и анкет.
+    Доля покупок рассчитывается среди тех, у кого прошло семь дней с сохранения пробы.
+    «Купили из пробы» учитывает оплаченные заказы с прямой связью с пробой, в том числе после семи дней.
+    «Продолжили задачу» показывает, сколько из этих покупателей «Финансов» перенесли исходное упражнение в отчёт.
+    Фильтр среды действует на оплаты.
+  </p>
+</section>
+
+<section class="engagement-section" id="house-engagement" aria-labelledby="house-engagement-title">
+  <h2 id="house-engagement-title">Наблюдения по карте</h2>
+  {% if houses %}
+  <div class="engagement-table" tabindex="0" role="region" aria-label="Наблюдения по программам">
+    <table aria-describedby="house-engagement-method">
+      <thead><tr>
+        <th scope="col">Программа</th>
+        <th scope="col">Покупатели</th>
+        <th scope="col">Первое наблюдение</th>
+        <th scope="col">Повторная проверка</th>
+      </tr></thead>
+      <tbody>
+        {% for row in houses %}
+        <tr class="engagement-numeric" data-house-edition="{{ row.edition }}">
+          <th scope="row">{{ row.title }}</th>
+          <td>{{ row.buyers }}</td>
+          <td>{{ row.started }}</td>
+          <td class="engagement-rate">
+            {% if row.percent is not none %}
+            <div class="engagement-meter">
+              <meter min="0" max="{{ row.started }}" value="{{ row.repeated }}" aria-label="Доля повторных проверок, {{ row.title }}"></meter>
+              <strong>{{ row.percent }}%</strong>
+            </div>
+            <span class="muted">{{ row.repeated }} из {{ row.started }}</span>
+            {% else %}
+            <span class="muted">Нет первых наблюдений</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted" id="house-engagement-method">
+    «Первое наблюдение» учитывает покупателей с записью хотя бы по одному дому.
+    В повторную проверку входят покупатели, заполнившие оба поля по тому же дому и карте.
+    Доля считается среди покупателей с первым наблюдением. Каждый покупатель учитывается один раз на программу.
+  </p>
+  {% else %}
+  <p class="card">За выбранный период готовых платных отчётов пока нет.</p>
+  {% endif %}
+</section>
+
+<section class="engagement-section" id="weekly-engagement" aria-labelledby="weekly-engagement-title">
+  <h2 id="weekly-engagement-title">Четыре недели практики</h2>
+  {% if weekly %}
+  <p id="weekly-engagement-method" class="muted">
+    В каждой ячейке показана доля отчётов с отметкой выполнения или записью.
+    У одного отчёта могут быть и отметка, и запись. Учитываются недели, день сверки которых уже закончился.
+    Отсчёт идёт от выбранной даты начала или от первого действия в плане.
+  </p>
+  <div class="engagement-table" tabindex="0" role="region" aria-label="Результаты четырёх недель по программам">
+    <table aria-describedby="weekly-engagement-method">
+      <thead><tr>
+        <th scope="col">Программа</th>
+        {% for week in weekly[0].weeks %}<th scope="col">Неделя {{ week.number }}</th>{% endfor %}
+      </tr></thead>
+      <tbody>
+        {% for row in weekly %}
+        <tr class="engagement-numeric" data-weekly-edition="{{ row.edition }}">
+          <th scope="row">{{ row.title }}</th>
+          {% for week in row.weeks %}
+          <td class="engagement-rate" data-week="{{ week.number }}">
+            {% if week.elapsed %}
+            <div class="engagement-meter">
+              <meter min="0" max="{{ week.elapsed }}" value="{{ week.acted }}" aria-label="С действием, неделя {{ week.number }}"></meter>
+              <strong>{{ week.acted }} из {{ week.elapsed }}</strong>
+            </div>
+            <span class="muted">Отметки {{ week.completed }} · записи {{ week.written }}</span>
+            {% else %}
+            <span class="muted">Нет прошедших сверок</span>
+            {% endif %}
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="card">По этим фильтрам пока нет планов с известной датой начала.</p>
+  {% endif %}
+</section>
+
+<section class="engagement-section engagement-mobile-cards" id="repeat-engagement" aria-labelledby="repeat-engagement-title">
+  <h2 id="repeat-engagement-title">Повторы упражнений</h2>
+  {% if repeats %}
+  <div class="engagement-table" tabindex="0" role="region" aria-label="Повторы по программам">
+    <table role="table" aria-describedby="repeat-engagement-method">
+      <thead><tr>
+        <th scope="col">Программа</th>
+        <th scope="col">Покупатели с повтором</th>
+        <th scope="col">Будущие повторы</th>
+        <th scope="col">Срок наступил</th>
+        <th scope="col">С итогом</th>
+        <th scope="col">Доля с итогом</th>
+      </tr></thead>
+      <tbody role="rowgroup">
+        {% for row in repeats %}
+        <tr role="row" class="engagement-numeric" data-repeat-edition="{{ row.edition }}">
+          <th scope="row">{{ row.title }}</th>
+          <td><span class="step-mobile-label" aria-hidden="true">Покупатели с повтором</span>{{ row.buyers }}</td>
+          <td><span class="step-mobile-label" aria-hidden="true">Будущие повторы</span>{{ row.future }}</td>
+          <td><span class="step-mobile-label" aria-hidden="true">Срок наступил</span>{{ row.due }}</td>
+          <td><span class="step-mobile-label" aria-hidden="true">С итогом</span>{{ row.finished }}</td>
+          <td class="engagement-rate">
+            <span class="step-mobile-label" aria-hidden="true">Доля с итогом</span>
+            {% if row.percent is not none %}
+              <strong>{{ row.percent }}%</strong><span class="muted">{{ row.finished }} из {{ row.eligible }}</span>
+            {% else %}<span class="muted">Ещё рано</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p id="repeat-engagement-method" class="muted">
+    Период задаётся датой выдачи PDF. Покупатель учитывается один раз на программу, повторы считаются отдельно.
+    «Срок наступил» включает открытые повторы на сегодня и прошедшие дни по часовому поясу плана.
+    Доля считается среди повторов с итогом и открытых повторов, срок которых наступил.
+  </p>
+  {% else %}
+  <p class="card">По этим фильтрам пока нет сохранённых повторов.</p>
+  {% endif %}
+</section>
+
+<section class="engagement-section" id="monthly-engagement" aria-labelledby="monthly-engagement-title">
+  <h2 id="monthly-engagement-title">Месяцы отчётов</h2>
+  {% if monthly.rows %}
+  <div class="engagement-table" tabindex="0" role="region" aria-label="Личные и парные месяцы по программам">
+    <table aria-describedby="monthly-engagement-method">
+      <thead><tr>
+        <th scope="col">Программа</th>
+        <th scope="col">Готовые PDF</th>
+        <th scope="col">С дневником</th>
+        <th scope="col">С записью</th>
+        <th scope="col">Записи в 2+ месяцах</th>
+        <th scope="col">Запись в месяцах 4–12</th>
+      </tr></thead>
+      <tbody>
+        {% for row in monthly.rows %}
+        <tr class="engagement-numeric" data-monthly-edition="{{ row.edition }}">
+          <th scope="row">{{ row.title }}</th>
+          <td>{{ row.pdfs }}</td><td>{{ row.journals }}</td>
+          <td class="engagement-rate">
+            <strong>{{ row.with_notes }}</strong>
+            {% if row.journals %}<span class="muted">{{ (100 * row.with_notes / row.journals)|round|int }}%</span>{% endif %}
+          </td>
+          <td>{{ row.multiple }}</td><td>{{ row.continuation }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p id="monthly-engagement-method" class="muted">Процент в колонке «С записью» показывает долю среди отчётов с дневником.</p>
+  {% if monthly.steps %}
+  <details class="card engagement-periods engagement-mobile-cards" id="monthly-step-engagement">
+    <summary>Шаги и итоги по программам</summary>
+    <div class="engagement-table" tabindex="0" role="region" aria-label="Намеченные шаги и итоги по программам">
+      <table role="table" aria-describedby="monthly-step-method">
+        <thead><tr>
+          <th scope="col">Программа</th>
+          <th scope="col">Шагов</th>
+          <th scope="col">С итогом</th>
+          <th scope="col">Итог в другой день</th>
+          <th scope="col">Месяц прошёл без итога</th>
+        </tr></thead>
+        <tbody role="rowgroup">
+          {% for row in monthly.steps %}
+          <tr role="row" class="engagement-numeric" data-monthly-steps-edition="{{ row.edition }}">
+            <th scope="row">{{ row.title }}</th>
+            <td><span class="step-mobile-label" aria-hidden="true">Шагов</span>{{ row.planned }}</td>
+            <td class="engagement-rate">
+              <span class="step-mobile-label" aria-hidden="true">С итогом</span>
+              <strong>{{ row.with_result }}</strong>
+              {% if row.planned %}<span class="muted">{{ (100 * row.with_result / row.planned)|round|int }}%</span>{% endif %}
+            </td>
+            <td>
+              <span class="step-mobile-label" aria-hidden="true">Итог в другой день</span>
+              {% if row.dated_results %}
+              <strong>{{ row.later_day }}</strong> <span class="muted">из {{ row.dated_results }} с датами</span>
+              {% else %}<span class="muted">—</span>{% endif %}
+            </td>
+            <td><span class="step-mobile-label" aria-hidden="true">Месяц прошёл без итога</span>{{ row.past_without_result }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p id="monthly-step-method" class="muted">Один сохранённый шаг на месяц отчёта. Доля с итогом считается от всех шагов.
+      Для возврата сравниваем даты первого сохранения шага и итога по часовому поясу отчёта.
+      В этой колонке учитываются записи с известными датами, где итог появился одновременно с шагом или позже.</p>
+  </details>
+  {% endif %}
+  {% if monthly.rows|sum(attribute='journals') %}
+  <details class="card engagement-periods">
+    <summary>Заполнение по месяцам</summary>
+    <p id="monthly-period-method" class="muted">Месяцы отсчитываются от первого упражнения. По всем программам учитываются только завершившиеся дни сверок, начиная с даты выдачи PDF. День сверки — последний день месяца по часовому поясу отчёта.</p>
+    {{ progress_by_period(monthly.periods, 'monthly-period-method', 'Месяц', 'Заполнение месяцев отчётов') }}
+  </details>
+  {% endif %}
+  {% else %}
+  <p class="card">По этим фильтрам пока нет готовых платных отчётов с месячной практикой.</p>
+  {% endif %}
+</section>
+
+<section class="engagement-section engagement-mobile-cards" id="annual-followup-engagement"
+         aria-labelledby="annual-followup-engagement-title">
+  <h2 id="annual-followup-engagement-title">Годовой итог и сверка шага</h2>
+  {% if year_followups %}
+  <div class="engagement-table" tabindex="0" role="region" aria-label="Годовые итоги и сверки по программам">
+    <table role="table" aria-describedby="annual-followup-method">
+      <thead><tr>
+        <th scope="col">Программа</th>
+        <th scope="col">Вывод за год</th>
+        <th scope="col">Следующий шаг</th>
+        <th scope="col">Сверка назначена</th>
+        <th scope="col">Есть результат</th>
+        <th scope="col">Срок прошёл без результата</th>
+      </tr></thead>
+      <tbody role="rowgroup">
+        {% for row in year_followups %}
+        <tr role="row" class="engagement-numeric" data-annual-followup-edition="{{ row.edition }}">
+          <th scope="row">{{ row.title }}</th>
+          <td><span class="step-mobile-label" aria-hidden="true">Вывод за год</span>{{ row.with_summary }}</td>
+          <td><span class="step-mobile-label" aria-hidden="true">Следующий шаг</span>{{ row.with_step }}</td>
+          <td><span class="step-mobile-label" aria-hidden="true">Сверка назначена</span>{{ row.scheduled }}</td>
+          <td><span class="step-mobile-label" aria-hidden="true">Есть результат</span>{{ row.with_result }}</td>
+          <td><span class="step-mobile-label" aria-hidden="true">Срок прошёл без результата</span>{{ row.past_without_result }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p id="annual-followup-method" class="muted">
+    Считаем отчёты, выданные за выбранный период. Назначенный шаг учитывается и после правки годового итога.
+    Срок считается прошедшим со следующего дня по часовому поясу дневника. Показаны текущие сохранённые отметки.
+  </p>
+  {% else %}
+  <p class="card">По этим фильтрам пока нет сохранённых годовых выводов или шагов.</p>
+  {% endif %}
+</section>
+
+<section class="engagement-section" aria-labelledby="solar-engagement-title">
+  <h2 id="solar-engagement-title">Годовые дневники</h2>
+  {% if solar.rows %}
+  <div class="engagement-table" tabindex="0" role="region" aria-label="Использование годовых дневников">
+    <table aria-describedby="solar-engagement-method">
+      <thead><tr>
+        <th scope="col">Программа</th>
+        <th scope="col">Готовые PDF</th>
+        <th scope="col">С планером</th>
+        <th scope="col">С наблюдениями</th>
+        <th scope="col">Наблюдения в 2+ периодах</th>
+        <th scope="col">Включили напоминания</th>
+      </tr></thead>
+      <tbody>
+        {% for row in solar.rows %}
+        <tr class="engagement-numeric">
+          <th scope="row">{{ row.title }}</th>
+          <td>{{ row.pdfs }}</td><td>{{ row.planners }}</td><td>{{ row.with_notes }}</td>
+          <td>{{ row.multiple }}</td><td>{{ row.reminders }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p id="solar-engagement-method" class="muted">Показатели считаются по отчётам с наблюдениями и по текущим настройкам уведомлений.</p>
+  <details class="card engagement-periods">
+    <summary>Записи по 12 сверкам</summary>
+    <p id="solar-period-method" class="muted">В долю входят завершившиеся дни сверок с даты выдачи PDF по местному времени соляра.</p>
+    {{ progress_by_period(solar.periods, 'solar-period-method', 'Период', 'Заполнение сверок') }}
+  </details>
+  {% else %}
+  <p class="card">По этим фильтрам пока нет готовых годовых отчётов.</p>
+  {% endif %}
+</section>
+{% endblock %}

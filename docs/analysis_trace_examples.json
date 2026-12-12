@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "case_count": 5,
+  "ai_used_count": 0,
+  "openai_required_count": 0,
+  "traces": [
+    {
+      "input_preview": "Я оплатил, но отчёт не пришёл",
+      "channel": "telegram",
+      "intent": "payment_pending",
+      "response_key": "faq_payment_pending",
+      "source": "local_response_catalog",
+      "ai_used": false,
+      "openai_required": false,
+      "confidence": 0.92,
+      "should_send": true,
+      "needs_human_support": false,
+      "steps": [
+        {
+          "name": "input_normalization",
+          "status": "passed",
+          "detail": "Текст нормализован и обрезан до безопасного preview.",
+          "safe_metadata": {
+            "length": 29,
+            "empty": false
+          }
+        },
+        {
+          "name": "local_intent_router",
+          "status": "matched",
+          "detail": "Regex/token router проверяет локальную БД ответов до любого AI.",
+          "safe_metadata": {
+            "intent": "payment_pending",
+            "response_key": "faq_payment_pending"
+          }
+        },
+        {
+          "name": "local_knowledge_base",
+          "status": "matched",
+          "detail": "Token/regex индекс ищет близкий готовый ответ без OpenAI.",
+          "safe_metadata": {
+            "intent": "payment_pending",
+            "response_key": "faq_payment_pending",
+            "confidence": 1.0,
+            "hit_count": 5,
+            "top_source": "regex_indexed"
+          }
+        },
+        {
+          "name": "external_ai_guard",
+          "status": "blocked_by_default",
+          "detail": "Внешний AI не запрошен: система обязана ответить локально или fallback-сценарием.",
+          "safe_metadata": {
+            "allow_external_ai": false
+          }
+        },
+        {
+          "name": "answer_orchestrator",
+          "status": "ready",
+          "detail": "Оркестратор применил сценарную матрицу, UI-actions и escalation rules.",
+          "safe_metadata": {
+            "scenario_id": "telegram::finance_report::payment_pending::pending_payment::none::none::offline_only",
+            "response_key": "faq_payment_pending",
+            "audit_tags": [
+              "kind:message",
+              "source:local_response_catalog",
+              "channel:telegram",
+              "ai:not_used",
+              "status:ok",
+              "intent:payment_pending",
+              "product:finance_report",
+              "intent_family:payment_pending"
+            ]
+          }
+        },
+        {
+          "name": "answer_quality_gate",
+          "status": "passed",
+          "detail": "Quality gate проверяет секреты, unsafe claims, traceback и AI-policy.",
+          "safe_metadata": {
+            "status": "passed",
+            "score": 1.0,
+            "passed": true,
+            "should_block_auto_send": false,
+            "checked_items": 1,
+            "issues": []
+          }
+        }
+      ],
+      "final_text_preview": "Иногда подтверждение платежа приходит с задержкой. Не оплачивай повторно: открой /my_reports, затем сообщи поддержке номер заказа. Повторный webhook обрабатывается идемпотентно и не создаёт второй отчёт.",
+      "safe_metadata": {
+        "fallback_used": false,
+        "step_count": 6,
+        "ui_actions": [
+          "open_my_orders",
+          "contact_support",
+          "open_my_reports",
+          "resend_report",
+          "open_payment_detail"
+        ]
+      },
+      "case": "payment_pending"
+    },
+    {
+      "input_preview": "Пришли PDF ещё раз",
+      "channel": "telegram",
+      "intent": "stage710_report_resend_direct",
+      "response_key": "faq_report_resend",
+      "source": "local_response_catalog",
+      "ai_used": false,
+      "openai_required": false,
+      "confidence": 0.92,
+      "should_send": true,
+      "needs_human_support": false,
+      "steps": [
+        {
+          "name": "input_normalization",
+          "status": "passed",
+          "detail": "Текст нормализован и обрезан до безопасного preview.",
+          "safe_metadata": {
+            "length": 18,
+            "empty": false
+          }
+        },
+        {
+          "name": "local_intent_router",
+          "status": "matched",
+          "detail": "Regex/token router проверяет локальную БД ответов до любого AI.",
+          "safe_metadata": {
+            "intent": "stage710_report_resend_direct",
+            "response_key": "faq_report_resend"
+          }
+        },
+        {
+          "name": "local_knowledge_base",
+          "status": "matched",
+          "detail": "Token/regex индекс ищет близкий готовый ответ без OpenAI.",
+          "safe_metadata": {
+            "intent": "stage710_report_resend_direct",
+            "response_key": "faq_report_resend",
+            "confidence": 1.0,
+            "hit_count": 5,
+            "top_source": "regex_indexed"
+          }
+        },
+        {
+          "name": "external_ai_guard",
+          "status": "blocked_by_default",
+          "detail": "Внешний AI не запрошен: система обязана ответить локально или fallback-сценарием.",
+          "safe_metadata": {
+            "allow_external_ai": false
+          }
+        },
+        {
+          "name": "answer_orchestrator",
+          "status": "ready",
+          "detail": "Оркестратор применил сценарную матрицу, UI-actions и escalation rules.",
+          "safe_metadata": {
+            "scenario_id": "telegram::relationship_report::report_resend::pending_payment::none::none::offline_only",
+            "response_key": "faq_report_resend",
+            "audit_tags": [
+              "kind:message",
+              "source:local_response_catalog",
+              "channel:telegram",
+              "ai:not_used",
+              "status:ok",
+              "intent:stage710_report_resend_direct",
+              "product:relationship_report",
+              "intent_family:report_resend"
+            ]
+          }
+        },
+        {
+          "name": "answer_quality_gate",
+          "status": "passed",
+          "detail": "Quality gate проверяет секреты, unsafe claims, traceback и AI-policy.",
+          "safe_metadata": {
+            "status": "passed",
+            "score": 1.0,
+            "passed": true,
+            "should_block_auto_send": false,
+            "checked_items": 1,
+            "issues": []
+          }
+        }
+      ],
+      "final_text_preview": "Открой /my_reports и нажми повторную отправку у нужного отчёта. Система использует уже готовый PDF и не обращается к OpenAI повторно.",
+      "safe_metadata": {
+        "fallback_used": false,
+        "step_count": 6,
+        "ui_actions": [
+          "open_my_reports",
+          "resend_report",
+          "open_report_detail"
+        ]
+      },
+      "case": "report_resend"
+    },
+    {
+      "input_preview": "Как минимизировать расходы OpenAI и использовать кэш?",
+      "channel": "telegram",
+      "intent": "ai_cost",
+      "response_key": "faq_ai_cost",
+      "source": "local_response_catalog",
+      "ai_used": false,
+      "openai_required": false,
+      "confidence": 0.92,
+      "should_send": true,
+      "needs_human_support": false,
+      "steps": [
+        {
+          "name": "input_normalization",
+          "status": "passed",
+          "detail": "Текст нормализован и обрезан до безопасного preview.",
+          "safe_metadata": {
+            "length": 53,
+            "empty": false
+          }
+        },
+        {
+          "name": "local_intent_router",
+          "status": "matched",
+          "detail": "Regex/token router проверяет локальную БД ответов до любого AI.",
+          "safe_metadata": {
+            "intent": "ai_cost",
+            "response_key": "faq_ai_cost"
+          }
+        },
+        {
+          "name": "local_knowledge_base",
+          "status": "matched",
+          "detail": "Token/regex индекс ищет близкий готовый ответ без OpenAI.",
+          "safe_metadata": {
+            "intent": "ai_cost",
+            "response_key": "faq_ai_cost",
+            "confidence": 1.0,
+            "hit_count": 5,
+            "top_source": "regex_indexed"
+          }
+        },
+        {
+          "name": "external_ai_guard",
+          "status": "blocked_by_default",
+          "detail": "Внешний AI не запрошен: система обязана ответить локально или fallback-сценарием.",
+          "safe_metadata": {
+            "allow_external_ai": false
+          }
+        },
+        {
+          "name": "answer_orchestrator",
+          "status": "ready",
+          "detail": "Оркестратор применил сценарную матрицу, UI-actions и escalation rules.",
+          "safe_metadata": {
+            "scenario_id": "telegram::vip_all_reports::ai_cost::pending_payment::none::none::offline_only",
+            "response_key": "faq_ai_cost",
+            "audit_tags": [
+              "kind:message",
+              "source:local_response_catalog",
+              "channel:telegram",
+              "ai:not_used",
+              "status:ok",
+              "intent:ai_cost",
+              "product:vip_all_reports",
+              "intent_family:ai_cost"
+            ]
+          }
+        },
+        {
+          "name": "answer_quality_gate",
+          "status": "passed",
+          "detail": "Quality gate проверяет секреты, unsafe claims, traceback и AI-policy.",
+          "safe_metadata": {
+            "status": "passed",
+            "score": 1.0,
+            "passed": true,
+            "should_block_auto_send": false,
+            "checked_items": 1,
+            "issues": []
+          }
+        }
+      ],
+      "final_text_preview": "Расходы AI минимизируются через локальный FAQ, конечные автоматы, шаблонные отчёты, HMAC-fingerprint кэш, лимиты output tokens и запрет автоматических retry.",
+      "safe_metadata": {
+        "fallback_used": false,
+        "step_count": 6,
+        "ui_actions": [
+          "open_my_reports",
+          "resend_report",
+          "show_main_menu"
+        ]
+      },
+      "case": "ai_cost"
+    },
+    {
+      "input_preview": "health/db падает после docker compose up",
+      "channel": "telegram",
+      "intent": "ops_compose_config_failed",
+      "response_key": "ops_compose_config_failed_runbook",
+      "source": "local_response_catalog",
+      "ai_used": false,
+      "openai_required": false,
+      "confidence": 0.92,
+      "should_send": true,
+      "needs_human_support": false,
+      "steps": [
+        {
+          "name": "input_normalization",
+          "status": "passed",
+          "detail": "Текст нормализован и обрезан до безопасного preview.",
+          "safe_metadata": {
+            "length": 40,
+            "empty": false
+          }
+        },
+        {
+          "name": "local_intent_router",
+          "status": "matched",
+          "detail": "Regex/token router проверяет локальную БД ответов до любого AI.",
+          "safe_metadata": {
+            "intent": "ops_compose_config_failed",
+            "response_key": "ops_compose_config_failed_runbook"
+          }
+        },
+        {
+          "name": "local_knowledge_base",
+          "status": "matched",
+          "detail": "Token/regex индекс ищет близкий готовый ответ без OpenAI.",
+          "safe_metadata": {
+            "intent": "ops_compose_config_failed",
+            "response_key": "ops_compose_config_failed_runbook",
+            "confidence": 1.0,
+            "hit_count": 5,
+            "top_source": "regex_indexed"
+          }
+        },
+        {
+          "name": "external_ai_guard",
+          "status": "blocked_by_default",
+          "detail": "Внешний AI не запрошен: система обязана ответить локально или fallback-сценарием.",
+          "safe_metadata": {
+            "allow_external_ai": false
+          }
+        },
+        {
+          "name": "answer_orchestrator",
+          "status": "ready",
+          "detail": "Оркестратор применил сценарную матрицу, UI-actions и escalation rules.",
+          "safe_metadata": {
+            "scenario_id": "telegram::free_mini_report::ai_cost::pending_payment::none::none::offline_only",
+            "response_key": "ops_compose_config_failed_runbook",
+            "audit_tags": [
+              "kind:message",
+              "source:local_response_catalog",
+              "channel:telegram",
+              "ai:not_used",
+              "status:ok",
+              "intent:ops_compose_config_failed",
+              "product:free_mini_report",
+              "intent_family:ai_cost"
+            ]
+          }
+        },
+        {
+          "name": "answer_quality_gate",
+          "status": "passed",
+          "detail": "Quality gate проверяет секреты, unsafe claims, traceback и AI-policy.",
+          "safe_metadata": {
+            "status": "passed",
+            "score": 1.0,
+            "passed": true,
+            "should_block_auto_send": false,
+            "checked_items": 1,
+            "issues": []
+          }
+        }
+      ],
+      "final_text_preview": "Runbook для «docker compose config failed»: остановиться на точной команде, сохранить stdout/stderr, исправлять только конкретную причину и повторить ./scripts/staging_check.sh. Не включать live Telegram/payments/OpenAI…",
+      "safe_metadata": {
+        "fallback_used": false,
+        "step_count": 6,
+        "ui_actions": [
+          "open_my_orders",
+          "contact_support",
+          "show_main_menu"
+        ]
+      },
+      "case": "docker_health"
+    },
+    {
+      "input_preview": "абракадабра вопрос которого нет",
+      "channel": "telegram",
+      "intent": "unknown",
+      "response_key": "unknown_command",
+      "source": "local_unknown_fallback",
+      "ai_used": false,
+      "openai_required": false,
+      "confidence": 0.2,
+      "should_send": true,
+      "needs_human_support": true,
+      "steps": [
+        {
+          "name": "input_normalization",
+          "status": "passed",
+          "detail": "Текст нормализован и обрезан до безопасного preview.",
+          "safe_metadata": {
+            "length": 31,
+            "empty": false
+          }
+        },
+        {
+          "name": "local_intent_router",
+          "status": "not_matched",
+          "detail": "Regex/token router проверяет локальную БД ответов до любого AI.",
+          "safe_metadata": {
+            "intent": "unknown",
+            "response_key": "unknown_command"
+          }
+        },
+        {
+          "name": "local_knowledge_base",
+          "status": "not_matched",
+          "detail": "Token/regex индекс ищет близкий готовый ответ без OpenAI.",
+          "safe_metadata": {
+            "intent": "unknown",
+            "response_key": "unknown_command",
+            "confidence": 0.0,
+            "hit_count": 2,
+            "top_source": "message_tokens_indexed"
+          }
+        },
+        {
+          "name": "external_ai_guard",
+          "status": "blocked_by_default",
+          "detail": "Внешний AI не запрошен: система обязана ответить локально или fallback-сценарием.",
+          "safe_metadata": {
+            "allow_external_ai": false
+          }
+        },
+        {
+          "name": "answer_orchestrator",
+          "status": "ready",
+          "detail": "Оркестратор применил сценарную матрицу, UI-actions и escalation rules.",
+          "safe_metadata": {
+            "scenario_id": "telegram::free_mini_report::unknown::pending_payment::none::none::offline_only",
+            "response_key": "unknown_command",
+            "audit_tags": [
+              "kind:message",
+              "source:local_unknown_fallback",
+              "channel:telegram",
+              "ai:not_used",
+              "status:unknown",
+              "intent:unknown",
+              "product:free_mini_report",
+              "intent_family:unknown"
+            ]
+          }
+        },
+        {
+          "name": "answer_quality_gate",
+          "status": "passed",
+          "detail": "Quality gate проверяет секреты, unsafe claims, traceback и AI-policy.",
+          "safe_metadata": {
+            "status": "passed",
+            "score": 1.0,
+            "passed": true,
+            "should_block_auto_send": false,
+            "checked_items": 1,
+            "issues": []
+          }
+        }
+      ],
+      "final_text_preview": "Не понял команду. Используй кнопки меню, /help, /reports, /my_reports или /support.",
+      "safe_metadata": {
+        "fallback_used": true,
+        "step_count": 6,
+        "ui_actions": [
+          "open_my_reports",
+          "resend_report",
+          "show_main_menu"
+        ]
+      },
+      "case": "unknown_safe"
+    }
+  ]
+}

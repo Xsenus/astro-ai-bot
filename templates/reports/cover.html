@@ -1,0 +1,23 @@
+<section class="cover">
+  <div class="cover-brandline"><span class="brand">{{ theme.brand_name }}</span><span class="brand-rule" aria-hidden="true"></span></div>
+  <div class="cover-heading">
+    {% if theme.cover_title and theme.cover_title != title %}<p class="cover-category">{{ theme.cover_title }}</p>{% endif %}
+    <h1 class="cover-title">{{ title }}</h1>
+    {% if theme.cover_subtitle %}<p class="cover-subtitle">{{ theme.cover_subtitle }}</p>{% endif %}
+  </div>
+  <div class="cover-art" aria-hidden="true">{{ cover_art }}</div>
+  {% if comparison and profile.partner_name %}
+  <div class="cover-meta cover-meta-pair">
+    <div class="meta-card"><div class="meta-label">Первая анкета</div><div class="meta-value">{{ profile.name or '—' }}</div></div>
+    <div class="meta-card"><div class="meta-label">Вторая анкета</div><div class="meta-value">{{ profile.partner_name }}</div></div>
+    <div class="meta-card"><div class="meta-label">Дата отчёта</div><div class="meta-value">{{ generated_at | date_ru }}</div></div>
+  </div>
+  {% else %}
+  <div class="cover-meta">
+    <div class="meta-card"><div class="meta-label">Имя</div><div class="meta-value">{{ profile.name or '—' }}</div></div>
+    <div class="meta-card"><div class="meta-label">Рождение</div><div class="meta-value">{{ profile.birth_date | date_ru }} · {{ profile.birth_time | time_ru }}{% if birth_offset %}<br>{{ birth_offset }}{% endif %}</div></div>
+    <div class="meta-card"><div class="meta-label">Город</div><div class="meta-value">{{ profile.birth_city or '—' }}</div></div>
+    <div class="meta-card"><div class="meta-label">Дата отчёта</div><div class="meta-value">{{ generated_at | date_ru }}</div></div>
+  </div>
+  {% endif %}
+</section>

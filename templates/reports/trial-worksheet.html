@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Рабочий лист · {{ title }}</title>
+  <style>
+    @page { size: A4; margin: 13mm 14mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 10.5pt/1.38 "DejaVu Sans", Arial, sans-serif; color: #231d34; }
+    h1, h2, h3, p { margin: 0; }
+    header { background: #241632; color: #fff8ed; position: relative; overflow: hidden;
+             padding: 8mm; min-height: 47mm; border-radius: 4mm; }
+    .art { position: absolute; width: 100mm; right: -7mm; bottom: -5mm; }
+    header::after { content: ""; position: absolute; inset: 0;
+                    background: linear-gradient(90deg, #241632 39%, #24163222 76%); }
+    .header-text { position: relative; z-index: 1; max-width: 111mm; overflow-wrap: anywhere; }
+    .brand { margin: 0 0 4mm; font-weight: 700; letter-spacing: .13em; font-size: 9pt; color: #ffd5ae; }
+    h1 { font-size: 24pt; line-height: 1.12; }
+    .format { font-size: 10pt; margin-top: 2.5mm; color: #f4dce8; }
+    main { margin-top: 6mm; }
+    h2 { font-size: 16pt; line-height: 1.22; margin-bottom: 2mm; }
+    h3 { font-size: 10.5pt; line-height: 1.28; margin-bottom: 1mm; }
+    .facts { color: #5d5068; font-size: 9pt; margin-bottom: 3mm; }
+    .facts p + p { margin-top: .7mm; }
+    .guidance { display: grid; grid-template-columns: 1.38fr 1fr; gap: 3mm; margin: 4mm 0 5mm; }
+    .guidance div { background: #f1eaf7; border-left: 1mm solid #7a4d8d; padding: 3.3mm; border-radius: 2mm; }
+    .guidance div + div { background: #fbefe5; border-left-color: #b66c49; }
+    .guidance h3, .fields h3 { color: #412762; }
+    .fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3mm; }
+    .fields article { padding: 2.8mm 3.3mm; border: .35mm solid #d7c9e0; border-radius: 2mm; }
+    .fields article.wide { grid-column: 1/-1; }
+    .fields p { color: #5d5068; font-size: 9pt; }
+    .line { height: 6mm; border-bottom: .28mm solid #b9a8c7; }
+    .check-in { margin-top: 4mm; background: #f7f2fa; border-radius: 2mm; padding: 3mm 4mm; }
+    .check-in p + p { margin-top: 1mm; }
+    .sample-followup { margin-top: 5mm; break-inside: avoid; }
+    footer { margin-top: 5mm; border-top: .3mm solid #d7c9e0; padding-top: 2mm; font-size: 8.8pt; color: #62536e; }
+    .compact-trial header { min-height: 39mm; padding: 6mm 8mm; }
+    .compact-trial .brand { margin-bottom: 3mm; }
+    .compact-trial main { margin-top: 5mm; }
+    .compact-trial .guidance { margin: 3mm 0 4mm; }
+    .compact-trial .fields { gap: 2.5mm; }
+    .compact-trial .fields article { padding-block: 2mm; }
+    .compact-trial .line { height: 5.2mm; }
+    .compact-trial .check-in { margin-top: 3mm; padding-block: 2.4mm; }
+    .compact-trial footer { margin-top: 3mm; }
+    h2, h3 { break-after: avoid; }
+    header, .guidance, .fields article, .check-in, footer { break-inside: avoid; }
+  </style>
+</head>
+<body{% if worksheet and (worksheet.fields|length > 4 or (sample and worksheet.fields|length == 4)) %} class="compact-trial"{% endif %}>
+  {% macro lines(count) %}
+    {% for _ in range(count) %}<div class="line" aria-hidden="true"></div>{% endfor %}
+  {% endmacro %}
+  <header>
+    <div class="art">{{ art }}</div>
+    <div class="header-text">
+      <p class="brand">ASTRO AI</p>
+      <h1>{{ title }}</h1>
+      <p class="format">{{ 'Упражнение из примера · лист для печати' if sample else 'Рабочий лист бесплатной пробы' }}</p>
+    </div>
+  </header>
+  <main>
+    <h2>{{ step.title }}</h2>
+    {% if sample %}
+    <div class="facts"><p>Лист из отчёта по вымышленной анкете. Используй его для своей ситуации.</p></div>
+    {% elif step.basis or context %}
+    <div class="facts">
+      {% if step.basis %}<p>{{ step.basis }}</p>{% endif %}
+      {% for fact in context %}<p>{{ fact }}</p>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="guidance">
+      <div><h3>Что попробовать</h3><p>{{ step.action }}</p></div>
+      <div><h3>Что считать результатом</h3><p>{{ step.result }}</p></div>
+    </div>
+    {% if not sample or not worksheet or worksheet.title != step.title %}
+    <h2>{{ worksheet.title if worksheet else 'Мои наблюдения' }}</h2>
+    {% endif %}
+    <div class="fields">
+      {% if worksheet %}
+        {% for label, hint in worksheet.fields %}
+        <article{% if loop.last and loop.length is odd and review_in_fields %} class="wide"{% endif %}>
+          <h3>{{ label }}</h3><p>{{ hint }}</p>{{ lines(2 if loop.length > 4 else 3) }}
+        </article>
+        {% endfor %}
+      {% else %}
+        <article><h3>Что получилось</h3>{{ lines(5) }}</article>
+        <article><h3>Что хочется изменить или повторить</h3>{{ lines(5) }}</article>
+      {% endif %}
+      {% if not review_in_fields %}
+      <article{% if not worksheet or worksheet.fields|length is even %} class="wide"{% endif %}>
+        <h3>Дата следующей сверки</h3>{{ lines(1) }}
+      </article>
+      {% endif %}
+    </div>
+    {% if sample %}
+    <section class="sample-followup">
+      <h2>Вернись к записям в день сверки</h2>
+      <div class="fields">
+        <article><h3>Что изменилось после пробы</h3>{{ lines(3) }}</article>
+        <article><h3>Что я повторю или изменю</h3>{{ lines(3) }}</article>
+      </div>
+    </section>
+    {% endif %}
+    {% if not sample and month_practice and month_practice.questions %}
+    <section class="check-in">
+      <h3>Практика месяца · {{ month_practice.title }}</h3>
+      <p>{{ month_practice.action }}</p>
+      {% for question in month_practice.questions %}<p>{{ question }}</p>{% endfor %}
+    </section>
+    {% endif %}
+  </main>
+  <footer>{% if sample %}В бесплатной пробе Astro AI можно выбрать свою анкету, сохранить ответы и назначить сверку в «Моих пробах».
+  {% else %}В Mini App можно сохранить пробу и вернуться к упражнению в разделе «Мои пробы».{% endif %}</footer>
+</body>
+</html>

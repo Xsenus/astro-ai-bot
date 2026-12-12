@@ -1,0 +1,19 @@
+# Install as /etc/systemd/system/astro-ai-bot.service for a native deployment.
+[Unit]
+Description=Astro AI Bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=exec
+User=astro
+Group=astro
+WorkingDirectory=/srv/astro_ai_bot
+ExecStart=/srv/astro_ai_bot/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=45s
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

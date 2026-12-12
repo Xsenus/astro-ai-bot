@@ -1,0 +1,25 @@
+{% macro point(value, show_house=false) -%}
+  {% if value %}
+    <strong>{{ value.sign }}</strong><span>{{ value.angle }}</span>
+    {% if show_house and value.house %}<span>Дом {{ value.house }}</span>{% endif %}
+  {% else %}—{% endif %}
+{%- endmacro %}
+<details class="chart-time-comparison">
+  <summary>Что меняют 15 минут</summary>
+  <p class="chart-time-comparison-context">Местное время{% if comparison.date %} · {{ comparison.date }}{% endif %}{% if comparison.common_offset %} · {{ comparison.common_offset }}{% endif %}</p>
+  <table aria-label="Сравнение карты по времени рождения">
+    <thead><tr><th scope="col">Момент</th><th scope="col">Асцендент</th><th scope="col">Луна</th></tr></thead>
+    <tbody>
+      {% for sample in comparison.columns %}
+        <tr{% if loop.index == 2 %} class="chart-time-reference"{% endif %}>
+          <th scope="row"><strong>{{ sample.clock }}</strong><span>{{ sample.label }}</span>
+            {% if not comparison.common_offset %}<span class="chart-time-offset">{{ sample.utc_offset }}</span>{% endif %}</th>
+          <td>{{ point(sample.ascendant) }}</td>
+          <td>{{ point(sample.moon, show_house=true) }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="chart-time-comparison-result">{{ ("Смена знака · " ~ comparison.signs) if comparison.signs else "Знаки в трёх снимках совпадают." }}{% if comparison.changed_houses %}<br>Точек со сменой дома · {{ comparison.changed_houses }}{% endif %}</p>
+  <p class="chart-time-comparison-context">Три снимка из отчёта. Долгота отсчитывается от 0° Овна.</p>
+</details>

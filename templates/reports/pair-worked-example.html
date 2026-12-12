@@ -1,0 +1,33 @@
+{% set sample = pair_conversation.worked_example %}
+<section class="report-section pair-worked-example" aria-labelledby="pair-worked-example-title">
+  {{ chapter_heading("Пример разговора и сверки", "pair-worked-example-title") }}
+  <p class="lead">{{ sample.title }}</p>
+  <p class="pair-basis">Вымышленная ситуация по теме «{{ pair_conversation.topic }}».</p>
+  <h3>Первый разговор</h3>
+  <div class="pair-example-grid">
+    {% for value in sample.conversation[:2] %}
+    <article><h4>{{ pair_conversation.steps[loop.index0].label }}</h4><p>{{ value }}</p></article>
+    {% endfor %}
+  </div>
+  <aside class="pair-example-note">
+    <p><strong>Общий шаг</strong><br>{{ sample.conversation[2] }}</p>
+    <p><strong>Дата и признак результата</strong><br>{{ sample.conversation[3] }}</p>
+  </aside>
+  <h3>Через неделю</h3>
+  <div class="pair-example-grid">
+    {% for value in sample.review[:2] %}
+    <article><h4>{{ "Что заметил первый участник" if loop.first else "Что заметил второй участник" }}</h4><p>{{ value }}</p></article>
+    {% endfor %}
+  </div>
+  <aside class="pair-example-note">
+    <h3>Следующая проба</h3>
+    <p>{{ sample.review[2] }}</p>
+  </aside>
+  <div class="plan-return">
+    <a class="plan-return-button" href="#pair-conversation-title">К рабочему листу в PDF</a>
+    {% if practice_link and practice_link.conversation_url %}
+      <a class="plan-return-button" href="{{ practice_link.conversation_url }}">Открыть лист разговора</a>
+      <a class="plan-return-button" href="{{ practice_link.exercise_url('agreement') }}">Открыть сверку</a>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,33 @@
+<section class="report-section pair-conversation-sheet{% if relationship_practice %} with-check-in{% endif %}" aria-labelledby="pair-conversation-title">
+  {{ chapter_heading("Десять минут для разговора", "pair-conversation-title") }}
+  <p class="lead">{{ pair_conversation.topic }}</p>
+  {% if pair_conversation.basis %}<p class="pair-basis">{{ pair_conversation.basis }}</p>{% endif %}
+  <p>{{ pair_conversation.situation }} Выберите спокойный момент, когда оба готовы поговорить.</p>
+  <p class="pair-conversation-question">{{ pair_conversation.question }}</p>
+  <ol class="pair-conversation-steps">
+    {% for step in pair_conversation.steps %}
+    <li>
+      <h3>{{ step.label }} <span>{{ step.minutes }} мин</span></h3>
+      <p>{{ step.instruction }}</p>
+      <div class="pair-conversation-lines" aria-hidden="true"></div>
+    </li>
+    {% endfor %}
+  </ol>
+  <h3>Что оставить в записи</h3>
+  <p>{{ pair_conversation.result }}</p>
+  {% if relationship_practice %}
+  <aside class="relationship-check-in">
+    <h3>{% if practice_link and practice_link.exercise_url("agreement") %}<a href="{{ practice_link.exercise_url('agreement') }}">{{ relationship_practice.heading }}</a>{% else %}{{ relationship_practice.heading }}{% endif %}</h3>
+    <p>{{ relationship_practice.intro }}{% if relationship_practice.comparison_hint %} {{ relationship_practice.comparison_hint }}{% endif %}</p>
+    {% if pair_conversation.worked_example %}
+      <p><a href="#pair-worked-example-title">Открыть заполненный пример разговора и сверки</a></p>
+    {% else %}<p><strong>Пример</strong> {{ relationship_practice.example }}</p>{% endif %}
+  </aside>
+  {% endif %}
+  {% if practice_link and practice_link.conversation_url %}
+  <div class="plan-return">
+    <a class="plan-return-button" href="{{ practice_link.conversation_url }}">Записать итоги в личном плане</a>
+    <p class="plan-calendar">{% if relationship_practice %}Сохранённую дату можно перенести в календарь. При сверке увидите, о чём договорились на второй неделе.{% else %}Шаблон заметки доступен на второй неделе.{% endif %}</p>
+  </div>
+  {% endif %}
+</section>

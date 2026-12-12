@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{{ record.snapshot.title }} · проба{% endblock %}
+{% block content %}
+{% set path = '/shop/' ~ bot.id ~ '/trials/' ~ record.id %}
+{% set form_path = path ~ ('?' ~ return_visit.query if return_visit else '') %}
+{% set report_trial = record.snapshot.trial %}
+<section class="panel">
+  <p>{% if return_visit %}<a href="{{ return_visit.url }}">К неделе {{ return_visit.week }} отчёта</a>
+  {% else %}<a href="/shop/{{ bot.id }}/trials">Мои пробы</a>{% endif %}</p>
+  <p class="muted">{{ record.snapshot.title }} · бесплатная проба</p>
+  <h1>{{ report_trial.step.title }}</h1>
+  {% include "_trial_content.html" %}
+  <div class="shop-actions">
+    <a class="secondary action" href="{{ path }}/worksheet.pdf">Скачать рабочий лист PDF</a>
+    {% if product %}
+    <a class="secondary action" href="/shop/{{ bot.id }}/products/{{ product.id }}?from_trial={{ record.id }}#shop-birth-form">
+      Оформить по этой анкете
+    </a>
+    {% endif %}
+  </div>
+</section>
+<form class="panel form" action="{{ form_path }}#trial-notes" method="post" id="trial-notes">
+  <h2>Мои наблюдения</h2>
+  {% if request.query_params.get('saved') == '1' and not error %}<p class="notice" role="status">Запись сохранена.</p>{% endif %}
+  {% if error %}
+    <p role="alert" class="notice">{{ error }}</p>
+    {% if draft %}
+      <details class="practice-result">
+        <summary>Сохранённая версия</summary>
+        <p class="practice-result-saved">{{ record.text or 'Наблюдений пока нет.' }}</p>
+        {% if record.review_on %}<p>Дата сверки · {{ record.review_on.isoformat()|practice_day }}</p>{% endif %}
+        {% if record.review_text %}<p class="practice-result-saved">{{ record.review_text }}</p>{% endif %}
+      </details>
+    {% endif %}
+  {% endif %}
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="revision" value="{{ record.revision }}">
+  {% if note_form.fields %}
+  <fieldset class="trial-answer-fields">
+    <legend>{{ note_form.title }}</legend>
+    {% for field in note_form.fields %}
+    <label>{{ field.label }}
+      {% if field.mode %}
+      <input type="text" name="worksheet_values" maxlength="{{ field.limit }}" inputmode="{{ field.mode }}"
+             value="{{ field.value }}" autocomplete="off">
+      {% else %}
+      <textarea name="worksheet_values" maxlength="{{ field.limit }}" rows="2">{{ field.value }}</textarea>
+      {% endif %}
+      <small class="muted">{{ field.hint }}</small>
+    </label>
+    {% endfor %}
+  </fieldset>
+  {% elif note_form.legacy %}
+  <p class="muted">Ранее ответы были записаны одним текстом. Их можно изменить в поле заметки.</p>
+  {% endif %}
+  <label>Запись о пробе
+    <textarea name="text" maxlength="{{ note_limit }}" rows="5">{{ note_form.text }}</textarea>
+  </label>
+  <label>Дата сверки
+    <input type="date" name="review_date" min="0001-01-01" max="9999-12-31"
+           value="{{ draft.review_date if draft else (record.review_on.isoformat() if record.review_on else '') }}">
+  </label>
+  <label>Что получилось
+    <textarea name="review_text" maxlength="{{ note_limit }}" rows="3">{{ draft.review_text if draft else (record.review_text or '') }}</textarea>
+  </label>
+  <div class="shop-actions">
+    <button class="primary action" type="submit">Сохранить запись</button>
+    {% if return_visit %}<a class="secondary action" href="{{ return_visit.url }}">К неделе {{ return_visit.week }} отчёта</a>{% endif %}
+    {% if record.review_on and not record.review_text and not draft %}
+    <a class="secondary action" href="{{ path }}/review.ics">Скачать дату (.ics)</a>
+    {% endif %}
+  </div>
+</form>
+<details class="panel">
+  <summary>Удалить пробу</summary>
+  <form class="form" action="{{ form_path }}" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="revision" value="{{ record.revision }}">
+    <button class="secondary action" type="submit" name="delete" value="true">Удалить пробу и заметки</button>
+  </form>
+</details>
+{% endblock %}

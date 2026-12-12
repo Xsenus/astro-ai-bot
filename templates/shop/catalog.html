@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+{% from "_practice_queue.html" import next_review with context %}
+{% if practice_queue %}
+<section class="panel practice-queue" aria-labelledby="practice-queue-heading">
+  <h2 id="practice-queue-heading">Ближайшие сверки</h2>
+  {% set aspects = practice_queue|selectattr('kind', 'equalto', 'aspect')|first %}
+  {% set trial_reviews = practice_queue|selectattr('kind', 'equalto', 'trial')|first %}
+  {% if aspects or trial_reviews %}
+    <div class="shop-actions">
+      {% if aspects %}<a class="secondary action" href="/shop/{{ bot.id }}/aspect-reviews.ics">Календарь аспектов (.ics)</a>{% endif %}
+      {% if trial_reviews %}<a class="secondary action" href="/shop/{{ bot.id }}/trials/calendar.ics">Календарь проб (.ics)</a>{% endif %}
+    </div>
+  {% endif %}
+  <ul>{% for item in practice_queue[:3] %}{{ next_review(item) }}{% endfor %}</ul>
+  {% if practice_queue|length > 3 %}
+  <details>
+    <summary><span class="queue-show">Показать остальные ({{ practice_queue|length - 3 }})</span><span class="queue-hide">Свернуть список</span></summary>
+    <ul>{% for item in practice_queue[3:] %}{{ next_review(item) }}{% endfor %}</ul>
+  </details>
+  {% endif %}
+</section>
+{% endif %}
+<section class="hero">
+  <div>
+    <h1>Космос ближе, чем кажется</h1>
+    <p>Персональные расчёты по данным рождения и вопросы для размышления. Готовый PDF появится в заказе после оплаты.</p>
+  </div>
+</section>
+{% if orders %}
+<section class="orders" aria-labelledby="orders-heading">
+  <h2 id="orders-heading">Мои заказы</h2>
+  <ul>
+  {% for order in orders %}
+    <li><a href="/shop/{{ bot.id }}/orders/{{ order.id }}">№{{ order.id }} · {{ order.product.title }}</a>
+      <span>{% if order.status == "completed" %}Готов{% elif order.status in ("failed", "cancelled", "refunded") %}Закрыт{% else %}В процессе{% endif %}</span>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% if trials %}
+<section class="orders" aria-labelledby="trials-heading">
+  <h2 id="trials-heading"><a href="/shop/{{ bot.id }}/trials">Мои пробы</a></h2>
+  {% include "_trial_list.html" %}
+  {% if more_trials %}<a href="/shop/{{ bot.id }}/trials">Все мои пробы</a>{% endif %}
+</section>
+{% endif %}
+<section aria-labelledby="report-heading">
+  <h2 id="report-heading">Выбери отчёт</h2>
+  {% include "_report_method.html" %}
+  <details class="panel methodology shop-cover-gallery">
+    <summary>{{ cover_themes|length }} оформлений PDF</summary>
+    <img src="/report-assets/covers/all-covers.jpg?v=20" loading="lazy" width="896" height="1605"
+         alt="Обложки PDF с планетами, звёздами и созвездиями">
+  </details>
+  {% if comparison %}{% include "_report_compare.html" %}{% endif %}
+  {% if products and ephemeris_enabled %}
+  <p><a class="secondary action" href="/miniapp/{{ bot.id }}?view=choose-report">Подобрать отчёт по задаче</a></p>
+  {% endif %}
+  <div class="cards">
+  {% for product in products %}
+    {% set edition = editions[product.code] %}
+    <article class="panel card">
+      <span class="symbol" aria-hidden="true">{{ edition.icon }}</span>
+      <h3>{{ product.title }}</h3>
+      <p>{{ edition.promise }}</p>
+      <a class="secondary action" href="/shop/{{ bot.id }}/products/{{ product.id }}">Выбрать · {{ product.price|rubles }} ₽</a>
+    </article>
+  {% else %}
+    <p>Отчёты пока недоступны.</p>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+<section class="report-section finance-worksheet" aria-labelledby="finance-worksheet-title">
+  {{ chapter_heading("Рабочий лист проверки", "finance-worksheet-title") }}
+  <p class="lead">{{ finance_worksheet.label }}</p>
+  <p>{{ finance_worksheet.setup }}</p>
+  {% if finance_worksheet.timeline %}<p>{{ finance_worksheet.timeline }}</p>{% endif %}
+
+  <div class="finance-worksheet-fields">
+    <div><strong>Что я проверяю</strong><span aria-hidden="true"></span></div>
+    <div><strong>По какому признаку оценю результат</strong><span aria-hidden="true"></span></div>
+  </div>
+
+  <table class="finance-worksheet-table" aria-label="Два замера финансовой проверки">
+    <thead><tr><th scope="col">Что записать</th>{% for column in finance_worksheet.columns %}<th scope="col">{{ column }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for row in finance_worksheet.rows %}
+      <tr><th scope="row">{{ row.label }}<small>{{ row.guidance }}</small></th><td></td><td></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <aside class="finance-worksheet-example">
+    <h3>Пример заполнения</h3>
+    <p>{{ finance_worksheet.example }}</p>
+  </aside>
+  <p class="finance-worksheet-decision"><strong>Решение</strong> {{ finance_worksheet.decision }}</p>
+  <div class="finance-worksheet-fields">
+    <div><strong>Что я сделаю дальше</strong><span aria-hidden="true"></span></div>
+    <div><strong>Дата следующей сверки</strong><span aria-hidden="true"></span></div>
+  </div>
+  {% if practice_link and practice_link.url %}
+  <div class="plan-return">
+    {% if finance_worksheet.timeline %}
+    {% for week in finance_worksheet.measurement_weeks %}
+    {% set target = practice_link.exercise_url("fin" ~ week) %}
+    <a class="plan-return-button" href="{{ target }}">{{ "Первый замер" if loop.first else "Повторный замер" }} · неделя {{ week }}</a>
+    {% endfor %}
+    {% else %}
+    <a class="plan-return-button" href="{{ practice_link.url }}{% if practice_link.web %}#finance-worksheet{% endif %}">К заметкам в личном плане</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>

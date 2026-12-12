@@ -1,0 +1,4888 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "source_module_count": 313,
+    "test_file_count": 95,
+    "direct_count": 310,
+    "domain_count": 3,
+    "global_quality_gate_count": 0,
+    "unmapped_count": 0
+  },
+  "rows": [
+    {
+      "module": "app/__init__.py",
+      "category": "__init__",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/admin_panel/__init__.py",
+      "category": "admin_panel",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/admin_panel/payment_setup.py",
+      "category": "admin_panel",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/admin_panel/routes.py",
+      "category": "admin_panel",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_report_engagement.py",
+        "tests/test_report_month_reminders.py",
+        "tests/test_saved_report_trials.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/admin_panel/routes_base.py",
+      "category": "admin_panel",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/admin_panel/routes_dashboard.py",
+      "category": "admin_panel",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_report_engagement.py",
+        "tests/test_report_month_reminders.py",
+        "tests/test_saved_report_trials.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/admin_panel/routes_products.py",
+      "category": "admin_panel",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_miniapp_browser.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/admin_panel/routes_prompts.py",
+      "category": "admin_panel",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_report_engagement.py",
+        "tests/test_report_month_reminders.py",
+        "tests/test_saved_report_trials.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/admin_panel/routes_reports.py",
+      "category": "admin_panel",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/admin_panel/routes_users.py",
+      "category": "admin_panel",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_multibot_models.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_report_engagement.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/__init__.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/report_assets.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/__init__.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/admin.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_report_engagement.py",
+        "tests/test_report_trials_telegram.py",
+        "tests/test_reports_and_admin.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/bots.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_personal_month_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/dev.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_local_ephemeris.py",
+        "tests/test_stage5_telegram_runtime.py",
+        "tests/test_stage7_6_dev_mock_routes.py",
+        "tests/test_stage7_6_seed_dev_runtime_coverage.py",
+        "tests/test_stage7_7_deep_quality_coverage.py",
+        "tests/test_stage7_7_legacy_wrappers_and_utils.py",
+        "tests/test_stage7_8_runtime_branch_coverage.py",
+        "tests/test_stage7_9_config_quality.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/health.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_client_and_scenarios.py",
+        "tests/test_reports_and_admin.py",
+        "tests/test_stage2_flow.py",
+        "tests/test_stage7_13_readiness_and_resilience.py",
+        "tests/test_stage7_14_system_quality_manifest.py",
+        "tests/test_stage7_15_dynamic_answer_builder.py",
+        "tests/test_stage7_5_domain_analysis.py",
+        "tests/test_stage7_6_api_helpers_catalog.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/miniapp.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/miniapp_account.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/miniapp_base.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/miniapp_catalog.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/miniapp_checkout.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/miniapp_forms.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/miniapp_journal.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/miniapp_practice.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/miniapp_reading.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/miniapp_trials.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/mock_payments.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/orders.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/payments.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_multibot_models.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_payment_manager.py",
+        "tests/test_practice_exercises_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/products.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_miniapp_browser.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/reports.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/telegram.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/users.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_multibot_models.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_report_engagement.py",
+        "tests/test_reports_and_admin.py",
+        "tests/test_stage2_flow.py",
+        "tests/test_stage3_admin.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/web_shop.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_checkout_terms.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_report_trials_telegram.py",
+        "tests/test_sky.py",
+        "tests/test_stage3_admin.py",
+        "tests/test_stage4_payments.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/web_shop_base.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/web_shop_calendar.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/web_shop_catalog.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_browser.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_report_trials_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/web_shop_orders.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/web_shop_practice.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/routes/webhooks.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_stage4_payments.py",
+        "tests/test_stage7_6_api_helpers_catalog.py",
+        "tests/test_stage7_8_catalog_and_admin_quality.py",
+        "tests/test_web_shop.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/api/trial_worksheet.py",
+      "category": "api",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_practice_reminders.py",
+        "tests/test_practice_review_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/__init__.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/__init__.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/common.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_local_ephemeris.py",
+        "tests/test_stage7_11_router_performance.py",
+        "tests/test_stage7_16_ai_redaction.py",
+        "tests/test_stage7_6_api_helpers_catalog.py",
+        "tests/test_stage7_8_runtime_branch_coverage.py",
+        "tests/test_web_shop.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/finance_reviews.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/mini_practice.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/my_reports.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/payments.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_multibot_models.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_payment_manager.py",
+        "tests/test_practice_exercises_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/personal_day.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_reminders.py",
+        "tests/test_personal_month_telegram.py",
+        "tests/test_personal_report_month_reference.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_practice_queue_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/personal_month.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_reminders.py",
+        "tests/test_personal_month_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/practice_exercises.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/practice_queue.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/practice_review.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/practice_schedule.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/profile.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/report_months.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/report_practice.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/report_trials.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/reports.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/sky.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_report_trials_telegram.py",
+        "tests/test_sky.py",
+        "tests/test_stage7_6_bot_handler_paths.py",
+        "tests/test_web_shop.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/solar_journal.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_telegram.py",
+        "tests/test_personal_report_month_reference.py",
+        "tests/test_practice_exercises_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/start.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_browser.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/support.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_client_and_scenarios.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_report_trials_telegram.py",
+        "tests/test_reports_and_admin.py",
+        "tests/test_stage3_admin.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/handlers/weekly_overview.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_personal_month_telegram.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_practice_review_telegram.py",
+        "tests/test_report_engagement.py",
+        "tests/test_report_month_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/helpers.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_stage7_13_ai_decision_matrix.py",
+        "tests/test_stage7_6_api_helpers_catalog.py",
+        "tests/test_stage7_7_branch_hardening.py",
+        "tests/test_stage7_7_legacy_wrappers_and_utils.py",
+        "tests/test_stage7_7_scripts_and_cli_coverage.py",
+        "tests/test_stage7_8_catalog_and_admin_quality.py",
+        "tests/test_stage7_8_message_kb_and_reference.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/keyboards/__init__.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/keyboards/main.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/keyboards/products.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_miniapp_browser.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/middlewares/__init__.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/middlewares/bot_context.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_checkout_terms.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_pdf_rendering_runtime.py",
+        "tests/test_personal_month_telegram.py",
+        "tests/test_personal_report_month_reference.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/middlewares/database.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_mini_practice.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/middlewares/logging.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_stage7_6_api_helpers_catalog.py",
+        "tests/test_stage7_7_legacy_wrappers_and_utils.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/mock_flow.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/routers.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_stage7_6_api_helpers_catalog.py",
+        "tests/test_stage7_7_legacy_wrappers_and_utils.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/runner.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_chunked_runner.py",
+        "tests/test_stage7_13_ai_decision_matrix.py",
+        "tests/test_stage7_7_scripts_and_cli_coverage.py",
+        "tests/test_stage7_9_quality_gates_and_repositories.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/states/__init__.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/bot/states/birth_profile.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/config.py",
+      "category": "config",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/database.py",
+      "category": "database",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_mini_practice.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/main.py",
+      "category": "main",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/__init__.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/admin_log.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_report_engagement.py",
+        "tests/test_report_trials_telegram.py",
+        "tests/test_reports_and_admin.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/ai_cache.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/birth_profile.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/bot.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/daily_practice_note.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/month_note.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/order.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/payment.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/personal_month_reminder.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/personal_year_reflection.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_reminders.py",
+        "tests/test_personal_month_telegram.py",
+        "tests/test_personal_report_month_reference.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_practice_queue_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/product.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/promocode.py",
+      "category": "models",
+      "evidence_level": "domain",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py"
+      ],
+      "reason": "Модуль покрыт доменными тестами своей подсистемы."
+    },
+    {
+      "module": "app/models/prompt.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_report_practice_telegram.py",
+        "tests/test_report_trials_telegram.py",
+        "tests/test_solar_journal_telegram.py",
+        "tests/test_stage3_admin.py",
+        "tests/test_stage6_ai_reports.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/report.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/report_aspect_note.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/report_finance_note.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/report_house_note.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/report_month_note.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/report_month_reminder.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/report_practice.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/report_quarter_note.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/report_year_followup.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/report_year_followup_reminder.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/report_year_note.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/saved_report_trial.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/solar_journal.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_telegram.py",
+        "tests/test_personal_report_month_reference.py",
+        "tests/test_practice_exercises_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/models/user.py",
+      "category": "models",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/repositories/__init__.py",
+      "category": "repositories",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/repositories/birth_profiles.py",
+      "category": "repositories",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/repositories/bots.py",
+      "category": "repositories",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_personal_month_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/repositories/orders.py",
+      "category": "repositories",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/repositories/payments.py",
+      "category": "repositories",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_multibot_models.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_payment_manager.py",
+        "tests/test_practice_exercises_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/repositories/products.py",
+      "category": "repositories",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_miniapp_browser.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/repositories/prompts.py",
+      "category": "repositories",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_stage3_admin.py",
+        "tests/test_stage6_ai_reports.py",
+        "tests/test_stage7_7_branch_hardening.py",
+        "tests/test_stage7_7_deep_quality_coverage.py",
+        "tests/test_stage7_8_catalog_and_admin_quality.py",
+        "tests/test_stage7_9_quality_gates_and_repositories.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/repositories/reports.py",
+      "category": "repositories",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/repositories/users.py",
+      "category": "repositories",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_multibot_models.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_report_engagement.py",
+        "tests/test_reports_and_admin.py",
+        "tests/test_stage2_flow.py",
+        "tests/test_stage3_admin.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/schemas/__init__.py",
+      "category": "schemas",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/schemas/admin.py",
+      "category": "schemas",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_report_engagement.py",
+        "tests/test_report_trials_telegram.py",
+        "tests/test_reports_and_admin.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/schemas/bots.py",
+      "category": "schemas",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_personal_month_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/schemas/orders.py",
+      "category": "schemas",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/schemas/payments.py",
+      "category": "schemas",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_multibot_models.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_payment_manager.py",
+        "tests/test_practice_exercises_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/schemas/products.py",
+      "category": "schemas",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_miniapp_browser.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/schemas/reports.py",
+      "category": "schemas",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/schemas/users.py",
+      "category": "schemas",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_multibot_models.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_report_engagement.py",
+        "tests/test_reports_and_admin.py",
+        "tests/test_stage2_flow.py",
+        "tests/test_stage3_admin.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/seed.py",
+      "category": "seed",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/__init__.py",
+      "category": "services/__init__",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/admin/__init__.py",
+      "category": "services/admin",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/admin/auth.py",
+      "category": "services/admin",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_personal_month_telegram.py",
+        "tests/test_practice_review_telegram.py",
+        "tests/test_practice_schedule_telegram.py",
+        "tests/test_report_engagement.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/admin/delivery_queue.py",
+      "category": "services/admin",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/admin/logger.py",
+      "category": "services/admin",
+      "evidence_level": "domain",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_report_engagement.py",
+        "tests/test_report_trials_telegram.py",
+        "tests/test_reports_and_admin.py"
+      ],
+      "reason": "Модуль покрыт доменными тестами своей подсистемы."
+    },
+    {
+      "module": "app/services/admin/permissions.py",
+      "category": "services/admin",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_stage7_7_legacy_wrappers_and_utils.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/admin/report_engagement.py",
+      "category": "services/admin",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/admin/secrets.py",
+      "category": "services/admin",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_checkout_terms.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_report_trials_telegram.py",
+        "tests/test_saved_report_trials.py",
+        "tests/test_stage3_admin.py",
+        "tests/test_stage4_payments.py",
+        "tests/test_stage7_16_ai_redaction.py",
+        "tests/test_stage7_16_incident_analyzer.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/ai/__init__.py",
+      "category": "services/ai",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/ai/base.py",
+      "category": "services/ai",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/ai/cache.py",
+      "category": "services/ai",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/ai/decision.py",
+      "category": "services/ai",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_stage7_13_ai_decision_matrix.py",
+        "tests/test_web_shop.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/ai/mock_provider.py",
+      "category": "services/ai",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/ai/openai_provider.py",
+      "category": "services/ai",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/ai/redaction.py",
+      "category": "services/ai",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_generated_document_contracts.py",
+        "tests/test_stage7_16_ai_redaction.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/ai/report_generator.py",
+      "category": "services/ai",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/__init__.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/ai_mode_matrix.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/ai_toggle_comparison.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/analysis_contracts.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_client_and_scenarios.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_stage7_10_scenario_planner_and_matrix.py",
+        "tests/test_stage7_11_answer_matrix_and_eval.py",
+        "tests/test_stage7_11_answer_quality.py",
+        "tests/test_stage7_11_cli_quality_gates.py",
+        "tests/test_stage7_11_router_performance.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/analysis_trace.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_client_and_scenarios.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_stage7_10_scenario_planner_and_matrix.py",
+        "tests/test_stage7_11_answer_matrix_and_eval.py",
+        "tests/test_stage7_11_answer_quality.py",
+        "tests/test_stage7_11_cli_quality_gates.py",
+        "tests/test_stage7_11_router_performance.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/answer_matrix.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_report_trials_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/answer_orchestrator.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_report_trials_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/answer_quality.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/answer_trace.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_report_trials_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/base.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/cache_control.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/catalog_audit.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_browser.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_stage3_admin.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/composite.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_stage7_12_answer_quality.py",
+        "tests/test_stage7_8_catalog_and_docs.py",
+        "tests/test_stage7_8_composite_analysis.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/domain_analyzer.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_stage7_10_scenario_planner_and_matrix.py",
+        "tests/test_stage7_11_router_performance.py",
+        "tests/test_stage7_14_system_quality_manifest.py",
+        "tests/test_stage7_14_trace_docs_matrix.py",
+        "tests/test_stage7_15_dynamic_answer_builder.py",
+        "tests/test_stage7_16_ai_redaction.py",
+        "tests/test_stage7_16_incident_analyzer.py",
+        "tests/test_stage7_4_comment_coverage.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/dynamic_answer_builder.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_report_trials_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/incident_analyzer.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_generated_document_contracts.py",
+        "tests/test_stage7_10_scenario_planner_and_matrix.py",
+        "tests/test_stage7_11_router_performance.py",
+        "tests/test_stage7_14_system_quality_manifest.py",
+        "tests/test_stage7_15_dynamic_answer_builder.py",
+        "tests/test_stage7_16_ai_redaction.py",
+        "tests/test_stage7_16_incident_analyzer.py",
+        "tests/test_stage7_16_incident_docs_quality.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/knowledge_base.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/message_analyzer.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/readiness.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_generated_document_contracts.py",
+        "tests/test_stage7_13_readiness_and_resilience.py",
+        "tests/test_stage7_14_system_quality_manifest.py",
+        "tests/test_stage7_14_trace_manifest_catalog.py",
+        "tests/test_stage7_7_catalog_expansion.py",
+        "tests/test_stage7_staging_validation.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/response_database_completeness.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/scenario_matrix.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_client_and_scenarios.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_stage7_10_scenario_planner_and_matrix.py",
+        "tests/test_stage7_11_answer_matrix_and_eval.py",
+        "tests/test_stage7_11_answer_quality.py",
+        "tests/test_stage7_11_cli_quality_gates.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/scenario_planner.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_client_and_scenarios.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_report_engagement.py",
+        "tests/test_solar_reminders.py",
+        "tests/test_stage7_10_scenario_planner_and_matrix.py",
+        "tests/test_stage7_11_answer_matrix_and_eval.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/analysis/system_quality_manifest.py",
+      "category": "services/analysis",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/__init__.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/base.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/calculator.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_stage6_ai_reports.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/chart.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/daily_practice_journal.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/ephemeris.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/geocoding.py",
+      "category": "services/astro",
+      "evidence_level": "domain",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Модуль покрыт доменными тестами своей подсистемы."
+    },
+    {
+      "module": "app/services/astro/interpretation.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_numerology_reports.py",
+        "tests/test_stage6_ai_reports.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/local_birth_time.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/locations.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_local_ephemeris.py",
+        "tests/test_sky.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/mock_calculator.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/numerology.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_telegram.py",
+        "tests/test_personal_report_month_reference.py",
+        "tests/test_practice_exercises_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/personal_month_journal.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_reminders.py",
+        "tests/test_personal_month_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/personal_month_reminders.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/personal_year_reflections.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_reminders.py",
+        "tests/test_personal_month_telegram.py",
+        "tests/test_personal_report_month_reference.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_practice_queue_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/planet_stations.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_client_and_scenarios.py",
+        "tests/test_sky.py",
+        "tests/test_stage7_4_analysis_catalog_docs.py",
+        "tests/test_stage7_8_catalog_and_admin_quality.py",
+        "tests/test_stage7_8_catalog_and_docs.py",
+        "tests/test_stage7_9_quality_gates_and_repositories.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/positions.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_report_chart_export.py",
+        "tests/test_sky.py",
+        "tests/test_solar_journal_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/relationship.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_report_month_reference.py",
+        "tests/test_practice_exercises_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/sky.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_report_trials_telegram.py",
+        "tests/test_sky.py",
+        "tests/test_stage7_6_bot_handler_paths.py",
+        "tests/test_web_shop.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/sky_year.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_telegram.py",
+        "tests/test_personal_report_month_reference.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_report_chart_export.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/solar_options.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_telegram.py",
+        "tests/test_practice_exercises_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/timezone.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/transit_calendar.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/astro/transit_practice.py",
+      "category": "services/astro",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/bot_flow.py",
+      "category": "services/bot_flow",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_paid_report_resume.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/bots/__init__.py",
+      "category": "services/bots",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/bots/bot_manager.py",
+      "category": "services/bots",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_checkout_terms.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_payment_manager.py",
+        "tests/test_personal_month_telegram.py",
+        "tests/test_personal_report_month_reference.py",
+        "tests/test_practice_exercises_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/bots/bot_registry.py",
+      "category": "services/bots",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_stage5_telegram_runtime.py",
+        "tests/test_stage7_7_branch_hardening.py",
+        "tests/test_stage7_8_runtime_branch_coverage.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/bots/session_factory.py",
+      "category": "services/bots",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/bots/telegram_settings.py",
+      "category": "services/bots",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/bots/token_crypto.py",
+      "category": "services/bots",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_paid_report_resume.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/content/__init__.py",
+      "category": "services/content",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/content/local_intent.py",
+      "category": "services/content",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/content/response_catalog.py",
+      "category": "services/content",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_browser.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/__init__.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/base.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/checkout_terms.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/completion.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_stage5_telegram_runtime.py",
+        "tests/test_stage7_5_utility_coverage.py",
+        "tests/test_stage7_7_branch_hardening.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/cryptopay.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_miniapp_checkout.py",
+        "tests/test_web_shop.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/cryptopay_testnet.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_miniapp_checkout.py",
+        "tests/test_web_shop.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/flow.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_paid_report_resume.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/manager.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_checkout_terms.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_payment_manager.py",
+        "tests/test_personal_month_telegram.py",
+        "tests/test_personal_report_month_reference.py",
+        "tests/test_practice_exercises_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/mock_flow.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/mock_provider.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/payment_provider_manager.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/processing.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_report_practice_telegram.py",
+        "tests/test_saved_report_trials.py",
+        "tests/test_solar_journal_telegram.py",
+        "tests/test_stage5_telegram_runtime.py",
+        "tests/test_stage7_16_incident_analyzer.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/prodamus_provider.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_multibot_models.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/security.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_stage4_payments.py",
+        "tests/test_stage7_7_branch_hardening.py",
+        "tests/test_stage7_7_catalog_expansion.py",
+        "tests/test_stage7_7_legacy_wrappers_and_utils.py",
+        "tests/test_stage7_staging_validation.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/stars_checkout.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/stars_refunds.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_checkout_terms.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_report_engagement.py",
+        "tests/test_report_trials_telegram.py",
+        "tests/test_saved_report_trials.py",
+        "tests/test_stage3_admin.py",
+        "tests/test_stage4_payments.py",
+        "tests/test_stage7_11_answer_quality.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/telegram_stars_provider.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/web_checkout.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/payments/yookassa_provider.py",
+      "category": "services/payments",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_multibot_models.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/pdf/__init__.py",
+      "category": "services/pdf",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/pdf/generator.py",
+      "category": "services/pdf",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_pdf_rendering_runtime.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/prompts/__init__.py",
+      "category": "services/prompts",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/prompts/service.py",
+      "category": "services/prompts",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/__init__.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/aspect_notes.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/aspect_reminders.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/calculation_facts.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_practice_review_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/calendar_export.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/career.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_miniapp_checkout.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_sample_publication.py",
+        "tests/test_web_shop.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/catalog.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_browser.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_stage3_admin.py",
+        "tests/test_stage7_10_scenario_planner_and_matrix.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/celestial.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_celestial_reports.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/celestial_deep.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_celestial_reports.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_stage7_12_answer_quality.py",
+        "tests/test_stage7_13_ai_decision_matrix.py",
+        "tests/test_stage7_6_knowledge_base.py",
+        "tests/test_stage7_9_quality_gates_and_repositories.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/celestial_scenes.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_celestial_reports.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/chart_export.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/chart_figure.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/chart_note_export.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/chart_note_search.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/child_comparison_examples.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/child_observations.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_report_month_reference.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_report_engagement.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/finance_calendar.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/finance_focus.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/finance_followup_reminders.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/finance_measurements.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/finance_notes.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/finance_trial.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/finance_worksheet.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/first_step_feedback.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/generation.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_report_trials_telegram.py",
+        "tests/test_saved_report_trials.py",
+        "tests/test_stage2_flow.py",
+        "tests/test_stage2_telegram_flow.py",
+        "tests/test_stage3_admin.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/house_notes.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/house_reminders.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/interactive_practice.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/mini_practice.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/month_focus.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/month_journal.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_reminders.py",
+        "tests/test_personal_month_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/month_practice.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/month_reminders.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/order_history.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/order_report_service.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/paid_recovery.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_payment_manager.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/pair_checkin_reminders.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/pair_conversation.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_report_month_reference.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_practice_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/pair_worked_examples.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_report_month_reference.py",
+        "tests/test_practice_exercises_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/pdf_generator.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_pdf_rendering_runtime.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/practice_exercises.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/practice_links.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/practice_plan.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/practice_queue.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/practice_reminders.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/practice_repeat_reminders.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/quality_checker.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/quarter_examples.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_report_month_reminders.py",
+        "tests/test_report_trials_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/relationship_practice.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/relationship_request_examples.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/reminder_recipient.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_personal_month_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/renderer.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_celestial_reports.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_pdf_rendering_runtime.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/report_renderer.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/report_review_reminders.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/report_theme.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/samples.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_practice_schedule_telegram.py",
+        "tests/test_report_trials_telegram.py",
+        "tests/test_sample_publication.py",
+        "tests/test_sample_rendering.py",
+        "tests/test_sky.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/saved_trials.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/snapshot.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/solar_goal_example.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/solar_goal_measurements.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_practice_reminders.py",
+        "tests/test_practice_review_telegram.py",
+        "tests/test_report_chart_export.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/solar_journal.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_telegram.py",
+        "tests/test_personal_report_month_reference.py",
+        "tests/test_practice_exercises_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/solar_note_content.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/solar_reminders.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/solar_review.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/solar_roadmap.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_report_chart_export.py",
+        "tests/test_report_engagement.py",
+        "tests/test_report_trials_telegram.py",
+        "tests/test_saved_report_trials.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/themes.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_stage7_staging_validation.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/transit_details.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_report_engagement.py",
+        "tests/test_report_month_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/trial.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_practice_reminders.py",
+        "tests/test_practice_review_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/trial_focus.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_practice_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/trial_pdf.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_practice_reminders.py",
+        "tests/test_practice_review_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/trial_reminders.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/vip_start.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_browser.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/web_trials.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_miniapp_checkout.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_report_engagement.py",
+        "tests/test_report_trials_telegram.py",
+        "tests/test_saved_report_trials.py",
+        "tests/test_saved_trial_reminders.py",
+        "tests/test_stage7_staging_validation.py",
+        "tests/test_web_shop.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/reports/year_followup_reminders.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/settings/__init__.py",
+      "category": "services/settings",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/settings/report_settings.py",
+      "category": "services/settings",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/telegram/__init__.py",
+      "category": "services/telegram",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/telegram/api_session.py",
+      "category": "services/telegram",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/telegram/delivery.py",
+      "category": "services/telegram",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/telegram/dry_run.py",
+      "category": "services/telegram",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_first_step_feedback.py",
+        "tests/test_mini_practice.py",
+        "tests/test_personal_month_telegram.py",
+        "tests/test_personal_report_month_reference.py",
+        "tests/test_practice_exercises_telegram.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_practice_review_telegram.py",
+        "tests/test_practice_schedule_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/telegram/report_actions.py",
+      "category": "services/telegram",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_celestial_reports.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_client_and_scenarios.py",
+        "tests/test_finance_measurements.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/services/telegram_delivery.py",
+      "category": "services/telegram_delivery",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_local_ephemeris.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/utils/__init__.py",
+      "category": "utils",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/utils/dates.py",
+      "category": "utils",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_personal_report_month_reference.py",
+        "tests/test_practice_queue_telegram.py",
+        "tests/test_practice_schedule_telegram.py",
+        "tests/test_report_engagement.py",
+        "tests/test_report_month_reminders.py",
+        "tests/test_report_practice_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/utils/files.py",
+      "category": "utils",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_audit_cost_minimization.py",
+        "tests/test_chunked_runner.py",
+        "tests/test_generated_document_contracts.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_numerology_reports.py",
+        "tests/test_personal_month_reminders.py",
+        "tests/test_personal_month_telegram.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/utils/money.py",
+      "category": "utils",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_miniapp_checkout.py",
+        "tests/test_stage3_admin.py",
+        "tests/test_stage7_7_branch_hardening.py",
+        "tests/test_stage7_7_legacy_wrappers_and_utils.py",
+        "tests/test_web_shop.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/utils/security.py",
+      "category": "utils",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_stage4_payments.py",
+        "tests/test_stage7_7_branch_hardening.py",
+        "tests/test_stage7_7_catalog_expansion.py",
+        "tests/test_stage7_7_legacy_wrappers_and_utils.py",
+        "tests/test_stage7_staging_validation.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/workers/__init__.py",
+      "category": "workers",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_aspect_notes.py",
+        "tests/test_aspect_review_reminders.py",
+        "tests/test_checkout_terms.py",
+        "tests/test_finance_measurements.py",
+        "tests/test_first_step_feedback.py",
+        "tests/test_house_review_reminders.py",
+        "tests/test_mini_practice.py",
+        "tests/test_miniapp_checkout.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/workers/celery_app.py",
+      "category": "workers",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_stage7_7_legacy_wrappers_and_utils.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
+      "module": "app/workers/tasks.py",
+      "category": "workers",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_finance_measurements.py",
+        "tests/test_miniapp_checkout.py",
+        "tests/test_pdf_rendering_runtime.py",
+        "tests/test_stage5_telegram_runtime.py",
+        "tests/test_stage7_11_router_performance.py",
+        "tests/test_stage7_7_branch_hardening.py",
+        "tests/test_stage7_7_legacy_wrappers_and_utils.py",
+        "tests/test_stage7_8_runtime_branch_coverage.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    }
+  ]
+}

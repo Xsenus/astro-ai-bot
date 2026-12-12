@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block page_title %}ASTRO AI Admin{% endblock %}</title>
+  <style>
+    :root { --primary:#593d99; --primary-dark:#342851; --bg:#f8f5f0; --card:#fff; --muted:#635b70; --line:#e5dcec; --danger:#B91C1C; --success:#047857; --warning:#B45309; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:var(--bg); color:#171326; }
+    a { color:inherit; text-decoration:none; }
+    .shell { display:flex; min-height:100vh; }
+    .sidebar { width:250px; flex-shrink:0; background:radial-gradient(100% 35% at 20% 0%,#3b3159,#171b30); color:white; padding:24px; position:sticky; top:0; height:100vh; overflow:auto; }
+    .brand { color:#fbd1b1; font-weight:800; font-size:23px; margin-bottom:10px; letter-spacing:.075em; }
+    .subbrand { font-size:12px; color:#DDD6FE; margin-bottom:24px; line-height:1.45; }
+    .nav a { display:block; padding:11px 12px; border-radius:13px; margin-bottom:5px; color:#F2EAFE; font-weight:650; }
+    .nav a:hover { background:rgba(255,255,255,.12); }
+    .nav a[aria-current] { background:#413754;color:#ffe9d7 }
+    .main { flex:1; padding:28px 34px 44px; overflow:auto; }
+    .top { display:flex; justify-content:space-between; gap:18px; align-items:flex-start; margin-bottom:18px; }
+    h1 { margin:0; font:normal 35px/1.1 Georgia,serif; letter-spacing:-.03em; }
+    h2 { margin-top:0; }
+    .muted { color:var(--muted); font-size:12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media (max-width:900px){ .shell{display:block}.sidebar{width:auto;height:auto;position:relative}.two{grid-template-columns:1fr}.main{padding:20px} }
+    .card { background:var(--card); border-radius:20px; padding:20px; box-shadow:0 10px 30px rgba(31,17,74,.08); border:1px solid rgba(124,58,237,.12); }
+    .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin-bottom:16px; }
+    .stat { font-size:34px; font-weight:900; color:var(--primary); line-height:1; }
+    .stat-label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+    table { width:100%; border-collapse:separate; border-spacing:0; background:white; border-radius:16px; overflow:hidden; box-shadow:0 8px 28px rgba(31,17,74,.06); }
+    th, td { padding:12px 14px; text-align:left; border-bottom:1px solid #EEE7FF; vertical-align:top; }
+    tr:last-child td { border-bottom:0; }
+    th { background:#F3E8FF; color:#34215E; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+    .badge { display:inline-block; padding:4px 9px; border-radius:999px; background:#EDE9FE; color:#5B21B6; font-size:12px; font-weight:800; }
+    .badge.success { background:#D1FAE5; color:#047857; }
+    .badge.danger { background:#FEE2E2; color:#B91C1C; }
+    .badge.warning { background:#FEF3C7; color:#B45309; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:12px; background:var(--primary); color:white; border:0; cursor:pointer; font-weight:800; line-height:1; }
+    .btn:hover { filter:brightness(.97); }
+    .btn.secondary { background:#EDE9FE; color:#5B21B6; }
+    .btn.danger { background:#DC2626; }
+    .btn.ghost { background:white; color:#4C1D95; border:1px solid #DDD6FE; }
+    .btn-small { padding:7px 10px; font-size:12px; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid #DDD6FE; border-radius:12px; margin:5px 0 14px; font:inherit; background:#fff; }
+    input[type="checkbox"] { width:auto; margin-right:8px; }
+    label { font-weight:750; font-size:13px; color:#37245E; }
+    .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:0 18px; }
+    .inline-form { display:inline; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .flash { border-radius:14px; padding:12px 14px; margin-bottom:12px; border:1px solid #DDD6FE; background:white; }
+    .flash.success { border-color:#A7F3D0; color:#047857; background:#ECFDF5; }
+    .flash.danger { border-color:#FCA5A5; color:#B91C1C; background:#FEF2F2; }
+    .flash.info { border-color:#BFDBFE; color:#1D4ED8; background:#EFF6FF; }
+    .pre { white-space:pre-wrap; background:#13082E; color:#F4F0FF; border-radius:14px; padding:14px; overflow:auto; max-height:420px; }
+    .section { margin-top:18px; }
+    .delivery-table { overflow-x:auto; }
+    .edition-card { display:flex; flex-direction:column; gap:9px; }
+    .edition-card h2,.edition-card p,.edition-card ul { margin:0; }
+    .edition-card ul { padding-left:20px; line-height:1.55; }
+    .edition-card .actions { margin-top:auto; padding-top:7px; }
+    .edition-top { display:flex; align-items:center; justify-content:space-between; font-size:23px; }
+    .payment-overview-heading { margin-bottom:12px; justify-content:space-between; }
+    .payment-overview-heading h2,.edition-card h3 { margin:0; }
+    .payment-method-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); }
+    @media (max-width:1200px) {
+      .payment-method-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); }
+    }
+    .payment-field,.payment-default { display:block; }
+    .payment-default { margin-bottom:10px; }
+    .payment-picker .btn { margin-bottom:14px; }
+    .payment-table { overflow-x:auto; }
+    .payment-table code { overflow-wrap:anywhere; }
+    .engagement-table { overflow-x:auto; border-radius:16px; }
+    .engagement-table table { min-width:660px; }
+    .engagement-numeric { font-variant-numeric:tabular-nums; }
+    .engagement-section { margin-top:24px; }
+    .engagement-periods summary { cursor:pointer; font-weight:650; }
+    .engagement-periods table { min-width:360px; }
+    .engagement-meter { display:flex; align-items:center; gap:8px; }
+    .engagement-meter meter { width:80px; }
+    .engagement-rate .muted { display:block; margin-top:3px; white-space:nowrap; }
+    #trial-engagement .trial-channel, #trial-engagement .trial-metric .muted { display:block; margin-top:3px; }
+    #trial-engagement .trial-channel { font-size:12px; font-weight:400; }
+    #weekly-engagement table { overflow:visible; }
+    #weekly-engagement th:first-child { position:sticky; left:0; z-index:1; border-right:1px solid var(--line); }
+    #weekly-engagement .engagement-meter meter { width:64px; max-width:40%; }
+    #weekly-engagement .engagement-meter strong { white-space:nowrap; }
+    #house-engagement table { min-width:320px; }
+    #monthly-step-engagement table { min-width:420px; }
+    .engagement-mobile-cards .step-mobile-label { display:none; }
+    @media(max-width:600px) {
+      #house-engagement table { min-width:0; table-layout:fixed; }
+      #house-engagement th, #house-engagement td { padding:8px 5px; font-size:12px; overflow-wrap:anywhere; }
+      #house-engagement th { text-transform:none; letter-spacing:0; }
+      #house-engagement meter { display:none; }
+      #house-engagement .engagement-rate .muted { white-space:normal; }
+      .engagement-mobile-cards table, .engagement-mobile-cards tbody { display:block; min-width:0; }
+      .engagement-mobile-cards thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+      .engagement-mobile-cards tbody tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .engagement-mobile-cards tbody th { grid-column:1/-1; text-transform:none; letter-spacing:0; }
+      .engagement-mobile-cards th, .engagement-mobile-cards td { padding:8px 10px; }
+      .engagement-mobile-cards .step-mobile-label { display:block; font-size:12px; color:var(--muted); }
+      .engagement-mobile-cards .engagement-rate .muted { display:inline; margin-left:4px; }
+      #trial-engagement tbody td:last-child { grid-column:1/-1; }
+    }
+    @media(max-width:600px) { .nav{display:grid;grid-template-columns:repeat(2,1fr)} .top{flex-wrap:wrap} .main,.sidebar{padding:16px} }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">✦ ASTRO AI</div>
+    <div class="subbrand">Управление ботами и отчётами</div>
+    <nav class="nav">
+      <a href="/admin">Сводка</a>
+      <a href="/admin/bots">Боты</a>
+      <a href="/admin/users">Пользователи</a>
+      <a href="/admin/orders">Заказы</a>
+      <a href="/admin/payments">Платежи</a>
+      <a href="/admin/delivery" {% if request.url.path == "/admin/delivery" %}aria-current="page"{% endif %}>Выдача PDF</a>
+      <a href="/admin/products">Продукты</a>
+      <a href="/admin/report-catalog" {% if request.url.path == "/admin/report-catalog" %}aria-current="page"{% endif %}>Программа отчётов</a>
+      <a href="/admin/report-engagement" {% if request.url.path == "/admin/report-engagement" %}aria-current="page"{% endif %}>Работа с отчётами</a>
+      <a href="/admin/payment-settings" {% if request.url.path.startswith("/admin/payment-settings") %}aria-current="page"{% endif %}>Настройки оплаты</a>
+      <a href="/admin/prompts">Промпты</a>
+      <a href="/admin/ai">AI</a>
+      <a href="/admin/report-settings">Оформление PDF</a>
+      <a href="/admin/reports">Отчёты</a>
+      <a href="/admin/logs">Логи</a>
+      <a href="/admin/settings">Сводка настроек</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div>
+        <h1>{% block title %}Админка{% endblock %}</h1>
+        <div class="muted">{{ admin_username or 'Гость' }} · Среда {{ settings.app_env }}</div>
+      </div>
+      <div class="actions">
+        <a class="btn ghost" href="/healthz">Состояние сервиса</a>
+        {% if admin_username %}
+        <form class="inline-form" method="post" action="/admin/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn secondary" type="submit">Выйти</button></form>
+        {% endif %}
+      </div>
+    </div>
+    {% for flash in flashes %}<div class="flash {{ flash.category }}">{{ flash.message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

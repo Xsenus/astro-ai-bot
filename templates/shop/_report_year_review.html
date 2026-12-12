@@ -1,0 +1,100 @@
+<details class="practice-result" id="report-year-review"{% if year_open or month.period == year.period %} open{% endif %}>
+  <summary>Итог года отчёта</summary>
+  <p>{{ year.label }} · {{ journal.review.recorded|length }} из 12 месячных итогов</p>
+  {% for source in year.sources %}
+  <article class="solar-review-note">
+    <h3>{{ source.label }}</h3>
+    <p class="practice-result-saved">{{ source.text }}</p>
+    {% if source.kind == "quarter" %}
+    <a class="secondary action" href="{{ journals_path }}?period={{ source.period }}&amp;quarter_review=1#report-month-blocks"
+       aria-label="К сверке за {{ source.label }}">К сверке</a>
+    {% else %}
+    <a class="secondary action" href="{{ journals_path }}?period={{ source.period }}#report-month-note"
+       aria-label="К записи за {{ source.label }}">К записи</a>
+    {% endif %}
+  </article>
+  {% endfor %}
+  {% if not year.sources %}<p class="muted">Здесь появятся сохранённые наблюдения и выводы из этого отчёта.</p>{% endif %}
+  {% if year_error %}<p class="status" role="alert">{{ year_error }}</p>{% endif %}
+  <form class="practice-result" method="post" action="{{ journals_path }}/{{ year.period }}" aria-label="Итог года отчёта">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="annual" value="1">
+    <input type="hidden" name="revision" value="{{ year_draft.revision if editing_year and not year_conflict else (saved.revision or '') }}">
+    {% if editing_year and year_conflict %}
+    {% if saved.summary %}<p class="practice-result-saved"><strong>Сохранённый вывод</strong><br>{{ saved.summary }}</p>{% endif %}
+    {% if saved.next_step %}<p class="practice-result-saved"><strong>Сохранённый шаг</strong><br>{{ saved.next_step }}</p>{% endif %}
+    <a class="secondary action" href="{{ journals_path }}?period={{ year.period }}&amp;year_review=1#report-year-review">Открыть сохранённую версию</a>
+    {% endif %}
+    <label for="year-review-summary">Вывод за год</label>
+    <p class="muted" id="year-review-question">{{ year.question }}</p>
+    <textarea name="summary" id="year-review-summary" rows="3" maxlength="{{ journal.entry_limit }}"
+              aria-describedby="year-review-question">{{ year_draft.summary if editing_year else (saved.summary or '') }}</textarea>
+    <label for="year-review-step">Следующий шаг</label>
+    <textarea name="next_step" id="year-review-step" rows="2" maxlength="{{ journal.entry_limit }}">{{ year_draft.next_step if editing_year else (saved.next_step or '') }}</textarea>
+    <div class="shop-actions">
+      <button class="primary action" type="submit">{{ 'Сохранить мой вариант' if editing_year and year_conflict else 'Сохранить итог года' }}</button>
+      {% if saved and not (editing_year and year_conflict) %}
+      <button class="secondary action" name="delete" value="1" type="submit">Очистить итог года</button>
+      {% endif %}
+    </div>
+  </form>
+  {% set followup = year.followup or {} %}
+  {% set followup_step = followup.step or saved.next_step %}
+  {% if followup_step or year_followup_error %}
+  <section class="practice-result" id="report-year-followup" aria-labelledby="report-year-followup-heading">
+    <h3 id="report-year-followup-heading">Сверка следующего шага</h3>
+    {% if followup_step %}<p class="practice-result-saved">{{ followup_step }}</p>{% endif %}
+    {% if year_followup_error %}<p class="status" role="alert">{{ year_followup_error }}</p>{% endif %}
+    {% if followup_step %}
+    {% if year_followup_conflict and followup %}<p class="practice-result-saved"><strong>Сохранённая дата · {{ followup.review_on|practice_day }}</strong>{% if followup.result %}<br>{{ followup.result }}{% endif %}</p>{% endif %}
+    <form class="practice-result" method="post" action="{{ journals_path }}/{{ year.period }}/followup#report-year-followup"
+          aria-label="Сверка следующего шага">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="revision" value="{{ followup.revision or '' }}">
+      <input type="hidden" name="source_revision" value="{{ saved.revision or '' }}">
+      <label for="year-followup-date">Дата сверки</label>
+      <input id="year-followup-date" type="date" name="review_on" required
+             value="{{ year_followup_draft.review_on if year_followup_draft is defined else (followup.review_on or '') }}">
+      <label for="year-followup-result">Что получилось</label>
+      <textarea id="year-followup-result" name="result" rows="3" maxlength="{{ journal.entry_limit }}">{{ year_followup_draft.result if year_followup_draft is defined else (followup.result or '') }}</textarea>
+      <div class="shop-actions">
+        <button type="submit" class="primary action">{{ 'Сохранить мой вариант' if year_followup_conflict else ('Сохранить сверку' if followup else 'Назначить сверку') }}</button>
+        {% if followup and not year_followup_conflict %}<button type="submit" name="remove" value="1" formnovalidate class="secondary action">Удалить сверку</button>{% endif %}
+      </div>
+    </form>
+    {% if year.followup_review %}
+    <a class="secondary action" href="{{ journals_path }}.ics?year_followup=1">Скачать событие (.ics)</a>
+    {% endif %}
+    {% endif %}
+  </section>
+  {% endif %}
+  {% if year.history %}
+  <details class="practice-result" id="report-year-history">
+    <summary>История итогов</summary>
+    {% for group in year.history %}
+    <details class="practice-result" data-year-history-period="{{ group.period }}">
+      <summary>{{ group.label }} · {{ group.months | length }} из 3 итогов{% if group.has_review %} · Есть запись сверки{% endif %}</summary>
+      {% for period in group.months %}
+      {% set item = journal.periods | selectattr('period', 'equalto', period) | first %}
+      <article class="solar-review-note">
+        <h3>{{ item.label }}</h3>
+        <p class="practice-result-saved">{{ item.entry.text }}</p>
+        <a class="secondary action" href="{{ journals_path }}?period={{ period }}#report-month-note"
+           aria-label="К записи за {{ item.label }}">К записи</a>
+      </article>
+      {% endfor %}
+      {% if group.has_review %}
+      {% set block = journal.review.blocks | selectattr('periods.0', 'equalto', group.period) | first %}
+      <article class="solar-review-note">
+        <h3>Сверка · {{ group.label }}</h3>
+        {% if block.entry.summary %}<p class="practice-result-saved"><strong>Вывод</strong><br>{{ block.entry.summary }}</p>{% endif %}
+        {% if block.entry.next_step %}<p class="practice-result-saved"><strong>Следующий шаг</strong><br>{{ block.entry.next_step }}</p>{% endif %}
+        <a class="secondary action" href="{{ journals_path }}?period={{ group.period }}&amp;quarter_review=1#report-month-blocks"
+           aria-label="К сверке за {{ group.label }}">К сверке</a>
+      </article>
+      {% endif %}
+    </details>
+    {% endfor %}
+  </details>
+  {% endif %}
+</details>

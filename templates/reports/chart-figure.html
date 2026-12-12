@@ -1,0 +1,140 @@
+<section class="report-section chart-section" aria-labelledby="chart-{{ figure.key }}-title">
+  {{ chapter_heading(figure.title, "chart-" ~ figure.key ~ "-title") }}
+  {% if figure.details %}<p class="chart-details">{{ figure.details }}</p>{% endif %}
+  <figure class="chart-content{% if figure.wheel %} with-wheel{% endif %}">
+    {% if figure.wheel %}
+    <svg class="chart-wheel" viewBox="0 0 420 420" role="img" aria-labelledby="chart-{{ figure.key }}-svg-title">
+      <title id="chart-{{ figure.key }}-svg-title">{{ figure.title }} на круге тропического зодиака</title>
+      <rect width="420" height="420" rx="22" fill="#141c36"/>
+      <circle cx="210" cy="210" r="195" fill="#222b4c" stroke="#68729b"/>
+      <circle cx="210" cy="210" r="169" fill="#151e3a" stroke="#68729b"/>
+      <circle cx="210" cy="210" r="158" fill="none" stroke="#596583" stroke-dasharray="1 3"/>
+      <circle cx="210" cy="210" r="104" fill="#192641" stroke="#414f71"/>
+      <circle cx="210" cy="210" r="72" fill="none" stroke="#414f71" stroke-dasharray="2 5"/>
+      <circle cx="210" cy="210" r="3" fill="#8b9ac5"/>
+      {% for sector in figure.wheel.sectors %}
+      <g>
+        <title>{{ sector.name }}</title>
+        <line x1="{{ sector.from[0] }}" y1="{{ sector.from[1] }}" x2="{{ sector.to[0] }}" y2="{{ sector.to[1] }}" stroke="#68729b"/>
+        <text x="{{ sector.label_point[0] }}" y="{{ sector.label_point[1] }}" class="chart-sign">{{ sector.label }}</text>
+      </g>
+      {% endfor %}
+      {% for aspect in figure.wheel.aspects %}
+      <line class="chart-aspect {{ aspect.style }}" x1="{{ aspect.from[0] }}" y1="{{ aspect.from[1] }}" x2="{{ aspect.to[0] }}" y2="{{ aspect.to[1] }}">
+        <title>{{ aspect.name }}</title>
+      </line>
+      {% endfor %}
+      {% for row in figure.rows %}
+      {% set mark = figure.wheel.leaders[row.name] %}
+      <g class="chart-point{% if row.number == 'AC' %} ascendant{% endif %}" data-point="{{ row.name }}">
+        <title>{{ row.name }} · {{ row.sign }} · {{ row.longitude }}</title>
+        <line x1="{{ mark.point[0] }}" y1="{{ mark.point[1] }}" x2="{{ mark.label[0] }}" y2="{{ mark.label[1] }}"/>
+        <circle cx="{{ mark.point[0] }}" cy="{{ mark.point[1] }}" r="3.3" class="chart-exact-mark"/>
+        <circle cx="{{ mark.label[0] }}" cy="{{ mark.label[1] }}" r="11.5" class="chart-point-badge"/>
+        <text x="{{ mark.label[0] }}" y="{{ mark.label[1] }}">{{ row.number }}</text>
+      </g>
+      {% endfor %}
+    </svg>
+    {% endif %}
+    <table class="chart-legend" aria-label="Рассчитанные положения">
+      <thead>
+        <tr>
+          {% if figure.wheel %}<th scope="col">№</th>{% endif %}
+          <th scope="col">Точка</th>
+          <th scope="col">Знак</th>
+          {% if figure.wheel %}<th scope="col">Долгота</th>{% endif %}
+          {% if figure.has_houses %}<th scope="col">Дом</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in figure.rows %}
+        <tr>
+          {% if figure.wheel %}<td class="chart-row-number">{{ row.number }}</td>{% endif %}
+          <th scope="row">{{ row.name }}</th>
+          <td>{{ row.sign }}</td>
+          {% if figure.wheel %}<td class="chart-number">{{ row.longitude }}</td>{% endif %}
+          {% if figure.has_houses %}<td class="chart-number">{{ row.house or '—' }}</td>{% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <figcaption class="chart-caption">
+      {% if figure.wheel %}
+      <span>Круг тропического зодиака. Точки отмечают долготы, номера отсылают к таблице.{% if figure.has_houses %} Дома целых знаков.{% endif %}</span>
+      {% if figure.wheel.aspects %}
+      <span>На круге до восьми аспектов с наименьшим отклонением от точного угла.</span>
+      <span class="chart-aspect-key">
+        <span class="aligned">Соединение</span>
+        <span class="flowing">Секстиль и трин</span>
+        <span class="tense">Квадрат и оппозиция</span>
+      </span>
+      {% endif %}
+      {% else %}
+      <span>Знаки, которые сохранялись на протяжении местной даты рождения.</span>
+      {% endif %}
+      <span>Расчёт · {{ figure.source }}</span>
+      {% if figure.birth_sky_link %}<a class="solar-review-link" href="{{ figure.birth_sky_link }}">Небо в минуту рождения</a>{% endif %}
+    </figcaption>
+  </figure>
+  {% if figure.houses %}
+  <div class="chart-house-guide">
+    <h3>12 домов карты</h3>
+    <ol class="chart-houses">
+      {% for house in figure.houses %}
+      <li><strong>{{ house.number }} · {{ house.theme }}</strong><span>{{ house.sign }}</span></li>
+      {% endfor %}
+    </ol>
+    {% set sun = figure.rows|selectattr("name", "equalto", "Солнце")|first %}
+    {% if sun and sun.house %}
+    <p class="chart-house-question"><strong>Проба по карте · Солнце, дом {{ sun.house }}</strong> {{ figure.houses[sun.house - 1].question }}</p>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% if figure.key == "solar" and (solar_evidence or solar_sky_link) %}
+  <aside class="solar-calculation-note" aria-labelledby="chart-solar-method">
+    <h3 id="chart-solar-method">Как рассчитана тема года</h3>
+    {% if solar_evidence %}
+    <dl class="calculation-facts">
+      {% for label, value in solar_evidence %}
+      <dt>{{ label }}</dt><dd>{{ value }}</dd>
+      {% endfor %}
+    </dl>
+    {% endif %}
+    {% if solar_sky_link %}<a class="solar-review-link" href="{{ solar_sky_link }}">Небо в минуту соляра</a>{% endif %}
+  </aside>
+  {% endif %}
+  {% if figure.time_comparison %}
+  {% set sensitivity = figure.time_comparison %}
+  <aside class="chart-time-check" aria-labelledby="chart-{{ figure.key }}-time">
+    <h3 id="chart-{{ figure.key }}-time">Что меняют 15 минут</h3>
+    <table aria-label="Сравнение карты по времени рождения">
+      <thead>
+        <tr>
+          <th scope="col">Положение</th>
+          {% for column in sensitivity.columns %}
+          <th scope="col">{{ column.label }}<span>{{ column.clock }}{% if not sensitivity.common_offset %} · {{ column.utc_offset }}{% endif %}</span></th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Асцендент</th>
+          {% for column in sensitivity.columns %}
+          <td>{% if column.ascendant %}{{ column.ascendant.sign }} · {{ column.ascendant.angle }}{% else %}—{% endif %}</td>
+          {% endfor %}
+        </tr>
+        <tr>
+          <th scope="row">Луна</th>
+          {% for column in sensitivity.columns %}
+          <td>{{ column.moon.sign }} · {{ column.moon.angle }}{% if column.moon.house %}<span>Дом {{ column.moon.house }}</span>{% endif %}</td>
+          {% endfor %}
+        </tr>
+      </tbody>
+    </table>
+    {% if sensitivity.signs %}<p><strong>Смена знака</strong> · {{ sensitivity.signs }}</p>{% endif %}
+    {% if sensitivity.changed_houses %}<p><strong>Точек со сменой дома</strong> · {{ sensitivity.changed_houses }}</p>{% endif %}
+    {% if not sensitivity.signs and not sensitivity.changed_houses %}<p>В доступных знаках и домах три снимка совпали.</p>{% endif %}
+    <p class="chart-time-note">Сравнены три отдельных момента{% if sensitivity.common_offset %} · местное время {{ sensitivity.common_offset }}{% endif %}. Долготы по шкале 0–360°.</p>
+  </aside>
+  {% endif %}
+</section>

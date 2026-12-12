@@ -1,0 +1,34 @@
+{% set example = solar_months.goal_example %}
+<section class="report-section solar-goal-example" aria-labelledby="solar-goal-example-title">
+  {{ chapter_heading(example.heading, "solar-goal-example-title") }}
+  <p class="lead">{{ example.intro }}</p>
+  <aside class="solar-goal-case">
+    <h3>{{ example.title }}</h3>
+    <p>Тема соляра · {{ example.focus }}</p>
+  </aside>
+  <div class="solar-goal-stages">
+    {% for stage in example.stages %}
+    <article class="solar-goal-stage">
+      <h3>{{ stage.label }}</h3>
+      <p class="solar-goal-stamp">Период {{ stage.period }}<br>
+        {% set link = practice_link.journal_period_url(stage.period) if practice_link else none %}
+        {% if link %}<a class="solar-review-link" href="{{ link }}">{% endif %}
+        <time datetime="{{ stage.date }}">{{ stage.date | date_ru }}</time>
+        {% if link %}</a>{% endif %}
+      </p>
+      <p class="solar-goal-stage-text">{{ stage.text }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  <aside class="solar-goal-your-turn">
+    <h3>Моя цель</h3>
+    <p>Что хочу изменить<span aria-hidden="true"></span></p>
+    <p>Как замечу результат<span aria-hidden="true"></span></p>
+    <p>Когда сверю результат<span aria-hidden="true"></span></p>
+  </aside>
+  {% set first_link = practice_link.journal_period_url(1) if practice_link else none %}
+  <p class="solar-goal-link">
+    {% if first_link %}<a class="plan-return-button" href="{{ first_link }}">Открыть свою первую сверку</a>
+    {% else %}<a class="plan-return-button" href="#solar-roadmap-title">К годовому плану действий</a>{% endif %}
+  </p>
+</section>

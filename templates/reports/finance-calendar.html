@@ -1,0 +1,38 @@
+<section class="report-section finance-calendar">
+  {{ chapter_heading("Финансовый календарь на 30 дней", "finance-calendar-title") }}
+  <p class="lead">{{ finance_calendar.start_date | date_ru }} &ndash; {{ finance_calendar.end_date | date_ru }} · {{ finance_calendar.timezone }}</p>
+  {% if finance_calendar.events %}
+    <p>Выберите одну дату для проверки своей гипотезы. В карточке указаны рассчитанный аспект и вопрос, на который можно ответить по фактам.</p>
+    <div class="finance-calendar-grid">
+      {% for event in finance_calendar.events %}
+        <article class="finance-calendar-card" id="finance-calendar-{{ event.local_date }}">
+          {% set event_link = practice_link.finance_event_url(event.local_date) if practice_link else none %}
+          <time datetime="{{ event.local_date }}">{% if event_link %}<a href="{{ event_link }}">{{ event.local_date | date_ru }}</a>{% else %}{{ event.local_date | date_ru }}{% endif %}</time>
+          <h3>{{ event.topic }}</h3>
+          <p class="finance-aspect">{{ event.transit }} / {{ event.natal }} в карте рождения · {{ event.aspect }} {{ event.degrees }}°</p>
+          {% set moment = event | transit_details(birth_at=finance_birth_at) %}
+          {% if moment %}
+          {% set comparison = sky_comparison_link(moment.comparison_query) if moment.comparison_query else none %}
+          {% set link = comparison or sky_event_link(moment.local_time) %}
+          <p class="finance-aspect">Время аспекта · {{ moment.clock }}{% if link %} · <a class="sky-transit-link" href="{{ link }}">{% if comparison %}Сверить угол{% else %}Небо в этот момент{% endif %}</a>{% endif %}</p>
+          {% if moment.longitude_note %}<p class="finance-aspect">{{ moment.longitude_note }}</p>{% endif %}
+          {% endif %}
+          {% if event.repeat_of %}
+          <p class="finance-aspect"><a href="#finance-calendar-{{ event.repeat_of }}">Предыдущая сверка · {{ event.repeat_of|date_ru }}</a></p>
+          {% endif %}
+          <p>{{ event.question }}</p>
+          {% if event.measure %}<p class="finance-measure">{{ event.measure }}</p>{% endif %}
+        </article>
+      {% endfor %}
+    </div>
+    <p class="finance-calendar-note">Даты показывают угловые положения планет. Для решений используйте собственные цифры, условия и сроки.</p>
+    {% if practice_link and practice_link.finance_dates_url %}
+    <div class="plan-return">
+      <a class="plan-return-button" href="{{ practice_link.finance_dates_url }}">Открыть даты в личном плане</a>
+      <p class="plan-calendar">В личном плане можно записать наблюдение и скачать даты в календарь.</p>
+    </div>
+    {% endif %}
+  {% else %}
+    <p>На этот период можно использовать план наблюдений и чеклист ниже.</p>
+  {% endif %}
+</section>

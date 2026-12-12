@@ -1,0 +1,38 @@
+{% set paired = number_year[0].paired %}
+<section class="report-section number-year{% if paired %} number-year-paired{% endif %}" aria-labelledby="report-number-year">
+  {{ chapter_heading("Личные месяцы для двоих" if paired else "Личные месяцы на год", "report-number-year") }}
+  <div class="number-year-intro">
+    <p>{{ number_year[0].label|capitalize }} - {{ number_year[-1].label|capitalize }}</p>
+    {% if paired %}
+    <p>Нажмите на месяц, чтобы открыть вопросы для двоих в этом PDF. Дата сверки указана в каждой карточке.</p>
+    {% else %}
+    <p>Нажмите на месяц, чтобы открыть упражнение и вопрос для сверки внутри PDF.</p>
+    {% endif %}
+  </div>
+  <div class="number-year-grid">
+  {% for month in number_year %}
+    <article class="number-year-month" data-number-period="{{ month.period }}">
+      <h3>
+        {% if not paired %}<span class="number-year-badge">{{ month.number }}</span>{% endif %}
+        <time datetime="{{ month.period }}">
+          <a href="#report-{{ 'pair' if paired else 'personal' }}-month-{{ month.period }}">{{ month.label|capitalize }}</a>
+        </time>
+      </h3>
+      {% if paired %}
+      <dl class="number-year-partners">
+        {% for person in month.people %}
+        <div><dt>{{ pair_month_labels[loop.index0] }}</dt><dd><strong>{{ person.number }}</strong> · {{ person.theme }}</dd></div>
+        {% endfor %}
+      </dl>
+      {% else %}
+      <p class="number-year-theme">{{ month.title }}</p>
+      <p class="number-year-action">{{ month.action }}</p>
+      {% endif %}
+      <p class="number-year-review">Сверка {{ month.review_on.strftime("%d.%m") }}</p>
+    </article>
+  {% endfor %}
+  </div>
+  {% if practice_link and practice_link.report_months_url %}
+  <p class="number-year-return"><a href="{{ practice_link.report_months_url }}">Открыть дневник года</a></p>
+  {% endif %}
+</section>

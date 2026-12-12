@@ -1,0 +1,8 @@
+{% extends "layout.html" %}
+{% block title %}Пользователи{% endblock %}
+{% block content %}
+<form method="get" class="card toolbar"><div><label>Bot</label><select name="bot_id"><option value="0">Все</option>{% for bot in bots %}<option value="{{ bot.id }}" {% if bot_id==bot.id %}selected{% endif %}>{{ bot.name }}</option>{% endfor %}</select></div><div><label>Поиск</label><input name="q" value="{{ q or '' }}" placeholder="telegram_id, username, first_name"></div><button class="btn">Применить</button></form>
+<table class="section"><tr><th>ID</th><th>Bot</th><th>Telegram ID</th><th>Username</th><th>Имя</th><th>Создан</th><th></th></tr>
+{% for user in users %}{% set bot = bot_map.get(user.bot_id) %}<tr><td>{{ user.id }}</td><td>{{ bot.name if bot else user.bot_id }}<br><span class="muted">#{{ user.bot_id }}</span></td><td>{{ user.telegram_id }}</td><td>{{ user.username or '—' }}</td><td>{{ user.first_name or '' }} {{ user.last_name or '' }}</td><td>{{ user.created_at }}</td><td><a class="btn btn-small" href="/admin/users/{{ user.id }}">card</a></td></tr>{% else %}<tr><td colspan="7">Пользователей нет.</td></tr>{% endfor %}
+</table>
+{% endblock %}

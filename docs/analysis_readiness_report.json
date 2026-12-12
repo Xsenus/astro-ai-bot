@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "passed": true,
+  "catalog_messages": 74051,
+  "catalog_intents": 74000,
+  "catalog_patterns": 150876,
+  "scenario_count": 190512,
+  "offline_cases_checked": 8,
+  "offline_cases_passed": 8,
+  "ai_runtime_enabled": false,
+  "openai_required_for_core_flows": false,
+  "findings": [],
+  "case_results": [
+    {
+      "name": "payment_pending",
+      "passed": true,
+      "intent": "payment_pending",
+      "source": "local_knowledge_base",
+      "ai_used": false,
+      "response_key": "faq_payment_pending",
+      "openai_required": false,
+      "quality_status": "passed",
+      "ui_actions": [
+        "open_my_orders",
+        "contact_support",
+        "open_my_reports",
+        "resend_report",
+        "open_payment_detail"
+      ]
+    },
+    {
+      "name": "payment_duplicate",
+      "passed": true,
+      "intent": "payment_duplicate",
+      "source": "local_response_catalog",
+      "ai_used": false,
+      "response_key": "faq_payment_duplicate",
+      "openai_required": false,
+      "quality_status": "passed",
+      "ui_actions": [
+        "open_my_orders",
+        "contact_support",
+        "open_my_reports",
+        "resend_report",
+        "open_payment_detail"
+      ]
+    },
+    {
+      "name": "report_resend",
+      "passed": true,
+      "intent": "stage710_report_resend_direct",
+      "source": "local_response_catalog",
+      "ai_used": false,
+      "response_key": "faq_report_resend",
+      "openai_required": false,
+      "quality_status": "passed",
+      "ui_actions": [
+        "open_my_reports",
+        "resend_report",
+        "open_report_detail"
+      ]
+    },
+    {
+      "name": "privacy_delete",
+      "passed": true,
+      "intent": "stage710_privacy_delete_direct",
+      "source": "local_response_catalog",
+      "ai_used": false,
+      "response_key": "faq_delete_data",
+      "openai_required": false,
+      "quality_status": "passed",
+      "ui_actions": [
+        "show_privacy",
+        "contact_support"
+      ]
+    },
+    {
+      "name": "ai_cost",
+      "passed": true,
+      "intent": "cache",
+      "source": "local_knowledge_base",
+      "ai_used": false,
+      "response_key": "faq_cache",
+      "openai_required": false,
+      "quality_status": "passed",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "name": "astro_ascendant",
+      "passed": true,
+      "intent": "astrology_ascendant",
+      "source": "local_knowledge_base",
+      "ai_used": false,
+      "response_key": "faq_astrology_ascendant",
+      "openai_required": false,
+      "quality_status": "passed",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "name": "docker_health",
+      "passed": true,
+      "intent": "ops_docker_build",
+      "source": "local_knowledge_base",
+      "ai_used": false,
+      "response_key": "ops_docker_build",
+      "openai_required": false,
+      "quality_status": "passed",
+      "ui_actions": [
+        "show_main_menu"
+      ]
+    },
+    {
+      "name": "unknown_safe",
+      "passed": true,
+      "intent": "unknown",
+      "source": "local_unknown_fallback",
+      "ai_used": false,
+      "response_key": "unknown_command",
+      "openai_required": false,
+      "quality_status": "passed",
+      "ui_actions": [
+        "open_my_reports",
+        "resend_report",
+        "show_main_menu"
+      ]
+    }
+  ]
+}

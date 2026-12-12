@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block title %}AI provider{% endblock %}
+{% block content %}
+<div class="grid">
+  <div class="card"><div class="stat-label">Provider</div><div class="stat">{{ provider }}</div><p class="muted">Live AI calls: <span class="badge {% if live_allowed %}warning{% else %}success{% endif %}">{{ 'allowed' if live_allowed else 'disabled' }}</span></p></div>
+  <div class="card"><div class="stat-label">Model</div><div class="stat" style="font-size:24px">{{ model }}</div><p class="muted">Timeout: {{ timeout }}s · Temperature: {{ temperature }}</p></div>
+  <div class="card"><div class="stat-label">Tokens</div><div class="stat" style="font-size:24px">{{ max_input_tokens }} / {{ max_output_tokens }}</div><p class="muted">input / output limits</p></div>
+  <div class="card"><div class="stat-label">Cost tracking</div><div class="stat" style="font-size:24px">{{ 'on' if cost_tracking else 'off' }}</div><p class="muted">cost is an MVP estimate</p></div>
+</div>
+<div class="card section">
+  <h2>Safe test generation</h2>
+  <p class="muted">Кнопка использует текущий provider. Если OpenAI выбран, но ALLOW_LIVE_AI_CALLS=false, будет deterministic simulation без внешнего API.</p>
+  <form method="post" action="/admin/ai/test"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn">Generate test report</button></form>
+</div>
+{% if result %}<h2 class="section">Result</h2><div class="pre">{{ result }}</div>{% endif %}
+{% endblock %}

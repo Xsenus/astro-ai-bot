@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "stage": "7.16",
+  "python_files": 515,
+  "docs_markdown_files": 58,
+  "required_docs_missing": [],
+  "tests": {
+    "test_files": 95,
+    "test_functions": 690
+  },
+  "response_catalog": {
+    "messages": 74051,
+    "intents": 74000,
+    "patterns": 150876
+  },
+  "answer_scenario_matrix": {
+    "scenarios": 190512
+  },
+  "ai_mode_matrix": {
+    "cases": 8,
+    "passed": true
+  },
+  "analysis_readiness": {
+    "passed": true,
+    "openai_required_for_core_flows": false
+  },
+  "answer_quality": {
+    "passed": true,
+    "issues": 0
+  },
+  "answer_trace_examples": {
+    "examples": 5,
+    "all_ai_free": true
+  },
+  "status": {
+    "local_quality_artifacts_present": true,
+    "docker_validation_passed": false,
+    "staging_ready": false,
+    "production_ready": false
+  },
+  "docs_files": [
+    "AI_COST_MINIMIZATION.md",
+    "AI_DECISION_ENGINE.md",
+    "AI_MODE_ANALYSIS_MATRIX.md",
+    "AI_OPERATING_RUNBOOK.md",
+    "AI_REDACTION_POLICY.md",
+    "AI_TOGGLE_COMPARISON.md",
+    "ANALYSIS_CONTRACT_SUITE.md",
+    "ANALYSIS_EVALUATION_SUITE.md",
+    "ANALYSIS_READINESS_REPORT.md",
+    "ANALYSIS_TRACE_EXAMPLES.md",
+    "ANSWER_GOLDEN_MATRIX.md",
+    "ANSWER_ORCHESTRATION_AND_SCENARIOS.md",
+    "ANSWER_QUALITY_AND_SAFETY.md",
+    "ANSWER_QUALITY_AUDIT.md",
+    "ANSWER_SCENARIO_MATRIX.md",
+    "ANSWER_TRACE_EXAMPLES.md",
+    "API_REFERENCE.md",
+    "AUDIT_AND_FIXES.md",
+    "BACKUP_RESTORE.md",
+    "CODE_COMMENTS_AND_COVERAGE.md",
+    "CODE_REFERENCE.md",
+    "COMPOSITE_ANALYSIS_ENGINE.md",
+    "DOCUMENTATION_AUDIT.md",
+    "DOCUMENTATION_COMPLETENESS_AUDIT.md",
+    "DOCUMENTATION_INDEX.md",
+    "DOMAIN_ANALYSIS_ENGINE.md",
+    "DYNAMIC_ANSWER_BUILDER.md",
+    "FINAL_QA_AND_PERFECTION_PLAN.md",
+    "INCIDENT_ANALYSIS_PLAYBOOK.md",
+    "LOCAL_KNOWLEDGE_BASE_SEARCH.md",
+    "LOCAL_RESPONSE_DATABASE_EXPANSION.md",
+    "OFFLINE_ONLINE_ANALYSIS_ENGINE.md",
+    "PRIVACY_AND_TERMS_NOTES.md",
+    "PRODUCTION_READINESS_CHECKLIST.md",
+    "PROJECT_QA_MANIFEST.md",
+    "RESPONSE_CATALOG.md",
+    "RESPONSE_CATALOG_AUDIT.md",
+    "RESPONSE_DATABASE_COMPLETENESS.md",
+    "ROLLBACK.md",
+    "SECURITY_NOTES.md",
+    "SERVER_VALIDATION.md",
+    "STAGE2_2_VALIDATION_CHECKLIST.md",
+    "STAGE5_TELEGRAM_RUNTIME_CHECKLIST.md",
+    "STAGE7_10_VALIDATION_REPORT.md",
+    "STAGE7_11_VALIDATION_REPORT.md",
+    "STAGE7_12_VALIDATION_REPORT.md",
+    "STAGE7_13_VALIDATION_REPORT.md",
+    "STAGE7_14_VALIDATION_REPORT.md",
+    "STAGE7_15_VALIDATION_REPORT.md",
+    "STAGE7_16_VALIDATION_REPORT.md",
+    "STAGE7_6_VALIDATION_REPORT.md",
+    "STAGE7_7_VALIDATION_REPORT.md",
+    "STAGE7_8_VALIDATION_REPORT.md",
+    "STAGING_DEPLOYMENT.md",
+    "SYSTEM_QUALITY_MANIFEST.md",
+    "TESTING_AND_QUALITY_GATES.md",
+    "TEST_COVERAGE_MATRIX.md",
+    "report-product-spec.md"
+  ],
+  "passed": true
+}

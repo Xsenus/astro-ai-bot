@@ -1,0 +1,66 @@
+"""Проверка старта Mini App и перехода к анкете в мобильном Chromium без доступа в Сеть."""
+
+from urllib.parse import urlsplit
+
+import httpx
+from playwright.async_api import async_playwright
+
+from app.database import get_session
+from app.main import create_app
+
+
+async def test_catalog_and_profile_in_mobile_chromium(session, seeded_bot):
+    """Загружает HTML, стили, сборку JS и настоящий каталог исключительно через локальный ASGI."""
+    app = create_app()
+
+    async def local_session():
+        """Использует уже заполненную тестовую базу."""
+        yield session
+
+    app.dependency_overrides[get_session] = local_session
+    origin = "https://miniapp.test"
+    assets = []
+    errors = []
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=origin) as client:
+
+        async def local_only(route):
+            """Передаёт запросы в ASGI и имитирует просмотр витрины вне Telegram."""
+            url = route.request.url
+            if url == "https://telegram.org/js/telegram-web-app.js":
+                await route.fulfill(content_type="application/javascript", body="")
+                return
+            if not url.startswith(origin + "/") or route.request.method != "GET":
+                errors.append("Неожиданный запрос")
+                await route.abort()
+                return
+            reply = await client.get(url)
+            assets.append(urlsplit(url).path)
+            if reply.status_code != 200:
+                errors.append((urlsplit(url).path, reply.status_code))
+            await route.fulfill(
+                status=reply.status_code, headers=dict(reply.headers), body=reply.content
+            )
+
+        async with async_playwright() as playwright:
+            browser = await playwright.chromium.launch()
+            try:
+                page = await browser.new_page(viewport={"width": 390, "height": 844})
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                await page.route("**/*", local_only)
+                await page.goto(f"{origin}/miniapp/{seeded_bot.id}")
+                cards = page.locator("#products h3")
+                await cards.filter(has_text="Финансы").first.wait_for(state="visible")
+                assert {"Финансы", "Отношения", "Соляр на год"} <= set(
+                    await cards.all_text_contents()
+                )
+                await page.locator('#catalog .hero a[href="#profile"]').click()
+                await page.locator("#profile").wait_for(state="visible")
+                assert await page.locator("#catalog").is_hidden()
+                await page.locator('nav a[href="#catalog"]').click()
+                await page.locator("#catalog").wait_for(state="visible")
+                assert await page.locator("#profile").is_hidden()
+            finally:
+                await browser.close()
+    assert not errors
+    assert assets.count("/miniapp/assets/miniapp.js") == 1
+    assert f"/miniapp/{seeded_bot.id}/catalog" in assets

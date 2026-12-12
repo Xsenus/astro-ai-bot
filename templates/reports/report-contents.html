@@ -1,0 +1,8 @@
+<nav class="report-contents" aria-labelledby="report-contents">
+  <h3 id="report-contents">Содержание</h3>
+  <ul>
+    {% for label, anchor in chapters %}
+    <li><a href="#{{ anchor }}">{{ label }}<span aria-hidden="true">›</span></a></li>
+    {% endfor %}
+  </ul>
+</nav>

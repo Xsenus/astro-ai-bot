@@ -1,0 +1,25 @@
+<section class="report-section pair-perspectives" aria-labelledby="pair-perspectives-title">
+  {{ chapter_heading("Два взгляда на одну ситуацию", "pair-perspectives-title") }}
+  <p>Выберите одну тему. Пусть каждый ответит на свой вопрос, а затем попробуйте общий шаг.</p>
+  {% set names = [profile.name or "Первая карта", profile.partner_name or "Вторая карта"] %}
+  {% for topic in comparison.perspectives %}
+  <article class="pair-perspective">
+    <h3>{{ topic.title }}</h3>
+    <div class="pair-perspective-people">
+      {% for person in topic.people %}
+      <div>
+        <p class="pair-perspective-name">{{ names[loop.index0] }}</p>
+        <p class="pair-basis">{{ person.basis or "Вопрос по вашему опыту" }}</p>
+        <p>{{ person.question }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="pair-perspective-trial"><strong>Попробуйте вместе</strong> {{ topic.trial }}</p>
+  </article>
+  {% endfor %}
+  {% if practice_link and practice_link.conversation_url %}
+  <div class="plan-return">
+    <a class="plan-return-button" href="{{ practice_link.conversation_url }}">Обсудить и записать в личном плане</a>
+  </div>
+  {% endif %}
+</section>

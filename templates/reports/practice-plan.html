@@ -1,0 +1,31 @@
+{{ chapter_heading("План на четыре недели", "report-practice-plan") }}
+<p class="plan-intro">{{ "Выберите удобный день для начала." if comparison else "Начни в удобный день." }} Результат каждой недели можно сохранить в плане отчёта.</p>
+<div class="practice-plan">
+  {% for step in practice_plan %}
+  <article class="plan-step">
+    <div class="plan-label">
+      <p class="plan-week">Неделя {{ loop.index }}</p>
+      {% if practice_link and practice_link.result_url(loop.index) %}
+        <a class="plan-week-link" href="{{ practice_link.result_url(loop.index) }}" aria-label="К записи недели {{ loop.index }}">К записи</a>
+      {% endif %}
+    </div>
+    <div class="plan-step-body">
+      <h3 id="report-practice-week-{{ loop.index }}">{{ step.title }}</h3>
+      {% if step.basis %}<p class="plan-basis">{{ step.basis }}</p>{% endif %}
+      <p>{{ step.action }}</p>
+      <p class="plan-result"><strong>Что записать</strong> {{ step.result }}</p>
+      <div class="plan-notes" aria-hidden="true"></div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% if practice_link and practice_link.url %}
+<div class="plan-return">
+  <a href="{{ practice_link.url }}" class="plan-return-button">Открыть мой план</a>
+  <p class="plan-calendar">{{ "Откройте в браузере, где оформляли заказ." if practice_link.web else "Откройте в Telegram с аккаунта, на который получили отчёт." }}</p>
+</div>
+{% elif practice_link and practice_link.web %}
+<p class="plan-calendar">В браузере покупки откройте «Мои заказы», выберите отчёт и перейдите к практике.</p>
+{% else %}
+<p class="plan-calendar">В Mini App откройте план отчёта в «Моих PDF». После выбора даты начала можно скачать даты сверки.</p>
+{% endif %}

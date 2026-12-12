@@ -1,0 +1,1697 @@
+{
+  "schema_version": 1,
+  "stage": "7.15",
+  "route_count": 236,
+  "files_scanned": [
+    "app/api/routes/__init__.py",
+    "app/api/routes/admin.py",
+    "app/api/routes/bots.py",
+    "app/api/routes/dev.py",
+    "app/api/routes/health.py",
+    "app/api/routes/miniapp.py",
+    "app/api/routes/miniapp_account.py",
+    "app/api/routes/miniapp_base.py",
+    "app/api/routes/miniapp_catalog.py",
+    "app/api/routes/miniapp_checkout.py",
+    "app/api/routes/miniapp_forms.py",
+    "app/api/routes/miniapp_journal.py",
+    "app/api/routes/miniapp_practice.py",
+    "app/api/routes/miniapp_reading.py",
+    "app/api/routes/miniapp_trials.py",
+    "app/api/routes/mock_payments.py",
+    "app/api/routes/orders.py",
+    "app/api/routes/payments.py",
+    "app/api/routes/products.py",
+    "app/api/routes/reports.py",
+    "app/api/routes/telegram.py",
+    "app/api/routes/users.py",
+    "app/api/routes/web_shop.py",
+    "app/api/routes/web_shop_base.py",
+    "app/api/routes/web_shop_calendar.py",
+    "app/api/routes/web_shop_catalog.py",
+    "app/api/routes/web_shop_orders.py",
+    "app/api/routes/web_shop_practice.py",
+    "app/api/routes/webhooks.py",
+    "app/admin_panel/routes.py",
+    "app/admin_panel/routes_base.py",
+    "app/admin_panel/routes_dashboard.py",
+    "app/admin_panel/routes_products.py",
+    "app/admin_panel/routes_prompts.py",
+    "app/admin_panel/routes_reports.py",
+    "app/admin_panel/routes_users.py"
+  ],
+  "routes": [
+    {
+      "file": "app/api/routes/admin.py",
+      "function": "admin_me",
+      "method": "GET",
+      "path": "/me",
+      "line": 11
+    },
+    {
+      "file": "app/api/routes/bots.py",
+      "function": "list_bots",
+      "method": "GET",
+      "path": "",
+      "line": 17
+    },
+    {
+      "file": "app/api/routes/bots.py",
+      "function": "create_bot",
+      "method": "POST",
+      "path": "",
+      "line": 23
+    },
+    {
+      "file": "app/api/routes/bots.py",
+      "function": "get_bot",
+      "method": "GET",
+      "path": "/{bot_id}",
+      "line": 50
+    },
+    {
+      "file": "app/api/routes/bots.py",
+      "function": "update_bot",
+      "method": "PATCH",
+      "path": "/{bot_id}",
+      "line": 59
+    },
+    {
+      "file": "app/api/routes/dev.py",
+      "function": "create_demo_order",
+      "method": "POST",
+      "path": "/create-demo-order",
+      "line": 36
+    },
+    {
+      "file": "app/api/routes/dev.py",
+      "function": "demo_mock_payment_status",
+      "method": "GET",
+      "path": "/mock-payment-status/{payment_id}",
+      "line": 128
+    },
+    {
+      "file": "app/api/routes/dev.py",
+      "function": "demo_order_status",
+      "method": "GET",
+      "path": "/orders/{order_id}/status",
+      "line": 96
+    },
+    {
+      "file": "app/api/routes/dev.py",
+      "function": "simulate_telegram_update",
+      "method": "POST",
+      "path": "/telegram/update/{bot_id}",
+      "line": 165
+    },
+    {
+      "file": "app/api/routes/health.py",
+      "function": "health",
+      "method": "GET",
+      "path": "/health",
+      "line": 29
+    },
+    {
+      "file": "app/api/routes/health.py",
+      "function": "health_db",
+      "method": "GET",
+      "path": "/health/db",
+      "line": 35
+    },
+    {
+      "file": "app/api/routes/health.py",
+      "function": "healthcheck",
+      "method": "GET",
+      "path": "/healthz",
+      "line": 14
+    },
+    {
+      "file": "app/api/routes/miniapp_account.py",
+      "function": "miniapp_account",
+      "method": "GET",
+      "path": "/{bot_id:int}/account",
+      "line": 84
+    },
+    {
+      "file": "app/api/routes/miniapp_account.py",
+      "function": "miniapp_aspect_reviews_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/calendar/aspect-reviews.ics",
+      "line": 129
+    },
+    {
+      "file": "app/api/routes/miniapp_account.py",
+      "function": "miniapp_practice_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/calendar/practice.ics",
+      "line": 231
+    },
+    {
+      "file": "app/api/routes/miniapp_account.py",
+      "function": "miniapp_orders",
+      "method": "GET",
+      "path": "/{bot_id:int}/orders",
+      "line": 147
+    },
+    {
+      "file": "app/api/routes/miniapp_account.py",
+      "function": "miniapp_restore_pdf",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/restore-pdf",
+      "line": 171
+    },
+    {
+      "file": "app/api/routes/miniapp_account.py",
+      "function": "miniapp_resume_report",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/resume-report",
+      "line": 196
+    },
+    {
+      "file": "app/api/routes/miniapp_catalog.py",
+      "function": "miniapp_asset",
+      "method": "GET",
+      "path": "/assets/{filename}",
+      "line": 95
+    },
+    {
+      "file": "app/api/routes/miniapp_catalog.py",
+      "function": "miniapp_page",
+      "method": "GET",
+      "path": "/{bot_id:int}",
+      "line": 109
+    },
+    {
+      "file": "app/api/routes/miniapp_catalog.py",
+      "function": "miniapp_catalog",
+      "method": "GET",
+      "path": "/{bot_id:int}/catalog",
+      "line": 121
+    },
+    {
+      "file": "app/api/routes/miniapp_catalog.py",
+      "function": "miniapp_sky",
+      "method": "GET",
+      "path": "/{bot_id:int}/sky",
+      "line": 177
+    },
+    {
+      "file": "app/api/routes/miniapp_catalog.py",
+      "function": "miniapp_moon_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/sky/moon",
+      "line": 236
+    },
+    {
+      "file": "app/api/routes/miniapp_catalog.py",
+      "function": "miniapp_planet_stations",
+      "method": "GET",
+      "path": "/{bot_id:int}/sky/stations",
+      "line": 270
+    },
+    {
+      "file": "app/api/routes/miniapp_catalog.py",
+      "function": "miniapp_sky_year",
+      "method": "GET",
+      "path": "/{bot_id:int}/sky/year",
+      "line": 291
+    },
+    {
+      "file": "app/api/routes/miniapp_checkout.py",
+      "function": "miniapp_checkout",
+      "method": "POST",
+      "path": "/{bot_id:int}/checkout/{product_id}",
+      "line": 98
+    },
+    {
+      "file": "app/api/routes/miniapp_checkout.py",
+      "function": "miniapp_profile",
+      "method": "POST",
+      "path": "/{bot_id:int}/profile",
+      "line": 42
+    },
+    {
+      "file": "app/api/routes/miniapp_checkout.py",
+      "function": "miniapp_download",
+      "method": "GET",
+      "path": "/{bot_id:int}/reports/{report_id}",
+      "line": 142
+    },
+    {
+      "file": "app/api/routes/miniapp_journal.py",
+      "function": "miniapp_birth_time_comparison",
+      "method": "GET",
+      "path": "/{bot_id:int}/birth-time-comparison/{profile_id:int}",
+      "line": 326
+    },
+    {
+      "file": "app/api/routes/miniapp_journal.py",
+      "function": "miniapp_daily_notes",
+      "method": "GET",
+      "path": "/{bot_id:int}/daily-notes/{profile_id:int}",
+      "line": 206
+    },
+    {
+      "file": "app/api/routes/miniapp_journal.py",
+      "function": "miniapp_daily_notes_export",
+      "method": "GET",
+      "path": "/{bot_id:int}/daily-notes/{profile_id:int}/export.txt",
+      "line": 271
+    },
+    {
+      "file": "app/api/routes/miniapp_journal.py",
+      "function": "miniapp_daily_notes_month",
+      "method": "GET",
+      "path": "/{bot_id:int}/daily-notes/{profile_id:int}/month",
+      "line": 253
+    },
+    {
+      "file": "app/api/routes/miniapp_journal.py",
+      "function": "miniapp_daily_notes_week",
+      "method": "GET",
+      "path": "/{bot_id:int}/daily-notes/{profile_id:int}/week",
+      "line": 229
+    },
+    {
+      "file": "app/api/routes/miniapp_journal.py",
+      "function": "miniapp_daily_note",
+      "method": "GET",
+      "path": "/{bot_id:int}/daily-notes/{profile_id:int}/{day}",
+      "line": 290
+    },
+    {
+      "file": "app/api/routes/miniapp_journal.py",
+      "function": "miniapp_save_daily_note",
+      "method": "PUT",
+      "path": "/{bot_id:int}/daily-notes/{profile_id:int}/{day}",
+      "line": 306
+    },
+    {
+      "file": "app/api/routes/miniapp_journal.py",
+      "function": "miniapp_journal",
+      "method": "GET",
+      "path": "/{bot_id:int}/journal/{profile_id:int}",
+      "line": 423
+    },
+    {
+      "file": "app/api/routes/miniapp_journal.py",
+      "function": "miniapp_journal_export",
+      "method": "GET",
+      "path": "/{bot_id:int}/journal/{profile_id:int}/export.txt",
+      "line": 449
+    },
+    {
+      "file": "app/api/routes/miniapp_journal.py",
+      "function": "miniapp_save_note",
+      "method": "PUT",
+      "path": "/{bot_id:int}/journal/{profile_id:int}/{period}",
+      "line": 476
+    },
+    {
+      "file": "app/api/routes/miniapp_journal.py",
+      "function": "miniapp_numerology_plan",
+      "method": "GET",
+      "path": "/{bot_id:int}/numerology/{profile_id:int}",
+      "line": 92
+    },
+    {
+      "file": "app/api/routes/miniapp_journal.py",
+      "function": "miniapp_month_plan_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/numerology/{profile_id:int}/calendar.ics",
+      "line": 167
+    },
+    {
+      "file": "app/api/routes/miniapp_journal.py",
+      "function": "miniapp_set_personal_month_reminder",
+      "method": "PUT",
+      "path": "/{bot_id:int}/numerology/{profile_id:int}/reminders",
+      "line": 144
+    },
+    {
+      "file": "app/api/routes/miniapp_journal.py",
+      "function": "miniapp_transits",
+      "method": "GET",
+      "path": "/{bot_id:int}/transits/{profile_id:int}",
+      "line": 359
+    },
+    {
+      "file": "app/api/routes/miniapp_journal.py",
+      "function": "miniapp_transit_observation",
+      "method": "GET",
+      "path": "/{bot_id:int}/transits/{profile_id:int}/observation",
+      "line": 391
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_report_months",
+      "method": "GET",
+      "path": "/{bot_id:int}/reports/{report_id:int}/months",
+      "line": 224
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_add_report_month_plan",
+      "method": "POST",
+      "path": "/{bot_id:int}/reports/{report_id:int}/months",
+      "line": 244
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_report_month_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/reports/{report_id:int}/months.ics",
+      "line": 266
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_report_month_notes",
+      "method": "GET",
+      "path": "/{bot_id:int}/reports/{report_id:int}/months.txt",
+      "line": 283
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_month_reminder",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/months/reminders",
+      "line": 296
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_save_report_month",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/months/{period}",
+      "line": 311
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_report_practice",
+      "method": "GET",
+      "path": "/{bot_id:int}/reports/{report_id:int}/practice",
+      "line": 174
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_schedule_practice",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/practice",
+      "line": 565
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_report_practice_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/reports/{report_id:int}/practice-calendar.ics",
+      "line": 514
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_report_practice_results",
+      "method": "GET",
+      "path": "/{bot_id:int}/reports/{report_id:int}/practice-results.txt",
+      "line": 553
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_compare_finance_notes",
+      "method": "GET",
+      "path": "/{bot_id:int}/reports/{report_id:int}/practice/finance-compare",
+      "line": 494
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_current_finance",
+      "method": "GET",
+      "path": "/{bot_id:int}/reports/{report_id:int}/practice/finance-current",
+      "line": 453
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_save_finance_date_note",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/practice/finance-current/{day}",
+      "line": 467
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_finance_followup_reminder",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/practice/finance-followup/reminder",
+      "line": 716
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_save_pair_checkin_day",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/practice/pair-checkin-date",
+      "line": 675
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_practice_reminders",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/practice/reminders",
+      "line": 600
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_update_practice_repeat",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/practice/repeat",
+      "line": 627
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_save_child_support_outcome",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/practice/support-outcome",
+      "line": 732
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_mark_practice_week",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/practice/{week:int}",
+      "line": 583
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_save_finance_followup",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/practice/{week:int}/finance-followup",
+      "line": 749
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_save_finance_measurement",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/practice/{week:int}/measurements",
+      "line": 695
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_save_practice_result",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/practice/{week:int}/result",
+      "line": 654
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_solar_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/reports/{report_id:int}/solar-calendar.ics",
+      "line": 155
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_solar_journal",
+      "method": "GET",
+      "path": "/{bot_id:int}/reports/{report_id:int}/solar-journal",
+      "line": 346
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_solar_notes",
+      "method": "GET",
+      "path": "/{bot_id:int}/reports/{report_id:int}/solar-journal.txt",
+      "line": 397
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_solar_reminders",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/solar-journal/reminders",
+      "line": 377
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_save_solar_note",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/solar-journal/{period:int}",
+      "line": 409
+    },
+    {
+      "file": "app/api/routes/miniapp_practice.py",
+      "function": "miniapp_save_solar_measurement",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/solar-journal/{period:int}/measurement",
+      "line": 435
+    },
+    {
+      "file": "app/api/routes/miniapp_reading.py",
+      "function": "miniapp_chart_observations",
+      "method": "POST",
+      "path": "/{bot_id:int}/chart-observations",
+      "line": 256
+    },
+    {
+      "file": "app/api/routes/miniapp_reading.py",
+      "function": "miniapp_export_chart_observations",
+      "method": "POST",
+      "path": "/{bot_id:int}/chart-observations/export.txt",
+      "line": 271
+    },
+    {
+      "file": "app/api/routes/miniapp_reading.py",
+      "function": "miniapp_house_observations",
+      "method": "POST",
+      "path": "/{bot_id:int}/house-observations",
+      "line": 208
+    },
+    {
+      "file": "app/api/routes/miniapp_reading.py",
+      "function": "miniapp_reading_queue",
+      "method": "GET",
+      "path": "/{bot_id:int}/reading-queue",
+      "line": 144
+    },
+    {
+      "file": "app/api/routes/miniapp_reading.py",
+      "function": "miniapp_report_positions",
+      "method": "GET",
+      "path": "/{bot_id:int}/reports/{report_id:int}/positions.csv",
+      "line": 369
+    },
+    {
+      "file": "app/api/routes/miniapp_reading.py",
+      "function": "miniapp_report_reading",
+      "method": "GET",
+      "path": "/{bot_id:int}/reports/{report_id:int}/reading",
+      "line": 284
+    },
+    {
+      "file": "app/api/routes/miniapp_reading.py",
+      "function": "miniapp_reading_aspect_note",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/reading-aspect-notes/{aspect_key}",
+      "line": 381
+    },
+    {
+      "file": "app/api/routes/miniapp_reading.py",
+      "function": "miniapp_aspect_review_reminder",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/reading-aspect-notes/{aspect_key}/reminder",
+      "line": 418
+    },
+    {
+      "file": "app/api/routes/miniapp_reading.py",
+      "function": "miniapp_reading_bookmark",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/reading-bookmarks/{chapter_key}",
+      "line": 484
+    },
+    {
+      "file": "app/api/routes/miniapp_reading.py",
+      "function": "miniapp_save_first_step_feedback",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/reading-first-step",
+      "line": 352
+    },
+    {
+      "file": "app/api/routes/miniapp_reading.py",
+      "function": "miniapp_reading_house_note",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/reading-house-notes/{house_key}",
+      "line": 531
+    },
+    {
+      "file": "app/api/routes/miniapp_reading.py",
+      "function": "miniapp_house_review_reminder",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/reading-house-notes/{house_key}/reminder",
+      "line": 559
+    },
+    {
+      "file": "app/api/routes/miniapp_reading.py",
+      "function": "miniapp_house_review_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/reports/{report_id:int}/reading-house-notes/{house_key}/review.ics",
+      "line": 582
+    },
+    {
+      "file": "app/api/routes/miniapp_reading.py",
+      "function": "miniapp_record_reading_open",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/reading-open",
+      "line": 440
+    },
+    {
+      "file": "app/api/routes/miniapp_reading.py",
+      "function": "miniapp_save_reading_position",
+      "method": "PUT",
+      "path": "/{bot_id:int}/reports/{report_id:int}/reading-position/{chapter_key}",
+      "line": 462
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_trial_reviews_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/calendar/trial-reviews.ics",
+      "line": 355
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_mini_chart",
+      "method": "GET",
+      "path": "/{bot_id:int}/mini-chart/{report_id:int}",
+      "line": 401
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_mini_practice",
+      "method": "GET",
+      "path": "/{bot_id:int}/mini-practice/{report_id:int}",
+      "line": 430
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_mini_practice_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/mini-practice/{report_id:int}/calendar.ics",
+      "line": 518
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_mini_practice_history",
+      "method": "GET",
+      "path": "/{bot_id:int}/mini-practice/{report_id:int}/history",
+      "line": 491
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_save_mini_practice",
+      "method": "PUT",
+      "path": "/{bot_id:int}/mini-practice/{report_id:int}/note",
+      "line": 457
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_mini_practice_reminder",
+      "method": "PUT",
+      "path": "/{bot_id:int}/mini-practice/{report_id:int}/reminders",
+      "line": 502
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_repeat_mini_practice",
+      "method": "PUT",
+      "path": "/{bot_id:int}/mini-practice/{report_id:int}/repeat",
+      "line": 475
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_start_mini_practice",
+      "method": "PUT",
+      "path": "/{bot_id:int}/mini-practice/{report_id:int}/start",
+      "line": 441
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_saved_mini_report",
+      "method": "GET",
+      "path": "/{bot_id:int}/mini-report/{profile_id:int}",
+      "line": 383
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_trial_worksheet",
+      "method": "POST",
+      "path": "/{bot_id:int}/report-trial/worksheet.pdf",
+      "line": 178
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_report_trial",
+      "method": "POST",
+      "path": "/{bot_id:int}/report-trial/{product_id:int}",
+      "line": 107
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_saved_trials",
+      "method": "GET",
+      "path": "/{bot_id:int}/saved-trials",
+      "line": 192
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_save_trial",
+      "method": "POST",
+      "path": "/{bot_id:int}/saved-trials",
+      "line": 217
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_delete_saved_trial",
+      "method": "DELETE",
+      "path": "/{bot_id:int}/saved-trials/{trial_id:int}",
+      "line": 369
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_saved_trial",
+      "method": "GET",
+      "path": "/{bot_id:int}/saved-trials/{trial_id:int}",
+      "line": 252
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_update_saved_trial",
+      "method": "PUT",
+      "path": "/{bot_id:int}/saved-trials/{trial_id:int}",
+      "line": 272
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_trial_reminder",
+      "method": "PUT",
+      "path": "/{bot_id:int}/saved-trials/{trial_id:int}/reminder",
+      "line": 316
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_update_trial_review",
+      "method": "PUT",
+      "path": "/{bot_id:int}/saved-trials/{trial_id:int}/review",
+      "line": 291
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_trial_review_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/saved-trials/{trial_id:int}/review.ics",
+      "line": 337
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_saved_trial_worksheet",
+      "method": "GET",
+      "path": "/{bot_id:int}/saved-trials/{trial_id:int}/worksheet.pdf",
+      "line": 262
+    },
+    {
+      "file": "app/api/routes/miniapp_trials.py",
+      "function": "miniapp_solar_preview",
+      "method": "POST",
+      "path": "/{bot_id:int}/solar-preview",
+      "line": 87
+    },
+    {
+      "file": "app/api/routes/mock_payments.py",
+      "function": "mock_payment_page",
+      "method": "GET",
+      "path": "/{payment_id}",
+      "line": 25
+    },
+    {
+      "file": "app/api/routes/mock_payments.py",
+      "function": "mock_payment_pay_get",
+      "method": "GET",
+      "path": "/{payment_id}/pay",
+      "line": 97
+    },
+    {
+      "file": "app/api/routes/mock_payments.py",
+      "function": "mock_payment_pay",
+      "method": "POST",
+      "path": "/{payment_id}/pay",
+      "line": 62
+    },
+    {
+      "file": "app/api/routes/orders.py",
+      "function": "list_orders",
+      "method": "GET",
+      "path": "",
+      "line": 23
+    },
+    {
+      "file": "app/api/routes/orders.py",
+      "function": "create_order",
+      "method": "POST",
+      "path": "",
+      "line": 33
+    },
+    {
+      "file": "app/api/routes/payments.py",
+      "function": "list_payments",
+      "method": "GET",
+      "path": "",
+      "line": 20
+    },
+    {
+      "file": "app/api/routes/payments.py",
+      "function": "create_payment_for_order",
+      "method": "POST",
+      "path": "/for-order/{order_id}",
+      "line": 31
+    },
+    {
+      "file": "app/api/routes/payments.py",
+      "function": "mock_succeed",
+      "method": "POST",
+      "path": "/{payment_id}/mock-succeed",
+      "line": 48
+    },
+    {
+      "file": "app/api/routes/products.py",
+      "function": "list_products",
+      "method": "GET",
+      "path": "",
+      "line": 16
+    },
+    {
+      "file": "app/api/routes/products.py",
+      "function": "create_product",
+      "method": "POST",
+      "path": "",
+      "line": 22
+    },
+    {
+      "file": "app/api/routes/reports.py",
+      "function": "list_reports",
+      "method": "GET",
+      "path": "",
+      "line": 23
+    },
+    {
+      "file": "app/api/routes/reports.py",
+      "function": "generate_report_for_order",
+      "method": "POST",
+      "path": "/for-order/{order_id}/generate",
+      "line": 81
+    },
+    {
+      "file": "app/api/routes/reports.py",
+      "function": "get_report",
+      "method": "GET",
+      "path": "/{report_id}",
+      "line": 29
+    },
+    {
+      "file": "app/api/routes/reports.py",
+      "function": "render_report_pdf",
+      "method": "POST",
+      "path": "/{report_id}/render-pdf",
+      "line": 38
+    },
+    {
+      "file": "app/api/routes/reports.py",
+      "function": "resend_report",
+      "method": "POST",
+      "path": "/{report_id}/resend",
+      "line": 89
+    },
+    {
+      "file": "app/api/routes/telegram.py",
+      "function": "telegram_webhook_with_header_secret",
+      "method": "POST",
+      "path": "/webhook/{bot_id}",
+      "line": 19
+    },
+    {
+      "file": "app/api/routes/telegram.py",
+      "function": "telegram_webhook_with_path_secret",
+      "method": "POST",
+      "path": "/webhook/{bot_id}/{secret}",
+      "line": 33
+    },
+    {
+      "file": "app/api/routes/users.py",
+      "function": "list_users",
+      "method": "GET",
+      "path": "",
+      "line": 15
+    },
+    {
+      "file": "app/api/routes/web_shop_calendar.py",
+      "function": "shop_report_months",
+      "method": "GET",
+      "path": "/{bot_id:int}/orders/{order_id:int}/months",
+      "line": 101
+    },
+    {
+      "file": "app/api/routes/web_shop_calendar.py",
+      "function": "shop_add_report_month_plan",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/months",
+      "line": 84
+    },
+    {
+      "file": "app/api/routes/web_shop_calendar.py",
+      "function": "shop_report_month_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/orders/{order_id:int}/months.ics",
+      "line": 153
+    },
+    {
+      "file": "app/api/routes/web_shop_calendar.py",
+      "function": "shop_report_month_notes",
+      "method": "GET",
+      "path": "/{bot_id:int}/orders/{order_id:int}/months.txt",
+      "line": 170
+    },
+    {
+      "file": "app/api/routes/web_shop_calendar.py",
+      "function": "shop_save_report_month",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/months/{period}",
+      "line": 182
+    },
+    {
+      "file": "app/api/routes/web_shop_calendar.py",
+      "function": "shop_save_report_year_followup",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/months/{period}/followup",
+      "line": 124
+    },
+    {
+      "file": "app/api/routes/web_shop_calendar.py",
+      "function": "shop_solar_journal",
+      "method": "GET",
+      "path": "/{bot_id:int}/orders/{order_id:int}/solar-journal",
+      "line": 298
+    },
+    {
+      "file": "app/api/routes/web_shop_calendar.py",
+      "function": "shop_solar_notes",
+      "method": "GET",
+      "path": "/{bot_id:int}/orders/{order_id:int}/solar-journal.txt",
+      "line": 319
+    },
+    {
+      "file": "app/api/routes/web_shop_calendar.py",
+      "function": "shop_save_solar_note",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/solar-journal/{period:int}",
+      "line": 330
+    },
+    {
+      "file": "app/api/routes/web_shop_calendar.py",
+      "function": "shop_save_solar_measurement",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/solar-journal/{period:int}/measurement",
+      "line": 392
+    },
+    {
+      "file": "app/api/routes/web_shop_catalog.py",
+      "function": "shop_catalog",
+      "method": "GET",
+      "path": "/{bot_id:int}",
+      "line": 100
+    },
+    {
+      "file": "app/api/routes/web_shop_catalog.py",
+      "function": "shop_aspect_reviews_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/aspect-reviews.ics",
+      "line": 123
+    },
+    {
+      "file": "app/api/routes/web_shop_catalog.py",
+      "function": "shop_product",
+      "method": "GET",
+      "path": "/{bot_id:int}/products/{product_id:int}",
+      "line": 142
+    },
+    {
+      "file": "app/api/routes/web_shop_catalog.py",
+      "function": "shop_create_order",
+      "method": "POST",
+      "path": "/{bot_id:int}/products/{product_id:int}",
+      "line": 219
+    },
+    {
+      "file": "app/api/routes/web_shop_catalog.py",
+      "function": "shop_trial_worksheet",
+      "method": "POST",
+      "path": "/{bot_id:int}/products/{product_id:int}/trial-worksheet.pdf",
+      "line": 396
+    },
+    {
+      "file": "app/api/routes/web_shop_catalog.py",
+      "function": "shop_trials",
+      "method": "GET",
+      "path": "/{bot_id:int}/trials",
+      "line": 416
+    },
+    {
+      "file": "app/api/routes/web_shop_catalog.py",
+      "function": "shop_trial_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/trials/calendar.ics",
+      "line": 434
+    },
+    {
+      "file": "app/api/routes/web_shop_catalog.py",
+      "function": "shop_trial",
+      "method": "GET",
+      "path": "/{bot_id:int}/trials/{trial_id:int}",
+      "line": 490
+    },
+    {
+      "file": "app/api/routes/web_shop_catalog.py",
+      "function": "shop_update_trial",
+      "method": "POST",
+      "path": "/{bot_id:int}/trials/{trial_id:int}",
+      "line": 502
+    },
+    {
+      "file": "app/api/routes/web_shop_catalog.py",
+      "function": "shop_single_trial_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/trials/{trial_id:int}/review.ics",
+      "line": 553
+    },
+    {
+      "file": "app/api/routes/web_shop_catalog.py",
+      "function": "shop_saved_trial_pdf",
+      "method": "GET",
+      "path": "/{bot_id:int}/trials/{trial_id:int}/worksheet.pdf",
+      "line": 569
+    },
+    {
+      "file": "app/api/routes/web_shop_orders.py",
+      "function": "shop_order",
+      "method": "GET",
+      "path": "/{bot_id:int}/orders/{order_id:int}",
+      "line": 90
+    },
+    {
+      "file": "app/api/routes/web_shop_orders.py",
+      "function": "shop_save_aspect_note",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/aspect-notes/{aspect_key}",
+      "line": 209
+    },
+    {
+      "file": "app/api/routes/web_shop_orders.py",
+      "function": "shop_export_chart_observations",
+      "method": "GET",
+      "path": "/{bot_id:int}/orders/{order_id:int}/chart-observations.txt",
+      "line": 197
+    },
+    {
+      "file": "app/api/routes/web_shop_orders.py",
+      "function": "shop_confirm",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/confirm",
+      "line": 285
+    },
+    {
+      "file": "app/api/routes/web_shop_orders.py",
+      "function": "shop_save_first_step_feedback",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/first-step",
+      "line": 173
+    },
+    {
+      "file": "app/api/routes/web_shop_orders.py",
+      "function": "shop_pay",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/pay",
+      "line": 253
+    },
+    {
+      "file": "app/api/routes/web_shop_orders.py",
+      "function": "shop_download",
+      "method": "GET",
+      "path": "/{bot_id:int}/orders/{order_id:int}/pdf",
+      "line": 337
+    },
+    {
+      "file": "app/api/routes/web_shop_orders.py",
+      "function": "shop_report_positions",
+      "method": "GET",
+      "path": "/{bot_id:int}/orders/{order_id:int}/positions.csv",
+      "line": 351
+    },
+    {
+      "file": "app/api/routes/web_shop_orders.py",
+      "function": "shop_solar_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/orders/{order_id:int}/solar-calendar.ics",
+      "line": 364
+    },
+    {
+      "file": "app/api/routes/web_shop_practice.py",
+      "function": "shop_practice",
+      "method": "GET",
+      "path": "/{bot_id:int}/orders/{order_id:int}/practice",
+      "line": 121
+    },
+    {
+      "file": "app/api/routes/web_shop_practice.py",
+      "function": "shop_schedule_practice",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/practice",
+      "line": 305
+    },
+    {
+      "file": "app/api/routes/web_shop_practice.py",
+      "function": "shop_practice_calendar",
+      "method": "GET",
+      "path": "/{bot_id:int}/orders/{order_id:int}/practice-calendar.ics",
+      "line": 225
+    },
+    {
+      "file": "app/api/routes/web_shop_practice.py",
+      "function": "shop_practice_results",
+      "method": "GET",
+      "path": "/{bot_id:int}/orders/{order_id:int}/practice-results.txt",
+      "line": 263
+    },
+    {
+      "file": "app/api/routes/web_shop_practice.py",
+      "function": "shop_save_finance_date_note",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/practice/finance-current/{day}",
+      "line": 188
+    },
+    {
+      "file": "app/api/routes/web_shop_practice.py",
+      "function": "shop_save_pair_checkin_day",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/practice/pair-checkin-date",
+      "line": 515
+    },
+    {
+      "file": "app/api/routes/web_shop_practice.py",
+      "function": "shop_update_practice_repeat",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/practice/repeat",
+      "line": 328
+    },
+    {
+      "file": "app/api/routes/web_shop_practice.py",
+      "function": "shop_save_child_support_outcome",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/practice/support-outcome",
+      "line": 541
+    },
+    {
+      "file": "app/api/routes/web_shop_practice.py",
+      "function": "shop_mark_practice_week",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/practice/{week:int}",
+      "line": 315
+    },
+    {
+      "file": "app/api/routes/web_shop_practice.py",
+      "function": "shop_save_finance_followup",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/practice/{week:int}/finance-followup",
+      "line": 568
+    },
+    {
+      "file": "app/api/routes/web_shop_practice.py",
+      "function": "shop_save_finance_measurement",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/practice/{week:int}/measurements",
+      "line": 452
+    },
+    {
+      "file": "app/api/routes/web_shop_practice.py",
+      "function": "shop_save_practice_result",
+      "method": "POST",
+      "path": "/{bot_id:int}/orders/{order_id:int}/practice/{week:int}/result",
+      "line": 359
+    },
+    {
+      "file": "app/api/routes/web_shop_practice.py",
+      "function": "shop_order_reviews",
+      "method": "GET",
+      "path": "/{bot_id:int}/orders/{order_id:int}/reviews",
+      "line": 177
+    },
+    {
+      "file": "app/api/routes/webhooks.py",
+      "function": "payment_webhook_without_bot",
+      "method": "POST",
+      "path": "/payments/{provider}",
+      "line": 25
+    },
+    {
+      "file": "app/api/routes/webhooks.py",
+      "function": "payment_webhook",
+      "method": "POST",
+      "path": "/payments/{provider}/{bot_id}",
+      "line": 35
+    },
+    {
+      "file": "app/api/routes/webhooks.py",
+      "function": "telegram_stars_webhook",
+      "method": "POST",
+      "path": "/telegram-stars",
+      "line": 42
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "dashboard",
+      "method": "GET",
+      "path": "",
+      "line": 89
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "dashboard",
+      "method": "GET",
+      "path": "/",
+      "line": 89
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "bots_page",
+      "method": "GET",
+      "path": "/bots",
+      "line": 151
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "create_bot_from_form",
+      "method": "POST",
+      "path": "/bots",
+      "line": 280
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "bot_form_new",
+      "method": "GET",
+      "path": "/bots/new",
+      "line": 160
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "bot_detail",
+      "method": "GET",
+      "path": "/bots/{bot_id}",
+      "line": 177
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "update_bot_from_form",
+      "method": "POST",
+      "path": "/bots/{bot_id}",
+      "line": 340
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "check_bot_settings",
+      "method": "POST",
+      "path": "/bots/{bot_id}/check",
+      "line": 398
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "bot_form_edit",
+      "method": "GET",
+      "path": "/bots/{bot_id}/edit",
+      "line": 166
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "bot_telegram_page",
+      "method": "GET",
+      "path": "/bots/{bot_id}/telegram",
+      "line": 200
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "check_bot_telegram_runtime",
+      "method": "POST",
+      "path": "/bots/{bot_id}/telegram/check",
+      "line": 233
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "generate_bot_webhook_secret",
+      "method": "POST",
+      "path": "/bots/{bot_id}/telegram/generate-secret",
+      "line": 221
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "simulate_bot_message_delivery",
+      "method": "POST",
+      "path": "/bots/{bot_id}/telegram/simulate-message",
+      "line": 252
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "simulate_bot_pdf_delivery",
+      "method": "POST",
+      "path": "/bots/{bot_id}/telegram/simulate-pdf",
+      "line": 264
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "toggle_bot",
+      "method": "POST",
+      "path": "/bots/{bot_id}/toggle",
+      "line": 386
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "delivery_page",
+      "method": "GET",
+      "path": "/delivery",
+      "line": 113
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "login_page",
+      "method": "GET",
+      "path": "/login",
+      "line": 47
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "login_submit",
+      "method": "POST",
+      "path": "/login",
+      "line": 53
+    },
+    {
+      "file": "app/admin_panel/routes_dashboard.py",
+      "function": "logout_submit",
+      "method": "POST",
+      "path": "/logout",
+      "line": 73
+    },
+    {
+      "file": "app/admin_panel/routes_products.py",
+      "function": "payment_settings_page",
+      "method": "GET",
+      "path": "/payment-settings",
+      "line": 200
+    },
+    {
+      "file": "app/admin_panel/routes_products.py",
+      "function": "payment_settings_upsert",
+      "method": "POST",
+      "path": "/payment-settings",
+      "line": 250
+    },
+    {
+      "file": "app/admin_panel/routes_products.py",
+      "function": "payment_setting_check",
+      "method": "POST",
+      "path": "/payment-settings/{setting_id}/check",
+      "line": 418
+    },
+    {
+      "file": "app/admin_panel/routes_products.py",
+      "function": "payment_setting_test_page",
+      "method": "GET",
+      "path": "/payment-settings/{setting_id}/test",
+      "line": 291
+    },
+    {
+      "file": "app/admin_panel/routes_products.py",
+      "function": "payment_setting_test_create",
+      "method": "POST",
+      "path": "/payment-settings/{setting_id}/test",
+      "line": 321
+    },
+    {
+      "file": "app/admin_panel/routes_products.py",
+      "function": "products_page",
+      "method": "GET",
+      "path": "/products",
+      "line": 65
+    },
+    {
+      "file": "app/admin_panel/routes_products.py",
+      "function": "create_product_from_form",
+      "method": "POST",
+      "path": "/products",
+      "line": 139
+    },
+    {
+      "file": "app/admin_panel/routes_products.py",
+      "function": "update_product_from_form",
+      "method": "POST",
+      "path": "/products/{product_id}",
+      "line": 165
+    },
+    {
+      "file": "app/admin_panel/routes_products.py",
+      "function": "product_edit_page",
+      "method": "GET",
+      "path": "/products/{product_id}/edit",
+      "line": 128
+    },
+    {
+      "file": "app/admin_panel/routes_products.py",
+      "function": "report_catalog_page",
+      "method": "GET",
+      "path": "/report-catalog",
+      "line": 76
+    },
+    {
+      "file": "app/admin_panel/routes_products.py",
+      "function": "report_engagement_page",
+      "method": "GET",
+      "path": "/report-engagement",
+      "line": 95
+    },
+    {
+      "file": "app/admin_panel/routes_prompts.py",
+      "function": "ai_page",
+      "method": "GET",
+      "path": "/ai",
+      "line": 232
+    },
+    {
+      "file": "app/admin_panel/routes_prompts.py",
+      "function": "ai_test_generation",
+      "method": "POST",
+      "path": "/ai/test",
+      "line": 253
+    },
+    {
+      "file": "app/admin_panel/routes_prompts.py",
+      "function": "prompts_page",
+      "method": "GET",
+      "path": "/prompts",
+      "line": 35
+    },
+    {
+      "file": "app/admin_panel/routes_prompts.py",
+      "function": "create_prompt_from_form",
+      "method": "POST",
+      "path": "/prompts",
+      "line": 59
+    },
+    {
+      "file": "app/admin_panel/routes_prompts.py",
+      "function": "update_prompt_from_form",
+      "method": "POST",
+      "path": "/prompts/{prompt_id}",
+      "line": 80
+    },
+    {
+      "file": "app/admin_panel/routes_prompts.py",
+      "function": "activate_prompt",
+      "method": "POST",
+      "path": "/prompts/{prompt_id}/activate",
+      "line": 102
+    },
+    {
+      "file": "app/admin_panel/routes_prompts.py",
+      "function": "copy_prompt_to_bot",
+      "method": "POST",
+      "path": "/prompts/{prompt_id}/copy-to-bot",
+      "line": 124
+    },
+    {
+      "file": "app/admin_panel/routes_prompts.py",
+      "function": "deactivate_prompt",
+      "method": "POST",
+      "path": "/prompts/{prompt_id}/deactivate",
+      "line": 113
+    },
+    {
+      "file": "app/admin_panel/routes_prompts.py",
+      "function": "prompt_edit_page",
+      "method": "GET",
+      "path": "/prompts/{prompt_id}/edit",
+      "line": 48
+    },
+    {
+      "file": "app/admin_panel/routes_prompts.py",
+      "function": "prompt_preview",
+      "method": "GET",
+      "path": "/prompts/{prompt_id}/preview",
+      "line": 135
+    },
+    {
+      "file": "app/admin_panel/routes_prompts.py",
+      "function": "prompt_test_generate",
+      "method": "POST",
+      "path": "/prompts/{prompt_id}/test-generate",
+      "line": 157
+    },
+    {
+      "file": "app/admin_panel/routes_prompts.py",
+      "function": "report_settings_page",
+      "method": "GET",
+      "path": "/report-settings",
+      "line": 183
+    },
+    {
+      "file": "app/admin_panel/routes_prompts.py",
+      "function": "report_settings_update",
+      "method": "POST",
+      "path": "/report-settings",
+      "line": 193
+    },
+    {
+      "file": "app/admin_panel/routes_prompts.py",
+      "function": "settings_page",
+      "method": "GET",
+      "path": "/settings",
+      "line": 268
+    },
+    {
+      "file": "app/admin_panel/routes_reports.py",
+      "function": "logs_page",
+      "method": "GET",
+      "path": "/logs",
+      "line": 180
+    },
+    {
+      "file": "app/admin_panel/routes_reports.py",
+      "function": "reports_page",
+      "method": "GET",
+      "path": "/reports",
+      "line": 39
+    },
+    {
+      "file": "app/admin_panel/routes_reports.py",
+      "function": "preview_report_html",
+      "method": "GET",
+      "path": "/reports/preview-html",
+      "line": 52
+    },
+    {
+      "file": "app/admin_panel/routes_reports.py",
+      "function": "preview_report_pdf",
+      "method": "GET",
+      "path": "/reports/preview-pdf",
+      "line": 75
+    },
+    {
+      "file": "app/admin_panel/routes_reports.py",
+      "function": "report_detail",
+      "method": "GET",
+      "path": "/reports/{report_id}",
+      "line": 99
+    },
+    {
+      "file": "app/admin_panel/routes_reports.py",
+      "function": "report_download",
+      "method": "GET",
+      "path": "/reports/{report_id}/download",
+      "line": 116
+    },
+    {
+      "file": "app/admin_panel/routes_reports.py",
+      "function": "report_html_download",
+      "method": "GET",
+      "path": "/reports/{report_id}/html",
+      "line": 125
+    },
+    {
+      "file": "app/admin_panel/routes_reports.py",
+      "function": "regenerate_report",
+      "method": "POST",
+      "path": "/reports/{report_id}/regenerate",
+      "line": 153
+    },
+    {
+      "file": "app/admin_panel/routes_reports.py",
+      "function": "resend_report",
+      "method": "POST",
+      "path": "/reports/{report_id}/resend",
+      "line": 134
+    },
+    {
+      "file": "app/admin_panel/routes_users.py",
+      "function": "orders_page",
+      "method": "GET",
+      "path": "/orders",
+      "line": 226
+    },
+    {
+      "file": "app/admin_panel/routes_users.py",
+      "function": "order_detail",
+      "method": "GET",
+      "path": "/orders/{order_id}",
+      "line": 248
+    },
+    {
+      "file": "app/admin_panel/routes_users.py",
+      "function": "order_regenerate_report",
+      "method": "POST",
+      "path": "/orders/{order_id}/regenerate",
+      "line": 273
+    },
+    {
+      "file": "app/admin_panel/routes_users.py",
+      "function": "order_resend_report",
+      "method": "POST",
+      "path": "/orders/{order_id}/resend",
+      "line": 259
+    },
+    {
+      "file": "app/admin_panel/routes_users.py",
+      "function": "payments_page",
+      "method": "GET",
+      "path": "/payments",
+      "line": 296
+    },
+    {
+      "file": "app/admin_panel/routes_users.py",
+      "function": "payment_detail",
+      "method": "GET",
+      "path": "/payments/{payment_id}",
+      "line": 311
+    },
+    {
+      "file": "app/admin_panel/routes_users.py",
+      "function": "admin_mock_paid",
+      "method": "POST",
+      "path": "/payments/{payment_id}/mock-paid",
+      "line": 349
+    },
+    {
+      "file": "app/admin_panel/routes_users.py",
+      "function": "admin_refund_stars",
+      "method": "POST",
+      "path": "/payments/{payment_id}/refund-stars",
+      "line": 323
+    },
+    {
+      "file": "app/admin_panel/routes_users.py",
+      "function": "users_page",
+      "method": "GET",
+      "path": "/users",
+      "line": 59
+    },
+    {
+      "file": "app/admin_panel/routes_users.py",
+      "function": "user_detail",
+      "method": "GET",
+      "path": "/users/{user_id}",
+      "line": 76
+    },
+    {
+      "file": "app/admin_panel/routes_users.py",
+      "function": "anonymize_user",
+      "method": "POST",
+      "path": "/users/{user_id}/anonymize",
+      "line": 88
+    }
+  ]
+}

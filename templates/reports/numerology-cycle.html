@@ -1,0 +1,33 @@
+{% set selected = year_cycle.years | selectattr("year", "equalto", year_cycle.reference_year) | first %}
+<section class="report-section numerology-cycle" aria-labelledby="report-numerology-cycle">
+  {{ chapter_heading("Личный год и девятилетний цикл", "report-numerology-cycle") }}
+  <p class="numerology-cycle-intro"><strong>{{ year_cycle.start_year }} - {{ year_cycle.end_year }}</strong></p>
+  <p class="numerology-cycle-method">Число личного года получаем из дня и месяца рождения и календарного года. Сводим сумму к одной цифре. Эти числа подсказывают темы для наблюдений.</p>
+  <div class="number-year-grid" aria-label="Годы и темы цикла">
+    {% for year in year_cycle.years %}
+    <article class="number-year-month numerology-cycle-period{% if year.year == selected.year %} numerology-cycle-selected{% endif %}" data-personal-year="{{ year.year }}">
+      <h3><span class="number-year-badge">{{ year.number }}</span> {{ year.year }}</h3>
+      <p class="number-year-theme">{{ year.theme }}</p>
+      {% if year.year == selected.year %}<p class="number-year-review">Год выпуска отчёта</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  <aside class="number-exercise numerology-cycle-practice">
+    <h3>{{ selected.year }} · {{ selected.theme }}</h3>
+    <p class="number-formula">{{ selected.formula }}</p>
+    <p><strong>Шаг на ближайший месяц</strong><br>{{ selected.action }}</p>
+    <p><strong>Что записать</strong><br>{{ selected.evidence }}</p>
+    <p class="number-question">{{ selected.question }}</p>
+    {% if year_practice_url %}
+    <a class="number-month-link" href="{{ year_practice_url }}">Записать шаг в дневник отчёта</a>
+    {% endif %}
+  </aside>
+  {% if year_cycle.next_cycle %}
+    <p class="numerology-cycle-transition"><strong>Следующий цикл · {{ year_cycle.next_cycle.year }} · {{ year_cycle.next_cycle.theme }}</strong><br>{{ year_cycle.next_cycle.action }}</p>
+  {% endif %}
+  <div class="numerology-cycle-notes" aria-label="Моя сверка">
+    <p>Мой шаг</p>
+    <p>Дата проверки и показатель</p>
+    <p>Что получилось</p>
+  </div>
+</section>

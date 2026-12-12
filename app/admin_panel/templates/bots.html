@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block title %}Боты{% endblock %}
+{% block content %}
+<p><a class="btn" href="/admin/bots/new">Добавить бота</a></p>
+<table>
+  <tr><th>ID</th><th>Название</th><th>Telegram runtime</th><th>Status</th><th>Бренд</th><th>Платёжки / PDF</th><th>Действия</th></tr>
+  {% for bot in bots %}
+  {% set runtime = runtime_infos.get(bot.id) %}
+  <tr>
+    <td>{{ bot.id }}</td>
+    <td><a href="/admin/bots/{{ bot.id }}"><b>{{ bot.name }}</b></a><br><span class="muted">slug: {{ bot.slug }}</span></td>
+    <td>
+      username: {{ bot.telegram_username or '—' }}<br>
+      token: {% if runtime and runtime.has_token %}<span class="badge success">yes</span>{% else %}<span class="badge warning">no</span>{% endif %}<br>
+      runtime: <span class="badge {% if runtime and runtime.runtime_status in ['configured','webhook-ready','polling-ready'] %}success{% else %}warning{% endif %}">{{ runtime.runtime_status if runtime else 'unknown' }}</span>
+    </td>
+    <td><span class="badge {% if bot.status=='active' %}success{% else %}warning{% endif %}">{{ bot.status }}</span></td>
+    <td>{{ bot.brand_name }}<br><span class="muted">{{ bot.brand_primary_color }} / {{ bot.brand_secondary_color }}</span></td>
+    <td>Payments: {% for s in bot.payment_settings %}<span class="badge {% if s.is_active %}success{% endif %}">{{ s.provider }}</span> {% endfor %}<br>PDF: {{ bot.report_settings.pdf_theme if bot.report_settings else '—' }}</td>
+    <td class="actions">
+      <a class="btn btn-small" href="/admin/bots/{{ bot.id }}/edit">Редактировать</a>
+      <a class="btn btn-small secondary" href="/admin/bots/{{ bot.id }}/telegram">Telegram</a>
+      <form class="inline-form" method="post" action="/admin/bots/{{ bot.id }}/toggle"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn btn-small secondary">{% if bot.status=='active' %}Выключить{% else %}Включить{% endif %}</button></form>
+      <form class="inline-form" method="post" action="/admin/bots/{{ bot.id }}/check"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn btn-small ghost">Проверить</button></form>
+    </td>
+  </tr>
+  {% else %}<tr><td colspan="7">Ботов пока нет.</td></tr>{% endfor %}
+</table>
+{% endblock %}

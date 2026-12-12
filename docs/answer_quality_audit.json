@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "score": 1.0,
+  "passed": true,
+  "checked_items": 148051,
+  "message_count": 74051,
+  "intent_count": 74000,
+  "pattern_count": 150876,
+  "issues_by_severity": {},
+  "issues": [],
+  "truncated_issues": 0
+}

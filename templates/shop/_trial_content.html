@@ -1,0 +1,34 @@
+{% for line in report_trial.context %}<p class="report-trial-context">{{ line }}</p>{% endfor %}
+{% if report_trial.step.basis %}<p class="report-trial-context">{{ report_trial.step.basis }}</p>{% endif %}
+<p>{{ report_trial.step.action }}</p>
+<p><strong>Что записать</strong><br>{{ report_trial.step.result }}</p>
+{% if report_trial.worksheet %}
+<details class="practice-result trial-worksheet" open>
+  <summary>{{ report_trial.worksheet.title }}</summary>
+  <ol>
+    {% for label, guidance in report_trial.worksheet.fields %}<li><strong>{{ label }}</strong><br>{{ guidance }}</li>{% endfor %}
+  </ol>
+</details>
+{% endif %}
+{% if report_trial.month_practice %}
+<details class="practice-result trial-month-practice">
+  <summary>Задание личного месяца</summary>
+  <h4>{{ report_trial.month_practice.title }}</h4>
+  <p>{{ report_trial.month_practice.action }}</p>
+  {% for question in report_trial.month_practice.questions %}<p>{{ question }}</p>{% endfor %}
+</details>
+{% endif %}
+{% if report_trial.calculation %}
+<details class="practice-result trial-calculation">
+  <summary>Как получились расчёты</summary>
+  {% for year, month in report_trial.calculation.month_formulas %}
+    {% if loop.length > 1 %}<h4>{{ 'Первая анкета' if loop.first else 'Вторая анкета' }}</h4>{% endif %}
+    <p class="muted">Личный год · {{ year }}<br>Личный месяц · {{ month }}</p>
+  {% endfor %}
+  {% set event = report_trial.calculation.transit %}
+  {% if event %}
+  <p class="muted"><time datetime="{{ event.local_time }}">{{ event.local_time[:10]|practice_day }}, {{ event.clock }} ({{ event.offset }})</time> · {{ event.label }}</p>
+  {% if event.sky_query %}<a href="/miniapp/{{ bot.id }}?{{ event.sky_query }}" target="_blank" rel="noopener noreferrer">Небо в этот момент</a>{% endif %}
+  {% endif %}
+</details>
+{% endif %}

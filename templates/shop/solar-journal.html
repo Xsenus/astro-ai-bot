@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+{% block title %}Годовой дневник{% endblock %}
+{% block scripts %}
+  <script defer src="/report-assets/shop-practice.js?v=practice-comparison-solar-quarter"></script>
+{% endblock %}
+{% block content %}
+{% from "_transit_aspect.html" import transit_aspect %}
+{% set order_path = "/shop/" ~ bot.id ~ "/orders/" ~ order.id %}
+{% set journal_path = order_path ~ "/solar-journal" %}
+{% set previous = journal.cycles.previous %}
+{% set next_cycle = journal.cycles.next %}
+<section class="panel practice-intro">
+  <a class="practice-back" href="{{ order_path }}">← К заказу №{{ order.id }}</a>
+  <h1>Годовой дневник</h1>
+  <p>{{ report.title }}</p>
+  {% if journal.annual_focus %}<p><strong>Тема соляра</strong> · {{ journal.annual_focus }}</p>{% endif %}
+  <div class="practice-meter">
+    <progress max="{{ journal.periods|length }}" value="{{ journal.count }}" aria-label="Периоды с наблюдениями"></progress>
+    <span>Наблюдения за {{ journal.count }} из {{ journal.periods|length }} периодов</span>
+  </div>
+  <div class="shop-actions">
+    <a class="secondary action" href="{{ order_path }}/solar-calendar.ics?period=month" download>Скачать 12 сверок (.ics)</a>
+    <a class="secondary action" href="{{ journal_path }}#solar-period-{{ selected }}">К выбранному периоду</a>
+    {% if next_cycle %}
+    <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ next_cycle.order_id }}/solar-journal?period=1#solar-period-1">К циклу {{ next_cycle.year }}</a>
+    {% endif %}
+    {% if previous and selected != 1 %}
+    <a class="secondary action" href="{{ journal_path }}?period=1#solar-previous-cycle">Из предыдущего цикла</a>
+    {% endif %}
+  </div>
+</section>
+{% if journal.measurement_reviews %}
+<section class="panel practice-overview" aria-labelledby="solar-measurement-reviews-title">
+  <h2 id="solar-measurement-reviews-title">Незавершённые замеры</h2>
+  <ul>
+    {% for sheet in journal.measurement_reviews %}
+    <li><a href="{{ journal_path }}?period={{ sheet.period }}&amp;measurement=1#solar-measurement-{{ sheet.period }}">Период {{ sheet.period }} · заполнено {{ sheet.progress }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% if journal.quarters %}
+<details class="panel practice-overview solar-review-panel" id="solar-quarter-overview"{% if quarter_open %} open{% endif %}>
+  <summary>Кварталы соляра</summary>
+  {% for quarter in journal.quarters %}
+  {% set recap = quarter.recap %}
+  <details class="solar-review-note" id="solar-quarter-{{ quarter.number }}" data-solar-quarter="{{ quarter.number }}"{% if selected in quarter.periods %} open{% endif %}>
+    <summary>Квартал {{ quarter.number }} · {{ quarter.title }}</summary>
+    <p>{{ quarter.start_date|practice_day }} — {{ quarter.end_date|practice_day }}</p>
+    <p>{{ quarter.action }}</p>
+    {% if quarter.question %}<p>{{ quarter.question }}</p>{% endif %}
+    {{ transit_aspect(quarter.transit_details, bot.id, quarter.review_date|practice_day) }}
+    <p><strong>Наблюдения за {{ recap.recorded|length }} из {{ quarter.periods|length }} периодов</strong></p>
+    {% for source in recap.priority_periods %}
+    {% set priority = journal.periods[source - 1].active_priority %}
+    <article class="solar-review-note">
+      <h2>{{ 'Приоритет на первый период' if source == recap.start_priority_period else 'Приоритет с периода ' ~ source }}</h2>
+      <p class="practice-result-saved">{{ priority.goal }}</p>
+      {% if priority.indicator %}<p><strong>Признак результата</strong> {{ priority.indicator }}</p>{% endif %}
+      {% if priority.baseline %}<p><strong>Исходная точка</strong> {{ priority.baseline }}</p>{% endif %}
+      <a href="{{ journal_path }}?period={{ source }}#solar-period-{{ source }}">К приоритету · период {{ source }}</a>
+    </article>
+    {% endfor %}
+    <ul>
+      {% for number in quarter.periods %}
+      {% set item = journal.periods[number - 1] %}
+      <li>
+        <a href="{{ journal_path }}?period={{ number }}#solar-period-{{ number }}">{% if number == quarter.review_period %}Сверка квартала · {{ quarter.review_date|practice_day }}{% else %}Период {{ number }} · {{ item.personal_month.theme }}{% endif %}</a>
+        <span class="muted">· {{ 'Наблюдение сохранено' if item.observation else 'Сверка открыта' }}</span>
+        {% if item.observation %}
+        <details>
+          <summary>Открыть наблюдение за период {{ number }}</summary>
+          <p class="practice-result-saved">{{ item.observation }}</p>
+        </details>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% if recap.recorded %}<p class="solar-review-question">{{ recap.question }}</p>{% endif %}
+    {% if recap.next_period %}
+    <a class="secondary action" href="{{ journal_path }}?period={{ recap.next_period }}#solar-period-{{ recap.next_period }}">К сверке следующего квартала</a>
+    {% endif %}
+  </details>
+  {% endfor %}
+</details>
+{% endif %}
+{% if journal.has_notes %}
+{% set recorded = journal.review.recorded %}
+{% set compared = [recorded[0], recorded[-1]] if recorded|length > 1 else recorded %}
+<details class="panel practice-overview solar-review-panel" id="solar-review" data-entry-comparison>
+  <summary>Итоги соляра</summary>
+  {% if recorded|length > 2 %}
+  <div id="solar-review-controls" class="solar-review-controls" data-compare-controls hidden>
+    {% for control, label, initial in [('first', 'Первый период', compared[0]), ('second', 'Второй период', compared[1])] %}
+    <label>{{ label }}
+      <select id="solar-review-{{ control }}">
+        {% for number in recorded %}
+        <option value="{{ number }}"{% if number == initial %} selected{% endif %}>Период {{ number }} · {{ journal.periods[number - 1].personal_month.theme }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <div id="solar-review-comparison" class="solar-review-comparison" data-compare-cards>
+    {% for number in recorded %}
+      {% set item = journal.periods[number - 1] %}
+      <article class="solar-review-note" data-compare-number="{{ item.number }}"
+               data-solar-comparison-period="{{ item.number }}"{% if number not in compared %} hidden{% endif %}>
+        <h2>Период {{ item.number }} · {{ item.personal_month.theme }}</h2>
+        <p>{{ item.start_date|practice_day }} — {{ item.end_date|practice_day }}</p>
+        <p><strong>Задача из отчёта</strong></p>
+        <p>{{ item.personal_month.action }}</p>
+        {% if item.active_priority %}
+        <p><strong>Приоритет периода</strong> {{ item.active_priority.goal }}</p>
+        {% endif %}
+        <p><strong>Моя запись</strong></p>
+        <p class="practice-result-saved">{{ item.observation }}</p>
+        <a class="secondary action" href="{{ journal_path }}?period={{ number }}#solar-period-{{ number }}"
+           aria-label="К записи за период {{ number }}">К записи</a>
+      </article>
+    {% endfor %}
+  </div>
+  {% if recorded %}<p class="solar-review-question">{{ journal.review.question }}</p>{% endif %}
+  {% if journal.review.upcoming %}
+    {% set upcoming = journal.periods[journal.review.upcoming - 1] %}
+    <article class="solar-review-note">
+      <h2>Ближайшая незаполненная сверка</h2>
+      <p>Период {{ upcoming.number }} · {{ upcoming.review_date|practice_day }}</p>
+      <p>{{ upcoming.personal_month.action }}</p>
+      <a class="secondary action" href="{{ journal_path }}?period={{ upcoming.number }}#solar-period-{{ upcoming.number }}">Открыть сверку</a>
+    </article>
+  {% endif %}
+  {% if recorded %}
+  <details>
+    <summary>Все заполненные периоды</summary>
+    <ul>
+    {% for number in recorded %}
+      {% set item = journal.periods[number - 1] %}
+      <li><a href="{{ journal_path }}?period={{ number }}#solar-period-{{ number }}">Период {{ number }} · {{ item.personal_month.theme }}</a></li>
+    {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+  <a class="secondary action" href="{{ journal_path }}.txt" download>Скачать записи (.txt)</a>
+</details>
+{% endif %}
+<section class="solar-journal-periods" aria-label="Периоды соляра">
+  {% for period in journal.periods %}
+  {% set chosen = selected == period.number %}
+  {% set quarter = journal.quarters | selectattr('review_period', 'equalto', period.number) | first | default(none) %}
+  {% set priority = period.active_priority %}
+  <details class="panel practice-result solar-journal-period" id="solar-period-{{ period.number }}" name="solar-periods"{% if chosen %} open{% endif %}>
+    <summary>Период {{ period.number }} · {{ period.start_date|practice_day }}{% if period.current %} · текущий{% endif %}{% if period.observation %} · итог сохранён{% elif priority and priority.period == period.number %} · сохранён приоритет{% endif %}</summary>
+    <h2>Личный месяц {{ period.personal_month.number }} · {{ period.personal_month.theme }}</h2>
+    <p>{{ period.start_date|practice_day }} — {{ period.end_date|practice_day }} · сверка {{ period.review_date|practice_day }}</p>
+    {% if period.number == 1 and journal.goal_example %}
+    {% set example = journal.goal_example %}
+    <details class="solar-journal-step" id="solar-goal-journal-example">
+      <summary>{{ example.heading }}</summary>
+      <p>{{ example.intro }}</p>
+      <p><strong>{{ example.title }}</strong> · {{ example.focus }}</p>
+      <ol>
+      {% for stage in example.stages %}
+        <li>
+          <a href="{{ journal_path }}?period={{ stage.period }}#solar-period-{{ stage.period }}">{{ stage.label }} · {{ stage.date | practice_day }}</a>
+          <p>{{ stage.text }}</p>
+        </li>
+      {% endfor %}
+      </ol>
+      <a class="secondary action" href="{{ journal_path }}?period=2&amp;measurement=1#solar-measurement-2">Начать свой замер</a>
+    </details>
+    {% endif %}
+    {% if period.roadmap_step %}
+    <section class="solar-journal-step" aria-labelledby="solar-step-title-{{ period.number }}">
+      <h3 id="solar-step-title-{{ period.number }}">{{ period.roadmap_step.title }}</h3>
+      <p>{{ period.roadmap_step.action }}</p>
+      <p><strong>Что записать</strong> · {{ period.roadmap_step.record }}</p>
+    </section>
+    {% endif %}
+    {% if priority %}
+    <section class="solar-journal-step" aria-labelledby="solar-priority-title-{{ period.number }}">
+      <h3 id="solar-priority-title-{{ period.number }}">Мой приоритет</h3>
+      <p class="practice-result-saved">{{ priority.goal }}</p>
+      {% if priority.indicator %}<p><strong>Признак результата</strong> {{ priority.indicator }}</p>{% endif %}
+      {% if priority.baseline %}<p><strong>Исходная точка</strong> {{ priority.baseline }}</p>{% endif %}
+      {% if priority.period != period.number %}
+      <a class="secondary action" href="{{ journal_path }}?period={{ priority.period }}#solar-period-{{ priority.period }}">К записи приоритета · период {{ priority.period }}</a>
+      {% endif %}
+    </section>
+    {% endif %}
+    <p>{{ period.personal_month.action }}</p>
+    {% set sheet = journal.measurements | selectattr('period', 'equalto', period.number) | first | default(none) %}
+    {% set earlier_sheet = journal.measurements | selectattr('period', 'lt', period.number) | list | last | default(none) %}
+    {% if earlier_sheet %}
+    <p><a href="{{ journal_path }}?period={{ earlier_sheet.period }}&amp;measurement=1#solar-measurement-{{ earlier_sheet.period }}">К замерам периода {{ earlier_sheet.period }}</a></p>
+    {% endif %}
+    {% set measurement_form = measurement_draft if chosen and measurement_draft is defined else sheet %}
+    <details class="practice-result solar-journal-step" id="solar-measurement-{{ period.number }}"{% if chosen and measurement_open %} open{% endif %}>
+      <summary>Личные замеры{% if sheet %} · сохранены{% endif %}</summary>
+      <p>Сравни один показатель в похожих условиях. До пробы и после можно записать по два значения.</p>
+      {% if chosen and measurement_error %}
+      <p class="notice" role="alert">{{ measurement_error }}</p>
+      {% if measurement_conflict %}
+        <p class="practice-result-saved"><strong>Сохранённый вариант</strong><br>
+        {{ sheet.metric ~ ' · ' ~ (sheet['values'] | join(' / ')) if sheet else 'Лист удалён.' }}</p>
+      {% endif %}
+      {% endif %}
+      <div class="finance-measurement-forms">
+        <form method="post" action="{{ journal_path }}/{{ period.number }}/measurement#solar-measurement-{{ period.number }}">
+          <input name="csrf" value="{{ csrf }}" type="hidden">
+          <input name="revision" value="{{ sheet.revision if sheet else '' }}" type="hidden">
+          <label>Показатель и единица
+            <input name="metric" maxlength="120" value="{{ measurement_form.metric if measurement_form else '' }}" placeholder="Время до черновика, минуты">
+          </label>
+          {% for label in solar_measurement_labels %}
+          <label>{{ label }}
+            <input name="values" inputmode="decimal" maxlength="22" value="{{ measurement_form['values'][loop.index0] if measurement_form else '' }}">
+          </label>
+          {% endfor %}
+          <div class="shop-actions">
+            <button class="primary action" type="submit">Сохранить замеры</button>
+            {% if sheet %}<button class="secondary action" type="submit" name="delete" value="true">Удалить замеры</button>{% endif %}
+          </div>
+        </form>
+      </div>
+      {% if sheet and (sheet.before or sheet.after) %}
+      <div class="finance-measurement-comparison">
+        <h3>Сохранённое сравнение</h3>
+        <p class="muted">{{ sheet.metric }}</p>
+        <dl>
+          <div><dt>Среднее до</dt><dd>{{ sheet.before or '—' }}</dd></div>
+          <div><dt>Среднее после</dt><dd>{{ sheet.after or '—' }}</dd></div>
+          <div><dt>Разница</dt><dd>{{ sheet.difference or '—' }}</dd></div>
+        </dl>
+      </div>
+      {% endif %}
+    </details>
+    <form method="post" action="{{ journal_path }}/{{ period.number }}#solar-period-{{ period.number }}">
+      <input name="csrf" value="{{ csrf }}" type="hidden">
+      <input name="revision" value="{{ period.entry.revision if period.entry else '' }}" type="hidden">
+      {% if chosen and error %}
+        <p class="notice" role="alert">{{ error }}</p>
+        {% if conflict %}<p class="practice-result-saved"><strong>Сохранённый вариант</strong><br>{{ period.entry.text if period.entry else 'Запись удалена.' }}</p>{% endif %}
+      {% endif %}
+      {% if chosen and reused %}<p class="notice" role="status">Вывод добавлен в черновик. Проверь приоритет и сохрани запись.</p>{% endif %}
+      {% if previous %}
+      <section id="solar-cycle-comparison-{{ period.number }}" class="solar-journal-step" aria-label="Сравнение двух циклов">
+        {% if chosen and cycle_comparison %}
+        <h3>Период {{ period.number }} в двух циклах</h3>
+        <div class="solar-review-comparison">
+          {% for card in (cycle_comparison.previous, cycle_comparison.current) %}
+          <article class="solar-review-note">
+            <h4>Цикл {{ card.year }} · {{ card.theme }}</h4>
+            <p class="muted">{{ card.start_date|practice_day }} — {{ card.end_date|practice_day }} · {{ card.place }}</p>
+            <p><strong>Задача</strong> · {{ card.action }}</p>
+            <p class="practice-result-saved">{{ card.observation or 'Пока без наблюдения.' }}</p>
+            {% if loop.first %}
+            <a href="/shop/{{ bot.id }}/orders/{{ card.order_id }}/solar-journal?period={{ period.number }}#solar-period-{{ period.number }}">К записи прошлого цикла</a>
+            {% endif %}
+          </article>
+          {% endfor %}
+        </div>
+        <p>{{ cycle_comparison.question }}</p>
+        {% else %}
+        <button class="secondary action" type="submit" name="compare_previous" value="true"
+                formaction="{{ journal_path }}/{{ period.number }}#solar-cycle-comparison-{{ period.number }}">Сравнить с прошлым циклом</button>
+        {% endif %}
+      </section>
+      {% endif %}
+      {% if period.number == 1 and previous %}
+      <section class="solar-journal-step" id="solar-previous-cycle" aria-labelledby="solar-previous-cycle-title">
+        <h3 id="solar-previous-cycle-title">Из предыдущего цикла · {{ previous.year }}</h3>
+        {% if previous.goal %}<p class="practice-result-saved">{{ previous.goal }}</p>{% endif %}
+        <div class="shop-actions">
+          <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ previous.order_id }}/solar-journal?period={{ previous.period }}#solar-period-{{ previous.period }}">К записи прошлого цикла</a>
+          {% if previous.revision and not priority and not (chosen and reused) %}
+          <button class="secondary action" type="submit" name="reuse_previous" value="{{ previous.revision }}">Взять в черновик приоритета</button>
+          {% endif %}
+        </div>
+      </section>
+      {% endif %}
+      {% if quarter %}
+      <section aria-labelledby="quarter-template-{{ quarter.number }}">
+        <h3 id="quarter-template-{{ quarter.number }}">Сверка квартала {{ quarter.number }}</h3>
+        <p>{{ quarter.fields | join(' · ') }}</p>
+        <button class="secondary action" type="button" data-solar-note-period="{{ period.number }}"
+                data-practice-template="{{ quarter.note_template }}" data-practice-marker="{{ quarter.note_marker }}"
+                hidden>Добавить шаблон сверки</button>
+      </section>
+      {% endif %}
+      {% if not priority or priority.period != period.number %}
+      <div class="shop-actions">
+        <button class="secondary action" type="button" data-solar-note-period="{{ period.number }}"
+                data-practice-template="{{ journal.priority_template.note_template }}"
+                data-practice-marker="{{ journal.priority_template.note_marker }}" hidden>Вставить шаблон приоритета</button>
+        <details data-practice-template-fallback>
+          <summary>Шаблон приоритета</summary>
+          <p>Скопируй поля в запись периода, заполни и сохрани.</p>
+          <p class="practice-result-saved">{{ journal.priority_template.note_template }}</p>
+        </details>
+      </div>
+      {% endif %}
+      <label><strong>{{ period.personal_month.question }}</strong>
+        <textarea name="text" rows="4" maxlength="{{ journal.entry_limit }}">{{ draft if chosen and draft is defined else (period.entry.text if period.entry else '') }}</textarea>
+      </label>
+      <p data-practice-template-status role="status" hidden></p>
+      <div class="shop-actions">
+        <button type="submit" class="primary action">Сохранить запись</button>
+        {% if period.entry %}<button type="submit" name="delete" value="true" class="secondary action">Удалить запись</button>{% endif %}
+      </div>
+    </form>
+  </details>
+  {% endfor %}
+</section>
+{% endblock %}

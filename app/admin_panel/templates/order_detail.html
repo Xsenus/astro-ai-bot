@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block title %}Заказ #{{ order.id }}{% endblock %}
+{% block content %}
+<div class="grid"><div class="card"><h2>Order</h2><p>bot #{{ order.bot_id }} · user #{{ order.user_id }}<br>status: <span class="badge">{{ order.status }}</span><br>amount: {{ order.amount }} {{ order.currency }}<br>product: {{ order.product.title if order.product else order.product_id }}</p><div class="actions"><form method="post" action="/admin/orders/{{ order.id }}/regenerate"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn">generate report again</button></form><form method="post" action="/admin/orders/{{ order.id }}/resend"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn secondary">resend report</button></form></div></div><div class="card"><h2>User</h2>{% if order.user %}<p>{{ order.user.username or '—' }}<br>{{ order.user.first_name or '' }} {{ order.user.last_name or '' }}<br>telegram {{ order.user.telegram_id }}</p>{% endif %}</div><div class="card"><h2>Birth profile</h2>{% if order.birth_profile %}<p>{{ order.birth_profile.name }}<br>{{ order.birth_profile.birth_date }} {{ order.birth_profile.birth_time or '' }}<br>{{ order.birth_profile.birth_city or '—' }}</p>{% else %}<p class="muted">Нет профиля.</p>{% endif %}</div></div>
+<div class="two section"><div class="card"><h2>Payments</h2>{% for p in order.payments %}<p><a href="/admin/payments/{{ p.id }}">#{{ p.id }}</a> · {{ p.provider }} · <span class="badge">{{ p.status }}</span></p>{% else %}<p class="muted">Нет платежей.</p>{% endfor %}</div><div class="card"><h2>Reports</h2>{% for r in order.reports %}<p><a href="/admin/reports/{{ r.id }}">#{{ r.id }}</a> · {{ r.product_code }} · <span class="badge">{{ r.status }}</span></p>{% else %}<p class="muted">Нет отчётов.</p>{% endfor %}</div></div>
+{% if cover_name %}<p>Оформление PDF · {{ cover_name }}</p>{% endif %}
+{% if order.partner_profile %}<p>Вторая анкета · {{ order.partner_profile.name }}</p>{% endif %}
+{% if order.terms_accepted_url and order.terms_accepted_at %}
+  <div class="card section">
+    <h2>Согласие с условиями покупки</h2>
+    <p><a href="{{ order.terms_accepted_url }}" target="_blank" rel="noopener">Редакция условий</a> · {{ order.terms_accepted_at.strftime("%d.%m.%Y %H:%M UTC") }}</p>
+  </div>
+{% endif %}
+{% if order.solar_options %}
+<div class="card section">
+  <h2>Параметры соляра</h2>
+  <p>Цикл {{ order.solar_options.year }} · {{ order.solar_options.city }} · {{ order.solar_options.timezone }}</p>
+</div>
+{% endif %}
+{% endblock %}

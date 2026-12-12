@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Мои пробы{% endblock %}
+{% block content %}
+{% from "_practice_queue.html" import next_review with context %}
+{% if trial_reviews %}
+<section class="panel practice-queue" aria-labelledby="trial-review-heading">
+  <h2 id="trial-review-heading">Назначенные сверки</h2>
+  <a class="secondary action" href="/shop/{{ bot.id }}/trials/calendar.ics">Скачать даты (.ics)</a>
+  <ul>{% for item in trial_reviews %}{{ next_review(item) }}{% endfor %}</ul>
+</section>
+{% endif %}
+<section class="panel orders">
+  <h1>Мои пробы</h1>
+  {% if trials %}
+    {% include "_trial_list.html" %}
+    {% if more_trials %}<a class="secondary action" href="?before={{ more_trials }}">Более ранние пробы</a>{% endif %}
+  {% else %}
+    <p>Здесь появятся упражнения, которые ты сохранишь из каталога в этом браузере.</p>
+    <a class="secondary action" href="/shop/{{ bot.id }}">Выбрать отчёт</a>
+  {% endif %}
+  {% if request.query_params.get('before') %}<a class="secondary action" href="/shop/{{ bot.id }}/trials">Последние пробы</a>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.sh text eol=lf
+.githooks/* text eol=lf
+*.ps1 text eol=lf
+templates/miniapp/**/*.js text eol=crlf
+templates/miniapp/miniapp.js text eol=crlf
+*.pdf binary
+*.webp binary
+*.jpg binary
+*.png binary
+*.woff2 binary

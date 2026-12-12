@@ -1,0 +1,46 @@
+<section class="report-section child-observations{% if child_observations.support_review %} with-support-review{% endif %}" aria-labelledby="child-observations-title">
+  {{ chapter_heading("Лист наблюдений на неделю", "child-observations-title") }}
+  <p class="lead">Упражнение для взрослого · {{ child_observations.age_band }}{% if child_observations.focus_label %} · {{ child_observations.focus_label }}{% endif %}</p>
+  {% if child_observations.support_review %}
+  <p>Запишите два обычных эпизода и два похожих с одним изменением. Выберите спокойное время и дайте ребёнку возможность остановиться.</p>
+  {% else %}
+  <p>Запишите два обычных эпизода, затем два похожих эпизода с новым условием. Выберите спокойный момент. Если ребёнок хочет остановиться, предложите вернуться к занятию в другой день.</p>
+  {% endif %}
+  <dl class="child-observation-guide">
+    <dt>Выберите ситуацию</dt><dd>{{ child_observations.situation }}</dd>
+    <dt>Измените одно условие</dt><dd>{{ child_observations.change }}</dd>
+    <dt>Что записать</dt><dd>{{ child_observations.observe }}</dd>
+  </dl>
+  <p class="child-observation-example"><strong>Пример записи</strong> {{ child_observations.example }}
+    {% if child_observations.comparison_example %}<a href="#child-comparison-example-title">Заполненный лист</a>{% endif %}
+  </p>
+  <table class="child-observation-table" aria-label="Четыре эпизода за неделю">
+    <thead><tr><th scope="col">Эпизод</th><th scope="col">День и обстановка</th><th scope="col">Что сделал или сказал ребёнок</th></tr></thead>
+    <tbody>
+      {% for row in child_observations.rows %}
+      <tr><th scope="row">{{ row }}</th><td></td><td></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if child_observations.support_review %}
+  <p><strong>В конце недели</strong> Сравните похожие эпизоды. Учтите время и обстановку. Выберите одно условие для следующей пробы.</p>
+  {% else %}
+  <p><strong>В конце недели</strong> Сравните записи. Учтите время дня и настроение. Решите, какое условие повторить или что упростить. Если результат пока неясен, выберите ещё одну похожую ситуацию.</p>
+  {% endif %}
+  <p class="child-observation-decision"><strong>Решение на следующую неделю</strong></p>
+  <div class="child-observation-lines" aria-hidden="true"></div>
+  {% if child_observations.support_review %}
+  {% set review = child_observations.support_review %}
+  <aside class="child-support-review">
+    <h3>{% if practice_link and practice_link.exercise_url("support") %}<a href="{{ practice_link.exercise_url('support') }}">{{ review.heading }}</a>{% else %}{{ review.heading }}{% endif %}</h3>
+    <p>{{ review.action }}</p>
+    <p><strong>Пример</strong> {{ review.example }}</p>
+  </aside>
+  {% endif %}
+  {% if practice_link and practice_link.child_observations_url %}
+  <div class="plan-return">
+    <a class="plan-return-button" href="{{ practice_link.child_observations_url }}">Открыть лист наблюдений онлайн</a>
+    {% if child_observations.support_review %}<p class="plan-calendar">Запишите день, месяц и год в «Сверке поддержки», чтобы добавить повторную проверку в календарь.</p>{% endif %}
+  </div>
+  {% endif %}
+</section>

@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block title %}Отчёт #{{ report.id }}{% endblock %}
+{% block content %}
+<div class="grid">
+  <div class="card"><h2>{{ report.title }}</h2><p>bot #{{ report.bot_id }} · user #{{ report.user_id }} · order #{{ report.order_id }}<br>product: {{ report.product_code }}<br>status: <span class="badge {% if report.status=='ready' %}success{% elif report.status in ['failed','pdf_failed','failed_quality_check'] %}danger{% endif %}">{{ report.status }}</span><br>quality: <span class="badge {% if report.quality_status=='passed' %}success{% elif report.quality_status=='failed' %}danger{% endif %}">{{ report.quality_status or '—' }}</span> · score {{ report.quality_score or '—' }}<br>AI: {{ report.ai_model or '—' }} · prompt {{ report.prompt_version or '—' }}</p><div class="actions"><form method="post" action="/admin/reports/{{ report.id }}/resend"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn secondary">resend report</button></form><form method="post" action="/admin/reports/{{ report.id }}/regenerate"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn ghost">regenerate latest active prompt</button></form></div></div>
+  <div class="card"><h2>Файлы отчёта</h2>
+    {% if pdf_available %}<p><a class="btn" href="/admin/reports/{{ report.id }}/download">Скачать PDF</a></p>
+    {% elif report.pdf_file_path %}<p class="badge danger">PDF отсутствует в хранилище</p>
+    {% else %}<p class="muted">PDF ещё не создан.</p>{% endif %}
+    {% if html_available %}<p><a class="btn secondary" href="/admin/reports/{{ report.id }}/html">Открыть HTML</a></p>{% endif %}
+    {% if report.telegram_pdf_delivery %}
+    <p>Автоматическая отправка в Telegram · {{ telegram_statuses.get(report.telegram_pdf_delivery, report.telegram_pdf_delivery) }}</p>
+    <p>Попыток · {{ report.telegram_pdf_attempt_count }}{% if report.telegram_pdf_retry_at %}<br>Следующая попытка · {{ report.telegram_pdf_retry_at|delivery_time_utc }}{% endif %}</p>
+    {% endif %}
+    <p><a href="/admin/delivery?bot_id={{ report.bot_id }}">К диагностике выдачи</a></p>
+  </div>
+</div>
+{% if ai_generation %}<div class="grid section"><div class="card"><h2>AI generation</h2><p>provider: <b>{{ ai_generation.provider }}</b><br>model: {{ ai_generation.model or '—' }}<br>prompt id: {{ ai_generation.prompt_id or '—' }}<br>prompt version: {{ ai_generation.prompt_version or '—' }}<br>tokens: {{ ai_generation.input_tokens or 0 }} in / {{ ai_generation.output_tokens or 0 }} out<br>cost estimate: {{ ai_generation.cost_estimate or '0' }}</p></div><div class="card"><h2>Quality warnings/errors</h2><p><b>Warnings</b></p><div class="pre">{{ ai_generation.quality_warnings or report.quality_warnings or [] }}</div><p><b>Errors</b></p><div class="pre">{{ ai_generation.quality_errors or report.quality_errors or [] }}</div></div></div>{% endif %}
+<h2 class="section">Текст отчёта</h2><div class="pre">{{ report.content_text or '—' }}</div>
+{% endblock %}

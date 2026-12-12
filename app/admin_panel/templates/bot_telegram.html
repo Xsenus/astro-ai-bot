@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+{% block title %}Telegram runtime · {{ bot.name }}{% endblock %}
+{% block content %}
+<p><a class="btn ghost" href="/admin/bots/{{ bot.id }}">← к боту</a></p>
+<div class="grid">
+  <div class="card">
+    <h2>Runtime settings</h2>
+    <p>Bot: <b>{{ bot.name }}</b> · #{{ bot.id }}</p>
+    <p>runtime status: <span class="badge {% if runtime_info.runtime_status in ['configured','webhook-ready','polling-ready'] %}success{% else %}warning{% endif %}">{{ runtime_info.runtime_status }}</span></p>
+    <p>has token: {{ 'yes' if runtime_info.has_token else 'no' }} · token: {{ runtime_info.token_mask }}</p>
+    <p>live calls allowed: {{ runtime_info.live_calls_allowed }}<br>delivery enabled: {{ runtime_info.delivery_enabled }}<br>polling allowed: {{ runtime_info.polling_allowed }}<br>webhook enabled: {{ runtime_info.webhook_enabled }}</p>
+    {% if runtime_info.last_runtime_error %}<p class="danger">{{ runtime_info.last_runtime_error }}</p>{% endif %}
+    <p class="muted">last update: {{ runtime_info.last_update_at or '—' }}</p>
+    <form method="post" action="/admin/bots/{{ bot.id }}/telegram/check"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn secondary">Проверить webhook config</button></form>
+  </div>
+  <div class="card">
+    <h2>Webhook URL</h2>
+    <p><b>URL without path secret:</b><br><code>{{ runtime_info.webhook_url }}</code></p>
+    <p><b>URL with path secret:</b><br><code>{{ runtime_info.webhook_url_with_secret }}</code></p>
+    <p>secret: {{ runtime_info.webhook_secret_mask }}</p>
+    <form method="post" action="/admin/bots/{{ bot.id }}/telegram/generate-secret"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn warning">Сгенерировать новый webhook secret</button></form>
+  </div>
+  <div class="card">
+    <h2>Recommended setWebhook</h2>
+    <p class="muted">Команда показана как safe helper. Она не выполняется автоматически.</p>
+    <code>{{ recommended_set_webhook }}</code>
+    <p class="muted">При ALLOW_LIVE_TELEGRAM_CALLS=false live getMe/setWebhook не вызываются.</p>
+  </div>
+  <div class="card">
+    <h2>Environment</h2>
+    <p><code>BOT_POLLING_ENABLED={{ settings.bot_polling_enabled | lower }}</code></p>
+    <p><code>BOT_WEBHOOK_ENABLED={{ settings.bot_webhook_enabled | lower }}</code></p>
+    <p><code>ALLOW_LIVE_TELEGRAM_CALLS={{ settings.allow_live_telegram_calls | lower }}</code></p>
+    <p><code>TELEGRAM_WEBHOOK_BASE_URL={{ settings.telegram_webhook_base_url }}</code></p>
+  </div>
+</div>
+<div class="grid section">
+  <div class="card">
+    <h2>Симулировать отправку сообщения</h2>
+    <form method="post" action="/admin/bots/{{ bot.id }}/telegram/simulate-message">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Telegram ID <input name="telegram_id" value="900000001"></label>
+      <label>Text <textarea name="text">Тестовое сообщение от ASTRO AI</textarea></label>
+      <button class="btn">Симулировать отправку</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Симулировать отправку PDF</h2>
+    <form method="post" action="/admin/bots/{{ bot.id }}/telegram/simulate-pdf">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Telegram ID <input name="telegram_id" value="900000001"></label>
+      <button class="btn">Симулировать PDF</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

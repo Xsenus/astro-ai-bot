@@ -1,0 +1,66 @@
+{% macro next_review(item, include_order=true) %}
+  <li>
+    <div>
+      {% if item.kind == 'trial' %}<p>{{ item.trial.title }} · бесплатная проба</p>
+      {% elif include_order %}
+      <p>{% if item.kind == 'aspect' %}{{ item.report.title }} · {{ item.aspect_review.chart_title }}{% else %}{{ item.order.product.title }}{% endif %} · заказ №{{ item.order.id }}{% if item.kind in ('solar', 'solar-measurement') %} · период {{ item.period }}{% endif %}</p>
+      {% elif item.kind == 'aspect' %}<p>{{ item.aspect_review.chart_title }}</p>
+      {% elif item.kind in ('solar', 'solar-measurement') %}<p>Период {{ item.period }}</p>
+      {% endif %}
+      <h3>{{ item.next_title }}</h3>
+      {% if item.kind == 'solar-measurement' %}<p>Заполнено {{ item.progress }}</p>{% endif %}
+      {% if item.kind == 'unfinished-month' %}
+      <p class="practice-queue-date">Шаг без итога</p>
+      {% elif item.next_review_on %}
+      <time datetime="{{ item.next_review_on }}">Сверка {{ item.next_review_on|practice_day }}</time>
+      {% else %}
+      <p class="practice-queue-date">Дата не выбрана</p>
+      {% endif %}
+    </div>
+    {% if item.kind == 'trial' %}
+    <a class="secondary action" href="/shop/{{ bot.id }}/trials/{{ item.trial.id }}#trial-notes"
+       aria-label="К сверке пробы «{{ item.next_title }}»">К сверке пробы</a>
+    {% elif item.kind == 'aspect' %}
+    {% set key = item.aspect_review.aspect_key %}
+    <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ item.order.id }}?aspect={{ key }}#aspect-{{ key }}"
+       aria-label="К сверке аспекта «{{ item.next_title }}» · {{ item.aspect_review.chart_title }} · заказ №{{ item.order.id }}">К сверке аспекта</a>
+    {% elif item.kind == 'solar' %}
+    <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ item.order.id }}/solar-journal?period={{ item.period }}#solar-period-{{ item.period }}"
+       aria-label="К годовой сверке «{{ item.next_title }}» · заказ №{{ item.order.id }}">К годовой сверке</a>
+    {% elif item.kind == 'solar-measurement' %}
+    <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ item.order.id }}/solar-journal?period={{ item.period }}&amp;measurement=1#solar-measurement-{{ item.period }}"
+       aria-label="Дополнить замеры · период {{ item.period }} · заказ №{{ item.order.id }}">Дополнить замеры</a>
+    {% elif item.kind in ('report-month', 'unfinished-month') %}
+    {% set action = 'Дописать итог' if item.kind == 'unfinished-month' else ('К сверке месяца' if item.paired else 'К личному месяцу') %}
+    <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ item.order.id }}/months?period={{ item.period }}{% if item.kind == 'unfinished-month' %}#report-month-note{% endif %}"
+       aria-label="{{ action }} «{{ item.next_title }}» · заказ №{{ item.order.id }}">{{ action }}</a>
+    {% elif item.kind == 'report-year' %}
+    <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ item.order.id }}/months?period={{ item.period }}&amp;year_review=1#report-year-review"
+       aria-label="К итогу года · заказ №{{ item.order.id }}">К итогу года</a>
+    {% elif item.kind == 'report-year-followup' %}
+    <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ item.order.id }}/months?period={{ item.period }}&amp;year_review=1#report-year-followup"
+       aria-label="К сверке шага после итогов года · заказ №{{ item.order.id }}">К сверке шага</a>
+    {% elif item.kind == 'finance' %}
+    <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ item.order.id }}/practice?finance_day={{ item.next_review_on }}#finance-date-{{ item.next_review_on }}"
+       aria-label="К финансовой сверке «{{ item.next_title }}» · заказ №{{ item.order.id }}">К финансовой сверке</a>
+    {% elif item.kind == 'finance-followup' %}
+    <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ item.order.id }}/practice?measurements=1#finance-followup"
+       aria-label="К сверке своего шага · заказ №{{ item.order.id }}">К сверке своего шага</a>
+    {% elif item.kind == 'finance-repeat' %}
+    <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ item.order.id }}/practice?measurements=1#finance-measurement-{{ item.next_week }}"
+       aria-label="К повторному замеру · заказ №{{ item.order.id }}">К повторному замеру</a>
+    {% elif item.kind == 'child-support' %}
+    <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ item.order.id }}/practice?support=1#child-support-outcome"
+       aria-label="К сверке поддержки · заказ №{{ item.order.id }}">К сверке поддержки</a>
+    {% elif item.kind == 'pair-checkin' %}
+    <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ item.order.id }}/practice?pair=1#pair-checkin"
+       aria-label="Записать итог сверки · заказ №{{ item.order.id }}">Записать итог сверки</a>
+    {% elif item.kind == 'practice-revisit' %}
+    <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ item.order.id }}/practice?repeat=1#practice-repeat"
+       aria-label="К сверке повтора · заказ №{{ item.order.id }}">К сверке повтора</a>
+    {% else %}
+    <a class="secondary action" href="/shop/{{ bot.id }}/orders/{{ item.order.id }}/practice#week-{{ item.next_week }}"
+       aria-label="К упражнению «{{ item.next_title }}» · заказ №{{ item.order.id }}">К упражнению</a>
+    {% endif %}
+  </li>
+{% endmacro %}

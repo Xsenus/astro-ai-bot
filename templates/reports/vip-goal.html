@@ -1,0 +1,20 @@
+{% set goal = vip_start.goal %}
+<section class="report-section vip-goal" aria-labelledby="vip-goal-heading">
+  {{ chapter_heading(goal.title, "vip-goal-heading") }}
+  {% if goal.step.basis %}<p class="number-method">{{ goal.step.basis }}</p>{% endif %}
+  <p class="lead">{{ goal.step.action }}</p>
+  <p><strong>Что считать результатом</strong> {{ goal.step.result }}</p>
+  <div class="vip-goal-fields">
+    {% for label, hint in goal.fields %}
+    <article>
+      <h3>{{ label }}</h3>
+      <p>{{ hint }}</p>
+      {% for _ in range(4) %}<div class="vip-goal-line" aria-hidden="true"></div>{% endfor %}
+    </article>
+    {% endfor %}
+  </div>
+  {% set goal_link = practice_link.exercise_url('vipgoal') if practice_link else none %}
+  {% if goal_link %}
+  <div class="plan-return"><a class="plan-return-button" href="{{ goal_link }}">Открыть план в дневнике</a></div>
+  {% endif %}
+</section>

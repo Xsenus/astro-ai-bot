@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <style>{{ report_css | safe }}</style>
+</head>
+<body class="theme-{{ visual_theme }}">
+  {% include "cover.html" %}
+
+  {% macro section_mark() -%}
+    <svg class="section-mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      {% if visual_theme == "eclipse" %}
+        <circle cx="20" cy="20" r="9"/><circle cx="20" cy="20" r="6.5" fill="currentColor" stroke="none"/>
+        <path d="M20 3v5m0 24v5M3 20h5m24 0h5M8 8l4 4m16 16 4 4M32 8l-4 4M12 28l-4 4"/>
+      {% elif visual_theme == "atlas" %}
+        <path d="M4 29 12 14 23 21 31 7 36 16M12 14l2-8"/>
+        <g fill="currentColor"><circle cx="4" cy="29" r="2"/><circle cx="12" cy="14" r="2.8"/><circle cx="23" cy="21" r="2"/><circle cx="31" cy="7" r="2.6"/><circle cx="36" cy="16" r="1.6"/><circle cx="14" cy="6" r="1.4"/></g>
+      {% elif visual_theme == "nebula" %}
+        <path d="M4 23C5 15 10 11 16 13c4-8 15-7 17 0 6 4 4 13-2 15-6 5-12 2-15 2-8 3-13-1-12-7Z"/><path d="m20 12 1.3 4.7L26 18l-4.7 1.3L20 24l-1.3-4.7L14 18l4.7-1.3Z" fill="currentColor"/>
+      {% elif visual_theme == "lunar" %}
+        <path d="M25 6A15 15 0 1 0 32 29 14 14 0 0 1 25 6Z" fill="currentColor"/><circle cx="31" cy="12" r="1.8"/>
+      {% elif visual_theme == "comet" %}
+        <circle cx="11" cy="29" r="5" fill="currentColor"/><path d="m13 22 20-15M17 26l19-11M9 21l16-14"/>
+      {% elif visual_theme == "dawn" %}
+        <path d="M3 27c10 0 10-15 19-15 7 0 7 11 15 11M3 31c10 0 11-14 19-14 7 0 7 10 15 10M3 22c10 0 10-15 19-15 7 0 7 10 15 10"/>
+      {% elif visual_theme == "mars" %}
+        <circle cx="20" cy="20" r="14"/><path d="M7 17q6 4 12-1t14-1M8 23q6 5 15 0t10 0M14 29q5 3 12 0"/>
+      {% elif visual_theme == "binary" %}
+        <circle cx="13" cy="22" r="7" fill="currentColor"/><circle cx="28" cy="15" r="4"/><path d="M5 29C-1 12 26 2 35 12M35 19c3 9-16 17-24 15" stroke-dasharray="2 2"/>
+      {% elif visual_theme == "blueprint" %}
+        <circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="8" stroke-dasharray="2 2"/><path d="M2 20h10m16 0h10M20 2v10m0 16v10"/>
+      {% elif visual_theme == "zodiac" %}
+        <circle cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="12" stroke-dasharray="1 2"/><path d="m12 24 4-9 7 6 4-7"/><g fill="currentColor"><circle cx="12" cy="24" r="1.5"/><circle cx="16" cy="15" r="1.5"/><circle cx="23" cy="21" r="1.5"/><circle cx="27" cy="14" r="1.5"/></g>
+      {% elif visual_theme == "ocean" %}
+        <path d="M26 5a8 8 0 1 0 5 12A8 8 0 0 1 26 5Z" fill="currentColor"/><path d="M2 23q5 5 10 0t10 0 10 0l5 1M2 29q5 5 10 0t10 0 10 0l5 1"/>
+      {% else %}
+        <circle cx="20" cy="20" r="9"/><ellipse cx="20" cy="20" rx="17" ry="4.5" transform="rotate(-28 20 20)"/><circle cx="32" cy="8" r="1.4" fill="currentColor"/>
+      {% endif %}
+    </svg>
+  {%- endmacro %}
+  {% set chapters = [] %}
+  {% macro chapter_heading(heading, anchor, level=2) -%}
+    {% set _ = chapters.append((heading, anchor)) %}
+    {% if product_code != "free_mini_report" %}<div class="chapter-title">{% endif %}
+      <h{{ level }} id="{{ anchor }}">{% if level == 2 %}{{ section_mark() }}{% endif %}{{ heading }}</h{{ level }}>
+      {% if product_code != "free_mini_report" %}
+        <a class="chapter-contents-link" href="#report-contents">К содержанию</a>
+      </div>
+      {% endif %}
+  {%- endmacro %}
+  {% macro section_body(section) -%}
+    {% for item in section.paragraphs %}<p>{{ item }}</p>{% endfor %}
+    {% if section.bullets %}
+      <ul class="styled-list">{% for item in section.bullets %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% endif %}
+  {%- endmacro %}
+  {% set opening %}
+  {% if vip_start %}
+    {% include "vip-start.html" %}
+    {% include "vip-goal.html" %}
+  {% endif %}
+  {% endset %}
+  {% macro reading_guide() %}
+  <section class="report-section{% if vip_start %} vip-reading-guide{% endif %}">
+    <h2>{{ section_mark() }}Как читать отчёт</h2>
+    {% if comparison %}
+      <p class="lead">Прочитайте обзор первой анкеты и выберите одну ситуацию из совместных упражнений.{% if pair_numerology %} В разделе «Числа для двоих» есть вопросы по обеим датам рождения.{% endif %} Обе карты доступны в конце отчёта.</p>
+    {% elif vip_start %}
+      <p class="lead">Выберите первый шаг в начале отчёта. Затем прочитайте главу по его теме и назначьте дату сверки в плане.</p>
+    {% elif practice_plan %}
+      <p class="lead">Начните с краткого обзора, затем выберите один шаг из плана на четыре недели.</p>
+    {% else %}
+      <p class="lead">Начните с краткого обзора и выберите в чеклисте один шаг.</p>
+    {% endif %}
+    {% if practice_plan and not vip_start %}
+    {% set first = practice_plan[0] %}
+    <aside class="first-practice">
+      <h3>Первая неделя · {{ first.title }}</h3>
+      {% if first.basis %}<p class="plan-basis">{{ first.basis }}</p>{% endif %}
+      <p>{{ first.action }}</p>
+      <p><strong>Что записать</strong> {{ first.result }}</p>
+      <div class="first-practice-links">
+        {% if practice_link and practice_link.result_url(1) %}
+        <a href="{{ practice_link.result_url(1) }}">К записи первой недели</a>
+        {% endif %}
+        <a href="#report-practice-week-1">К первой неделе в PDF</a>
+      </div>
+    </aside>
+    {% endif %}
+    {% if product_code != "free_mini_report" %}
+      {% include "report-contents.html" %}
+    {% endif %}
+    {% if profile.timezone and profile.timezone != calculation_zone %}<p class="profile-timezone">Часовой пояс рождения: {{ profile.timezone }}</p>{% endif %}
+    <div class="notice-card">
+      <h3>{{ "Как рассчитан этот отчёт" if calculation_facts else "Важно о точности" }}</h3>
+      {% if calculation_facts %}
+      <dl class="calculation-facts">
+        {% for label, value in calculation_facts %}
+        <dt>{{ label }}</dt><dd>{{ value }}</dd>
+        {% endfor %}
+      </dl>
+      {% endif %}
+      <p>{{ calculation_note }}</p>
+      {% if product_code == "finance_report" and chart_figures and not profile.birth_time %}
+        <p>Календарь с персональными датами рассчитывается по анкете с точным временем рождения. План на четыре недели доступен по дате рождения.</p>
+      {% endif %}
+      <p class="disclaimer">{{ theme.disclaimer_text }}</p>
+    </div>
+  </section>
+  {% endmacro %}
+  {% set report_sections %}
+  <section class="report-section">
+    {{ chapter_heading("Обзор первой анкеты" if comparison else "Краткий обзор", "report-overview") }}
+    <div class="insight-grid">
+      {% for card in insight_cards %}
+        <article class="insight-card">
+          <h3>{{ card.label }}</h3>
+          <p>{{ card.text }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="report-section">
+    {{ chapter_heading("Личный разбор первой анкеты" if comparison else "Ваш персональный разбор", "report-analysis") }}
+    {% for section in sections %}
+      <article class="section-card">
+        {% if vip_start and section.heading in ("Финансы", "Отношения", "Соляр") %}
+          {{ chapter_heading(section.heading, "report-analysis-" ~ loop.index, level=3) }}
+        {% else %}
+          <h3>{{ section.heading }}</h3>
+        {% endif %}
+        {{ section_body(section) }}
+      </article>
+    {% endfor %}
+  </section>
+
+  {% if comparison %}
+    {% if comparison.practices %}{% include "pair-exercises.html" %}{% endif %}
+    {% if comparison.perspectives %}{% include "pair-perspectives.html" %}{% endif %}
+  {% endif %}
+
+  {% if child_observations %}
+    {% include "child-observations.html" %}
+    {% if child_observations.comparison_example %}{% include "child-comparison-example.html" %}{% endif %}
+  {% endif %}
+  {% if pair_conversation %}{% include "pair-conversation.html" %}{% endif %}
+  {% if pair_conversation and pair_conversation.worked_example %}{% include "pair-worked-example.html" %}{% endif %}
+  {% if relationship_practice and request_review %}{% include "relationship-request.html" %}{% endif %}
+  {% if finance_worksheet %}{% include "finance-worksheet.html" %}{% endif %}
+  {% if career_worksheet %}{% include "career-worksheet.html" %}{% endif %}
+
+  <section class="report-section practice-section{% if practice_plan %} has-practice-plan{% endif %}">
+    {% if practice_plan %}
+      {% include "practice-plan.html" %}
+    {% else %}
+    {{ chapter_heading("Рекомендации и чеклист", "report-checklist") }}
+    <div class="recommendations">
+      {% for rec in recommendations %}
+        <div class="rec-card"><h3>Шаг {{ loop.index }}</h3><p>{{ rec }}</p></div>
+      {% endfor %}
+    </div>
+    <div class="checklist-card">
+      <h3>Итоговый чеклист</h3>
+      <ul class="checklist">{% for item in checklist %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    <div class="report-ending">
+      <div class="final-cta">
+        <h3>{{ "Как использовать отчёт" if product_code == "vip_all_reports" else "Продолжить разбор" }}</h3>
+        <p>{{ upsell }}</p>
+        {% if theme.contact_text %}<p>{{ theme.contact_text }}</p>{% endif %}{% if theme.support_url %}<p>Поддержка: {{ theme.support_url }}</p>{% endif %}
+      </div>
+      {% if product_code != "free_mini_report" %}<div class="closing-art" aria-hidden="true">{{ closing_art }}</div>{% endif %}
+    </div>
+  </section>
+
+  {% if finance_calendar %}{% include "finance-calendar.html" %}{% endif %}
+  {% if solar_reviews %}{% include "solar-reviews.html" %}{% endif %}
+  {% if solar_months and solar_months.goal_example %}{% include "solar-goal-example.html" %}{% endif %}
+  {% if solar_months and solar_months.periods and solar_months.periods[0].roadmap_step %}
+    {% include "solar-roadmap.html" %}
+  {% endif %}
+  {% if solar_months %}{% include "solar-months.html" %}{% endif %}
+
+  {% if pair_numerology %}
+    {% set pair_names = [((profile.name or "")|trim).split(), ((profile.partner_name or "")|trim).split()] %}
+    {% set pair_month_labels = [(pair_names[0] or [""])[0], (pair_names[1] or [""])[0]] %}
+    {% if not pair_month_labels[0] or not pair_month_labels[1]
+          or pair_month_labels[0]|lower == pair_month_labels[1]|lower
+          or pair_month_labels[0]|length > 16 or pair_month_labels[1]|length > 16 %}
+      {% set pair_month_labels = ["Первая анкета", "Вторая анкета"] %}
+    {% endif %}
+    {% include "pair-numerology.html" %}
+  {% elif numerology %}
+    {% include "numerology.html" %}
+  {% endif %}
+  {% if year_cycle %}{% include "numerology-cycle.html" %}{% endif %}
+  {% if number_year %}
+    {% include "numerology-year.html" %}
+    {% if number_year[0].paired %}
+      {% include "pair-year-practice.html" %}
+    {% else %}
+      {% include "personal-year-practice.html" %}
+    {% endif %}
+  {% endif %}
+  {% if quarter_example %}{% include "quarter-review-example.html" %}{% endif %}
+
+  {% for figure in chart_figures %}
+    {% include "chart-figure.html" %}
+  {% endfor %}
+  {% if comparison %}{% include "relationship-comparison.html" %}{% endif %}
+  {% if aspect_observations %}{% include "aspect-practices.html" %}{% endif %}
+  {% if calculation_sections %}
+  <section class="report-section calculation-appendix">
+    {{ chapter_heading("Детали расчёта", "report-calculation-details") }}
+    {% for section in calculation_sections %}
+      <article class="section-card">
+        <h3>{{ section.heading }}</h3>
+        {{ section_body(section) }}
+      </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% for section in purpose_sections %}
+  <section class="report-section report-purpose">
+    <h3>{{ section.heading }}</h3>
+    {{ section_body(section) }}
+  </section>
+  {% endfor %}
+  <footer class="footer">
+    <span>{{ theme.footer_text }}</span>
+    {% if product_code != "free_mini_report" %}<a href="#report-contents">К содержанию</a>{% endif %}
+    <span>{{ generated_at | date_ru }}</span>
+  </footer>
+  {% endset %}
+  <main class="report-content">
+    {{ opening }}
+    {{ reading_guide() }}
+    {{ report_sections }}
+  </main>
+</body>
+</html>

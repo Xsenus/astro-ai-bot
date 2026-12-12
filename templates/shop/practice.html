@@ -1,0 +1,1000 @@
+{% extends "base.html" %}
+{% from "_finance_comparison.html" import finance_comparison %}
+{% block title %}План по заказу №{{ order.id }}{% endblock %}
+{% block scripts %}
+  {% if practice.pair_cards %}
+    <script defer src="/report-assets/pair-card-copy.js?v=1"></script>
+  {% endif %}
+  {% if practice.pair_conversation or practice.relationship_practice or practice.child_observations or practice.vip_start or practice.finance_calendar or practice.finance_worksheet or practice.weeks|selectattr('career_note')|list or practice.weeks|selectattr('entry')|list|length > 1 %}
+    <script defer src="/report-assets/shop-practice.js?v=practice-comparison-child-episode-review-vip-goal"></script>
+  {% endif %}
+{% endblock %}
+{% block content %}
+{% from "_transit_aspect.html" import transit_aspect %}
+{% set order_path = "/shop/" ~ bot.id ~ "/orders/" ~ order.id %}
+{% set child_review = practice.child_observations.support_review if practice.child_observations else none %}
+{% set plan_path = order_path ~ "/practice" %}
+<section class="panel practice-intro">
+  <a class="practice-back" href="{{ order_path }}">← К заказу №{{ order.id }}</a>
+  <h1>План на четыре недели</h1>
+  <p>{{ report.title }}</p>
+  {% if practice.summary.source == "additional" %}<p>Дополнительная практика для этого отчёта.</p>{% endif %}
+  {% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
+  {% if entry_draft and entry_draft.previous %}
+    <p class="notice" role="alert">{{ entry_draft.error }}</p>
+    {% if entry_draft.text %}<p class="practice-result-saved">{{ entry_draft.text }}</p>{% endif %}
+  {% endif %}
+  <div class="practice-meter">
+    <progress max="4" value="{{ practice.summary.completed }}" aria-label="Выполненные недели"></progress>
+    <span>{{ practice.summary.completed }} из 4 выполнено</span>
+  </div>
+  {% if practice.summary.started and practice.summary.next_week %}
+    <p>Следующая неделя · <a href="#week-{{ practice.summary.next_week }}">{{ practice.summary.next_title }}</a>
+      {% if practice.summary.next_review_on %} · сверка {{ practice.summary.next_review_on|practice_day }}{% endif %}</p>
+  {% endif %}
+  <p><a class="secondary action" href="{{ order_path }}/reviews">Сверки этого отчёта</a></p>
+  <form method="post" action="{{ plan_path }}" id="schedule" class="practice-schedule">
+    <input name="csrf" value="{{ csrf }}" type="hidden">
+    <input name="plan_key" value="{{ practice.plan_key }}" type="hidden">
+    <label for="practice-start">Дата начала
+      <input id="practice-start" name="day" type="date" max="{{ max_start }}" value="{{ practice.starts_on or '' }}" required>
+    </label>
+    <button class="secondary action" type="submit">Сохранить дату</button>
+  </form>
+  {% if practice.starts_on %}
+  <div class="practice-calendar-export">
+    <a class="secondary action" href="{{ order_path }}/practice-calendar.ics" download>Скачать 4 даты сверки</a>
+    <p>Открой файл .ics в своём календаре. При переносе плана скачай файл заново и удали прежние события.</p>
+  </div>
+  {% endif %}
+</section>
+{% if practice.vip_start %}
+<section id="vip-start" class="panel practice-intro practice-conversation" aria-labelledby="vip-start-heading">
+  <h2 id="vip-start-heading">С чего начать</h2>
+  <p>Выбери одну тему. В заметке запиши, когда начнёшь, сколько времени выделишь и по какому факту оценишь результат.</p>
+  {% for choice in practice.vip_start.choices %}
+    <details class="practice-vip-choice" name="practice-vip-topics">
+      <summary>{{ choice.topic }}</summary>
+      {% if choice.basis %}<p class="practice-basis">{{ choice.basis }}</p>{% endif %}
+      <p>{{ choice.action }}</p>
+      <p><strong>Что записать</strong> {{ choice.result }}</p>
+      <div class="shop-actions">
+        <button class="secondary action" type="button" data-week="{{ choice.week }}"
+                data-practice-template="{{ choice.note_template }}" hidden>Запланировать этот шаг</button>
+        <a data-practice-template-fallback class="secondary action" href="#week-{{ choice.week }}">К записи в плане</a>
+      </div>
+    </details>
+  {% endfor %}
+  {% if practice.vip_start.month %}
+    <aside class="practice-basis">
+      <h3>Вопрос личного месяца · {{ practice.vip_start.month.label }}</h3>
+      <p>{{ practice.vip_start.month.question }}</p>
+      <p>{{ practice.vip_start.month.formula }}</p>
+    </aside>
+  {% endif %}
+  {% set goal = practice.vip_start.goal %}
+  <details id="vip-goal" class="practice-vip-choice">
+    <summary>{{ goal.title }}</summary>
+    <p>{{ goal.step.action }}</p>
+    <dl>
+      {% for label, hint in goal.fields %}
+      <dt><strong>{{ label }}</strong></dt><dd>{{ hint }}</dd>
+      {% endfor %}
+    </dl>
+    <div class="shop-actions">
+      <button class="secondary action" type="button" data-week="{{ goal.week }}" data-practice-template="{{ goal.note_template }}"
+              data-practice-marker="{{ goal.note_marker }}" hidden>Добавить план в запись</button>
+      <a data-practice-template-fallback class="secondary action" href="#week-{{ goal.week }}">К записи в плане</a>
+    </div>
+  </details>
+</section>
+{% endif %}
+{% if practice.finance_calendar %}
+{% set dates = practice.finance_calendar %}
+{% set selected_date = dates.events | selectattr('day', 'equalto', finance_day) | first | default(none) if finance_day is defined else none %}
+<section id="finance-dates" class="panel practice-intro practice-finance" aria-labelledby="finance-dates-heading">
+  <h2 id="finance-dates-heading">Финансовые даты отчёта</h2>
+  <p>{{ dates.start_date|practice_day }} – {{ dates.end_date|practice_day }} · {{ dates.timezone }}</p>
+  <details id="finance-dates-details"{% if selected_date %} open{% endif %}>
+    <summary>Даты и вопросы</summary>
+    <ol class="practice-finance-list">
+      {% for event in dates.events %}
+      <li id="finance-date-{{ event.day }}" tabindex="-1">
+        <time datetime="{{ event.day }}">{{ event.day|practice_day }}</time>
+        <h3>{{ event.topic }}</h3>
+        {% if event.repeat_of %}<p><a href="#finance-date-{{ event.repeat_of }}">Предыдущая сверка · {{ event.repeat_of|practice_day }}</a></p>{% endif %}
+        {{ transit_aspect(event.transit_details, bot.id) }}
+        <p>{{ event.question }}</p>
+        {% if event.measure %}<p>{{ event.measure }}</p>{% endif %}
+        {% if event.recorded %}
+        <p class="muted">Запись сохранена</p>
+        <a class="secondary action" data-open-practice-result href="#result-{{ event.week }}">Открыть запись</a>
+        {% elif event.week %}
+        <div class="shop-actions">
+          <button class="secondary action" type="button" data-week="{{ event.week }}"
+                  data-practice-template="{{ event.note_template }}" data-practice-marker="{{ event.note_marker }}"
+                  aria-label="Записать наблюдение · {{ event.topic }} · неделя {{ event.week }}" hidden>Записать наблюдение</button>
+          <a data-practice-template-fallback class="secondary action" href="#result-{{ event.week }}">К записи за неделю {{ event.week }}</a>
+        </div>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </details>
+  <a class="secondary action" href="{{ order_path }}/practice-calendar.ics?period=finance" download>Скачать финансовые даты (.ics)</a>
+</section>
+{% endif %}
+{% if practice.finance_current_available %}
+<section id="finance-current" class="panel practice-intro practice-finance" aria-labelledby="finance-current-title">
+  <h2 id="finance-current-title">{{ "Финансовые даты периода" if current_finance_linked else "Ближайшие 30 дней" }}</h2>
+  <p>Новый период рассчитывается по карте из отчёта. Даты PDF и прошлые замеры сохранены.</p>
+  {% if current_finance %}
+  {% set has_selected_current = current_finance_day and current_finance_day in current_finance.events|map(attribute='day')|list %}
+  {% set finance_worksheet_url = order_path ~ "/practice?measurements=1#finance-worksheet" %}
+  <p>{{ current_finance.start_date|practice_day }} – {{ current_finance.end_date|practice_day }} · {{ current_finance.timezone }}</p>
+  {% if current_finance_day and not has_selected_current %}
+  <p role="status">Упражнение с этой датой недоступно. Ниже показаны данные периода.</p>
+  {% endif %}
+  {% if practice.finance_worksheet and not has_selected_current %}
+  <a href="{{ finance_worksheet_url }}">Открыть свои замеры</a>
+  {% endif %}
+  {% if current_finance.note_history %}
+  <details class="practice-result" id="finance-note-history">
+    <summary>Записанные итоги</summary>
+    <ul>
+      {% for note in current_finance.note_history %}
+      <li><a href="{{ plan_path }}?finance_current=1&amp;finance_from={{ note.start_on }}&amp;finance_day={{ note.day }}#finance-current-{{ note.day }}">{{ note.day|practice_day }} · {{ note.topic }}</a></li>
+      {% endfor %}
+    </ul>
+    <a class="secondary action" href="{{ order_path }}/practice-results.txt" download>Скачать итоги (.txt)</a>
+  </details>
+  {% endif %}
+  {% if finance_compare_topics or finance_compare_error %}
+  <section class="practice-overview" id="finance-note-compare" aria-labelledby="finance-note-compare-title">
+    <h3 id="finance-note-compare-title">Сравнить финансовые итоги</h3>
+    {% if finance_compare_topics %}
+    <ul class="shop-actions finance-compare-topics">
+      {% for topic in finance_compare_topics %}
+      <li><a class="action secondary"
+             {% if topic == finance_compare %}aria-current="true"{% endif %}
+             href="{{ plan_path }}?finance_current=1{% if current_finance_linked %}&amp;finance_from={{ current_finance.start_date }}{% endif %}&amp;finance_compare={{ topic|urlencode }}#finance-note-compare">{{ topic }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if finance_compare_error %}<p class="notice" role="alert">{{ finance_compare_error }}</p>{% endif %}
+    {% set choices = finance_compare_topics.get(finance_compare, []) %}
+    {% if choices|length > 2 %}
+    {% set selected_days = (finance_compare_result.entries|map(attribute='day')|list) if finance_compare_result else [choices[1].day, choices[0].day] %}
+    <form action="{{ plan_path }}#finance-note-compare" method="get">
+      <input type="hidden" name="finance_current" value="1">
+      <input type="hidden" name="finance_compare" value="{{ finance_compare }}">
+      {% if current_finance_linked %}<input type="hidden" name="finance_from" value="{{ current_finance.start_date }}">{% endif %}
+      <div class="solar-review-controls">
+        {% for name, label in [("finance_first", "Первая дата"), ("finance_second", "Вторая дата")] %}
+        {% set picked = selected_days[loop.index0] %}
+        <label>{{ label }}
+          <select name="{{ name }}">
+            {% for choice in choices|reverse %}
+            <option value="{{ choice.day }}"{% if choice.day == picked %} selected{% endif %}>{{ choice.day|practice_day }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        {% endfor %}
+      </div>
+      <button type="submit" class="action secondary">Сравнить даты</button>
+    </form>
+    {% endif %}
+    {% if finance_compare_result %}
+    <div class="solar-review-comparison">
+      {% for item in finance_compare_result.entries %}
+      <article class="practice-result" data-finance-compare-date="{{ item.day }}">
+        <h4>{{ item.day|practice_day }} · {{ finance_compare_result.topic }}</h4>
+        <p class="practice-result-saved">{{ item.text }}</p>
+        <a href="{{ plan_path }}?finance_current=1&amp;finance_from={{ item.start_on }}&amp;finance_day={{ item.day }}#finance-current-{{ item.day }}">Открыть итог за {{ item.day|practice_day }}</a>
+      </article>
+      {% endfor %}
+    </div>
+    <p>{{ finance_compare_result.question }}</p>
+    {% endif %}
+  </section>
+  {% endif %}
+  {% if current_finance.events %}
+  <p><a class="action secondary" href="{{ order_path }}/practice-calendar.ics?period=finance-current&amp;day={{ current_finance.start_date }}" download>Скачать период (.ics)</a></p>
+  <ol class="practice-finance-list">
+    {% for event in current_finance.events %}
+    <li id="finance-current-{{ event.day }}" tabindex="-1">
+      <time datetime="{{ event.day }}">{{ event.day|practice_day }}</time>
+      <h3>{{ event.topic }}</h3>
+      {% if event.repeat_of %}
+      <p>{% if event.repeat_of in current_finance.events|map(attribute='day') %}
+        <a href="#finance-current-{{ event.repeat_of }}">Предыдущая сверка · {{ event.repeat_of|practice_day }}</a>
+      {% else %}Предыдущая сверка · {{ event.repeat_of|practice_day }}{% endif %}</p>
+      {% endif %}
+      <p>{{ event.question }}</p>
+      {% if event.measure %}<p>{{ event.measure }}</p>{% endif %}
+      {% if event.transit_details %}
+      <details>
+        <summary>Как рассчитана дата</summary>
+        {{ transit_aspect(event.transit_details, bot.id) }}
+      </details>
+      {% endif %}
+      {% if practice.finance_worksheet and event.day == current_finance_day %}
+      <a class="action secondary" href="{{ finance_worksheet_url }}">Открыть свои замеры</a>
+      {% endif %}
+      {% if not event.published %}
+      {% if event.previous_note %}
+      <details class="practice-result" data-finance-previous-day="{{ event.day }}">
+        <summary>Прошлый итог · {{ event.previous_note.day|practice_day }}</summary>
+        <p class="practice-result-saved">{{ event.previous_note.text }}</p>
+        <p>{{ event.previous_note.question }}</p>
+      </details>
+      {% endif %}
+      {% set saved = event.note %}
+      {% set draft = finance_note_draft if finance_note_draft and finance_note_draft.day == event.day else none %}
+      <details class="practice-result"{% if draft or event.day == current_finance_day %} open{% endif %}>
+        <summary>{{ "Мой итог" if saved else "Записать итог" }}</summary>
+        {% if draft %}
+        <p class="notice" role="alert">{{ finance_note_conflict }}</p>
+        {% if saved %}<p class="practice-result-saved">{{ saved.text }}</p>{% endif %}
+        {% endif %}
+        <form method="post" action="{{ plan_path }}/finance-current/{{ event.day }}">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <input type="hidden" name="start_on" value="{{ current_finance.start_date }}">
+          <input type="hidden" name="revision" value="{{ saved.revision if saved else '' }}">
+          <label for="finance-note-{{ event.day }}">Итог за {{ event.day|practice_day }}</label>
+          <textarea id="finance-note-{{ event.day }}" name="text" maxlength="{{ finance_note_limit }}" rows="3">{{ draft.text if draft else (saved.text if saved else '') }}</textarea>
+          <p class="muted">Чтобы удалить итог, очисти поле и сохрани.</p>
+          <button class="action secondary" type="submit">{{ "Сохранить мой вариант" if draft else "Сохранить итог" }}</button>
+        </form>
+      </details>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p>{{ current_finance_empty }}</p>
+  {% endif %}
+  {% elif current_finance_linked %}
+  <p role="status">Этот период недоступен.</p>
+  {% endif %}
+  {% if current_finance_linked or not current_finance %}
+  <a class="action secondary" href="{{ plan_path }}?finance_current=1#finance-current">Рассчитать от сегодня</a>
+  {% endif %}
+</section>
+{% endif %}
+{% if practice.finance_worksheet %}
+{% set worksheet = practice.finance_worksheet %}
+<details id="finance-worksheet" class="panel practice-overview"{% if measurement_draft or measurement_open or practice.trial_finance_week %} open{% endif %}>
+  <summary>Рабочий лист проверки{% if practice.trial_finance_week %} · есть замер из пробы{% endif %}</summary>
+  <h2>{{ worksheet.label }}</h2>
+  <p>{{ worksheet.setup }}</p>
+  {% if worksheet.timeline %}<p>{{ worksheet.timeline }}</p>{% endif %}
+  {% if practice.finance_measurements %}
+  <section class="finance-measurements" aria-label="Числовые замеры">
+    {% if practice.finance_repeat %}
+    {% set repeat = practice.finance_repeat %}
+    <div class="practice-result">
+      <p>Повторный замер · неделя {{ repeat.week }}{% if repeat.review_on %} · <time datetime="{{ repeat.review_on }}">{{ repeat.review_on|practice_day }}</time>{% endif %}</p>
+      <div class="report-actions">
+        {% if repeat.review_on %}
+          <a class="action secondary" href="{{ order_path }}/practice-calendar.ics?week={{ repeat.week }}" download>Скачать дату замера (.ics)</a>
+        {% else %}
+          <a class="action secondary" href="#practice-start">Выбрать дату начала плана</a>
+        {% endif %}
+        <a class="action secondary" href="#finance-measurement-{{ repeat.week }}">К повторному замеру</a>
+      </div>
+    </div>
+    {% endif %}
+    {% if measurement_draft and measurement_draft.error %}<p class="notice" role="alert">{{ measurement_draft.error }}</p>
+    {% elif measurement_draft and measurement_draft.notice %}<p class="notice" role="status">{{ measurement_draft.notice }}</p>{% endif %}
+    <div class="finance-measurement-forms">
+      {% for phase in practice.finance_measurements.phases %}
+        {% set phase_draft = measurement_draft if measurement_draft and not measurement_draft.control and measurement_draft.week == phase.week else none %}
+        {% set phase_trial = (practice.trial_notes or {}).get(phase.week) %}
+        <form method="post" action="{{ plan_path }}/{{ phase.week }}/measurements" data-measurement-week="{{ phase.week }}" id="finance-measurement-{{ phase.week }}">
+          <h3>{{ phase.title }} · неделя {{ phase.week }}</h3>
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <input type="hidden" name="plan_key" value="{{ practice.plan_key }}">
+          <input type="hidden" name="revision" value="{{ phase.revision or '' }}">
+          {% for field in phase.fields %}
+            {% set value = phase_draft["values"][loop.index0] if phase_draft and loop.index0 < phase_draft["values"]|length else field.value %}
+            <label>{{ field.label }}
+              <input type="text" name="values" maxlength="25" inputmode="{{ field.input_mode }}" autocomplete="off" value="{{ value }}">
+              <small class="muted">{{ field.hint }}</small>
+              {% if phase_draft and phase_draft.compare and field.value != value %}
+              <small>Сохранено сейчас · {{ field.value or 'пусто' }}</small>
+              {% endif %}
+            </label>
+          {% endfor %}
+          <button type="submit" class="action secondary">{{ "Сохранить мой вариант" if phase_draft and phase_draft.error else "Сохранить замер" }}</button>
+          {% if phase_trial and phase_trial.measurement_answers %}
+          <button type="submit" class="action secondary" name="trial_revision" value="{{ phase_trial.source_revision }}">Перенести замер из пробы</button>
+          {% endif %}
+        </form>
+      {% endfor %}
+    </div>
+    {{ finance_comparison(practice.finance_measurements.comparison) }}
+    {% set review = practice.finance_measurements.review %}
+    {% if review %}
+    <section id="finance-followup" class="practice-result" aria-labelledby="finance-followup-title">
+      <h3 id="finance-followup-title">{{ review.heading }}</h3>
+      <p>{{ review.question }}</p>
+      {% if review.completed %}<p class="muted">Результат проверки записан.</p>{% endif %}
+      {% if review.checkin %}
+      <p><time datetime="{{ review.checkin.day }}">Сверка {{ review.checkin.day|practice_day }}</time></p>
+      {% endif %}
+      <div class="finance-measurement-forms">
+        <form method="post" action="{{ order_path }}/practice/{{ review.week }}/finance-followup#finance-followup">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <input type="hidden" name="plan_key" value="{{ practice.plan_key }}">
+          <input type="hidden" name="revision" value="{{ review.revision or '' }}">
+          {% if followup_draft %}<p class="notice" role="alert">{{ followup_draft.error }}</p>{% endif %}
+          {% for field in review.fields %}
+            {% set value = followup_draft["values"][loop.index0] if followup_draft and loop.index0 < followup_draft["values"]|length else field.value %}
+            <label>{{ field.label }}
+              <input type="text" name="values" maxlength="{{ review.field_limit }}" autocomplete="off" value="{{ value }}">
+              <small class="muted">{{ field.hint }}</small>
+            </label>
+          {% endfor %}
+          <div class="shop-actions">
+            <button type="submit" class="action secondary">{{ 'Сохранить мой вариант' if followup_draft else 'Сохранить сверку' }}</button>
+            {% if review.checkin %}
+            <a class="secondary action" href="{{ order_path }}/practice-calendar.ics?period=finance-followup" download>Скачать дату сверки (.ics)</a>
+            {% endif %}
+          </div>
+        </form>
+      </div>
+      {% if review.control %}
+      {% set control = review.control %}
+      <section id="finance-control" aria-labelledby="finance-control-title">
+        <h4 id="finance-control-title">{{ control.title }}</h4>
+        <p class="muted">Сравни те же показатели в похожих условиях.</p>
+        <div class="finance-measurement-forms">
+          <form method="post" action="{{ plan_path }}/{{ control.week }}/measurements#finance-control">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <input type="hidden" name="plan_key" value="{{ practice.plan_key }}">
+            <input type="hidden" name="revision" value="{{ control.revision or '' }}">
+            <input type="hidden" name="control" value="true">
+            {% for field in control.fields %}
+              {% set value = measurement_draft["values"][loop.index0] if measurement_draft and measurement_draft.control and loop.index0 < measurement_draft["values"]|length else field.value %}
+              <label>{{ field.label }}
+                <input type="text" name="values" maxlength="25" inputmode="{{ field.input_mode }}" autocomplete="off" value="{{ value }}">
+                <small class="muted">{{ field.hint }}</small>
+              </label>
+            {% endfor %}
+            <button type="submit" class="action secondary">{{ "Сохранить мой вариант" if measurement_draft and measurement_draft.control else "Сохранить замер" }}</button>
+          </form>
+        </div>
+        {{ finance_comparison(control.comparison, "Повторный", "Контрольный") }}
+      </section>
+      {% endif %}
+    </section>
+    {% endif %}
+  </section>
+  {% endif %}
+  <ul aria-label="Показатели для двух замеров">
+    {% for row in worksheet.rows %}<li><strong>{{ row.label }}</strong><p>{{ row.guidance }}</p></li>{% endfor %}
+  </ul>
+  <details><summary>Пример заполнения</summary><p>{{ worksheet.example }}</p></details>
+  {% if not (practice.finance_measurements and practice.finance_measurements.review) %}
+  <p class="practice-comparison-question">{{ worksheet.decision }}</p>
+  {% endif %}
+  <div class="shop-actions">
+    {% for action in worksheet.note_templates %}
+    <div>
+      <button class="secondary action" type="button" data-week="{{ action.week }}"
+              data-practice-template="{{ action.note_template }}" data-practice-marker="{{ action.note_marker }}" hidden>{{ action.action }}</button>
+      <a data-practice-template-fallback class="secondary action" href="#result-{{ action.week }}">{{ action.action }}</a>
+    </div>
+    {% endfor %}
+  </div>
+</details>
+{% endif %}
+{% if practice.pair_conversation %}
+{% set conversation = practice.pair_conversation %}
+<section id="pair-conversation" class="panel practice-intro practice-conversation" aria-labelledby="practice-conversation-title">
+  <h2 id="practice-conversation-title">Десять минут для разговора</h2>
+  {% if practice.pair_perspectives %}
+  <details class="practice-overview">
+    <summary>Два взгляда на одну ситуацию</summary>
+    {% for topic in practice.pair_perspectives %}
+    <article>
+      <h3>{{ topic.title }}</h3>
+      <ul>
+        {% for person in topic.people %}
+        <li><strong>{{ "Первая карта" if loop.first else "Вторая карта" }} · {{ person.basis or "Вопрос по вашему опыту" }}</strong><p>{{ person.question }}</p></li>
+        {% endfor %}
+      </ul>
+      <p><strong>Попробуйте вместе</strong> {{ topic.trial }}</p>
+    </article>
+    {% endfor %}
+  </details>
+  {% endif %}
+  <h3>{{ conversation.topic }}</h3>
+  {% if conversation.basis %}<p>{{ conversation.basis }}</p>{% endif %}
+  <p>{{ conversation.situation }} Выберите спокойный момент, когда оба готовы поговорить.</p>
+  <p class="practice-conversation-question">{{ conversation.question }}</p>
+  <ol>
+    {% for step in conversation.steps %}
+    <li><strong>{{ step.label }} · {{ step.minutes }} мин</strong><p>{{ step.instruction }}</p></li>
+    {% endfor %}
+  </ol>
+  <p><strong>Что оставить в записи</strong> {{ conversation.result }}</p>
+  {% if conversation.worked_example %}
+  <details class="practice-overview">
+    <summary>Пример разговора · {{ conversation.worked_example.title }}</summary>
+    <ul>
+      {% for step in conversation.steps %}
+      <li><strong>{{ step.label }}</strong><p>{{ conversation.worked_example.conversation[loop.index0] }}</p></li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+  <div class="shop-actions">
+    <button id="pair-note-insert" class="secondary action" type="button" data-week="{{ conversation.week }}"
+            data-practice-template="{{ conversation.note_template }}" data-practice-marker="{{ conversation.note_marker }}"
+            hidden>Вставить шаблон заметки</button>
+    <div data-practice-template-fallback>
+      <details>
+        <summary>Текст для записи</summary>
+        <p>Скопируй строки в итог недели и допиши ответы.</p>
+        <textarea rows="5" aria-label="Шаблон разговора" readonly>{{ conversation.note_template }}</textarea>
+      </details>
+      <a id="pair-note-link" class="secondary action" href="#result-text-{{ conversation.week }}">К записи в плане</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% if practice.pair_cards %}
+<details id="pair-cards" class="panel practice-overview">
+  <summary>Карточки для двоих</summary>
+  {% for title, text in practice.pair_cards.items() %}
+  <details class="practice-result" data-pair-card>
+    <summary>{{ title }}</summary>
+    <textarea aria-label="Текст карточки для партнёра · {{ title }}" rows="12" readonly>{{ text }}</textarea>
+    <button type="button" class="secondary action" data-copy-pair-card hidden>Скопировать карточку</button>
+    <p class="muted" role="status"></p>
+  </details>
+  {% endfor %}
+</details>
+{% endif %}
+{% if practice.relationship_practice %}
+{% set exercise = practice.relationship_practice %}
+<details id="relationship-practice" class="panel practice-overview"{% if agreement_draft or pair_date_draft or request.query_params.get('pair') == '1' or request.query_params.get('request') == '1' %} open{% endif %}>
+  <summary>{{ exercise.heading }}</summary>
+  {% if exercise.basis %}<p class="practice-basis">{{ exercise.basis }}</p>{% endif %}
+  {% if exercise.lead %}<p>{{ exercise.lead }}</p>{% endif %}
+  <p>{% if exercise.lead %}<strong>Тема из плана</strong> {% endif %}{{ exercise.intro }}</p>
+  {% if exercise.worked_case %}<h3>Вымышленный пример · {{ exercise.worked_case.title }}</h3>{% endif %}
+  {% if pair_date_draft %}<p class="notice" role="alert">{{ pair_date_draft.error }}</p>{% endif %}
+  {% if practice.pair_checkin %}
+  {% set checkin = practice.pair_checkin %}
+  <section id="pair-checkin" class="practice-result" aria-labelledby="pair-checkin-title">
+    <h3 id="pair-checkin-title">Сохранено после разговора</h3>
+    <ul>
+      {% if checkin.step %}<li><strong>Договорились попробовать</strong><p>{{ checkin.step }}</p></li>{% endif %}
+      {% if checkin.criterion %}<li><strong>Признак результата</strong><p>{{ checkin.criterion }}</p></li>{% endif %}
+      <li><strong>Дата сверки</strong><p>{{ (checkin.day|practice_day) if checkin.day else "Дата пока не выбрана." }}</p></li>
+    </ul>
+    {% if checkin.day %}<a class="secondary action" href="{{ plan_path }}-calendar.ics?period=pair">Скачать дату сверки (.ics)</a>{% endif %}
+    {% if request.query_params.get('saved') == 'pair-date' %}<p class="notice" role="status">Дата сверки сохранена.</p>{% endif %}
+    {% if practice.pair_checkin_edit_revision %}
+    <form id="pair-checkin-date-form" class="form" method="post" action="{{ order_path }}/practice/pair-checkin-date#pair-checkin">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="plan_key" value="{{ practice.plan_key }}">
+      <input type="hidden" name="revision" value="{{ practice.pair_checkin_edit_revision }}">
+      <label>Новая дата сверки
+        <input type="date" name="day" value="{{ pair_date_draft.day if pair_date_draft else (checkin.day or '') }}" min="1900-01-01" max="2100-12-31" required>
+      </label>
+      <button class="secondary action" type="submit">Сохранить дату</button>
+    </form>
+    {% endif %}
+  </section>
+  {% endif %}
+  {% if practice.pair_agreement %}
+  {% set agreement = practice.pair_agreement %}
+  <form id="pair-agreement-form" class="practice-result" method="post" action="{{ order_path }}/practice/{{ agreement.week }}/result#pair-agreement-form">
+    <h3{% if not practice.pair_checkin %} id="pair-checkin"{% endif %}>Наблюдения после пробы</h3>
+    <p>Запишите по одному наблюдению от каждого. Можно сохранить одно и вернуться за вторым.</p>
+    {% if practice.pair_conversation and practice.pair_conversation.worked_example %}
+    <details class="practice-overview">
+      <summary>Продолжение примера · {{ practice.pair_conversation.worked_example.title }}</summary>
+      <p>{{ exercise.example }}</p>
+    </details>
+    {% endif %}
+    {% if agreement.legacy %}<p><strong>Ранее записали вместе</strong> {{ agreement.legacy }}</p>{% endif %}
+    {% if agreement_draft %}<p class="notice" role="alert">{{ agreement_draft.error }}</p>{% endif %}
+    {% if request.query_params.get('saved') == 'agreement' %}<p class="notice" role="status">Сверка сохранена.</p>{% endif %}
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="plan_key" value="{{ practice.plan_key }}">
+    <input type="hidden" name="revision" value="{{ agreement.revision or '' }}">
+    {% for field in agreement.fields %}
+      {% set value = agreement_draft["values"][loop.index0] if agreement_draft and loop.index0 < agreement_draft["values"]|length else field.value %}
+      <label>{{ field.label }}
+        {% if field.before %}<small>В первом разговоре · {{ field.before }}</small>{% endif %}
+        {% if agreement_draft and field.value != value %}<small>Сохранено сейчас · {{ field.value or 'пусто' }}</small>{% endif %}
+        <textarea rows="2" name="agreement_answers" maxlength="{{ agreement.field_limit }}">{{ value }}</textarea>
+        <small class="muted">{{ field.guidance }}</small>
+      </label>
+    {% endfor %}
+    <button type="submit" class="secondary action">{{ 'Сохранить мой вариант' if agreement_draft else 'Сохранить сверку' }}</button>
+    {% if practice.pair_month %}
+    <a class="secondary action" href="{{ order_path }}/months?period={{ practice.pair_month.period }}&from_pair=1#report-month-pair">Перенести пробу в план месяца</a>
+    {% endif %}
+  </form>
+  {% else %}
+  <ul aria-label="Шаги упражнения">
+    {% for field in exercise.fields %}
+    <li>
+      <strong>{{ field.label }}</strong>
+      <p>{{ field.guidance }}</p>
+      {% if field.example %}<p>Пример · {{ field.example }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% if exercise.example %}<p class="practice-comparison-question">{{ exercise.example }}</p>{% endif %}
+  <div class="shop-actions">
+    <button class="secondary action" type="button" data-week="{{ exercise.activity.week }}"
+            data-practice-template="{{ exercise.activity.note_template }}" data-practice-marker="{{ exercise.activity.note_marker }}"
+            hidden>{{ exercise.activity.action }}</button>
+    <a data-practice-template-fallback class="secondary action" href="#result-{{ exercise.activity.week }}">{{ exercise.activity.action }}</a>
+  </div>
+  {% endif %}
+</details>
+{% endif %}
+{% if practice.request_review %}
+{% set review = practice.request_review %}
+<section id="relationship-request-review" class="panel practice-overview" aria-labelledby="relationship-request-review-heading">
+  <h2 id="relationship-request-review-heading">{{ review.heading }}</h2>
+  <p>{{ review.intro }}</p>
+  {% if review.previous %}
+  <details class="practice-result">
+    <summary>Из второй недели</summary>
+    <ul>
+      {% for field in review.previous %}<li><strong>{{ field.label }}</strong><p>{{ field.value }}</p></li>{% endfor %}
+    </ul>
+  </details>
+  {% else %}
+  <p class="muted">Можешь записать просьбу и отклик во второй неделе или подвести итог по памяти.</p>
+  {% endif %}
+  <div class="shop-actions">
+    <button class="secondary action" type="button" data-week="{{ review.activity.week }}"
+            data-practice-template="{{ review.activity.note_template }}" data-practice-marker="{{ review.activity.note_marker }}"
+            hidden>{{ review.activity.action }}</button>
+    <a data-practice-template-fallback class="secondary action" data-open-practice-result
+       href="#result-{{ review.activity.week }}">{{ review.activity.action }}</a>
+  </div>
+  {% if review.case_title %}<h3>Продолжение примера · {{ review.case_title }}</h3>{% endif %}
+  <ul aria-label="Вопросы для сверки">
+    {% for field in review.fields %}
+    <li><strong>{{ field.label }}</strong><p>{{ field.guidance }}</p><p>Пример · {{ field.example }}</p></li>
+    {% endfor %}
+  </ul>
+  <p class="practice-comparison-question">{{ review.decision }}</p>
+</section>
+{% endif %}
+{% if practice.child_observations %}
+{% set observations = practice.child_observations %}
+<section id="child-observations" class="panel practice-intro practice-conversation" aria-labelledby="child-observations-title">
+  <h2 id="child-observations-title">Лист наблюдений на неделю</h2>
+  <p>Упражнение для взрослого · {{ observations.age_band }}{% if observations.focus_label %} · {{ observations.focus_label }}{% endif %}</p>
+  <p>{{ observations.situation }}</p>
+  <p>Запишите два обычных эпизода и два похожих эпизода с одним изменением. В каждой записи отметьте день, обстановку и то, что сделал или сказал ребёнок.</p>
+  <p>{{ observations.change }}</p>
+  <p>{{ observations.observe }}</p>
+  <details><summary>Пример записи</summary><p>{{ observations.example }}</p></details>
+  {% if observations.comparison_example %}
+  {% set comparison = observations.comparison_example %}
+  <details id="child-comparison-example">
+    <summary>{{ comparison.heading }}</summary>
+    <p>{{ comparison.intro }}</p>
+    <p><strong>Ситуация</strong> {{ comparison.setting }}</p>
+    <ol class="child-comparison-episodes" role="list">
+      {% for row in comparison.episodes %}
+      <li{% if row.different_setting %} class="different-setting"{% endif %}><strong>{{ row.heading }}</strong>
+        {% if row.different_setting %}<p class="muted">Другая обстановка</p>{% endif %}
+        <p>{{ row.context }} {{ row.action }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    <p><strong>Что можно сравнить</strong> {{ comparison.comparison }}</p>
+    <p><strong>Следующая проба</strong> {{ comparison.next_step }}</p>
+  </details>
+  {% endif %}
+  <p>В конце недели сравните записи и решите, что повторить или упростить.</p>
+  <div class="shop-actions">
+    <button id="child-note-insert" class="secondary action" type="button" data-week="{{ observations.week }}"
+            data-practice-template="{{ observations.note_template }}" data-practice-marker="{{ observations.note_marker }}"
+            hidden>Вставить шаблон наблюдений</button>
+    <div data-practice-template-fallback>
+      <details><summary>Текст для записи</summary>
+        <textarea rows="6" aria-label="Шаблон листа наблюдений" readonly>{{ observations.note_template }}</textarea>
+      </details>
+      <a class="secondary action" href="#result-text-{{ observations.week }}">К записи в плане</a>
+    </div>
+  </div>
+  {% if observations.support_review %}
+  {% set review = observations.support_review %}
+  <details id="child-support-review"{% if practice.child_support or practice.child_support_checkin or support_open %} open{% endif %}>
+    <summary>{{ review.heading }}</summary>
+    {% if practice.child_support %}
+    <section id="child-support-notes" class="practice-result" aria-labelledby="child-support-notes-title">
+      <h3 id="child-support-notes-title">Наблюдения первой недели</h3>
+      {% for group in practice.child_support.groups %}
+      <article>
+        <h4>{{ group.title }}</h4>
+        {% if group.episodes %}
+        <ol>{% for episode in group.episodes %}<li value="{{ episode.number }}">{{ episode.text }}</li>{% endfor %}</ol>
+        {% else %}<p class="muted">Пока нет записей.</p>{% endif %}
+      </article>
+      {% endfor %}
+      {% if practice.child_support.decision %}<p><strong>Что решили попробовать</strong> {{ practice.child_support.decision }}</p>{% endif %}
+    </section>
+    {% endif %}
+    <p>{{ review.action }}</p>
+    <p><strong>Пример</strong> {{ review.example }}</p>
+    {% if practice.child_support_checkin %}
+    {% set checkin = practice.child_support_checkin %}
+    {% if checkin.step %}<p><strong>Что стоит повторить</strong> {{ checkin.step }}</p>{% endif %}
+    {% if checkin.day %}
+    <p><strong>Повторная сверка</strong> {{ checkin.day|practice_day }}</p>
+    <p><a class="secondary action" href="{{ plan_path }}-calendar.ics?period=support" download>Скачать дату сверки (.ics)</a></p>
+    {% endif %}
+    {% endif %}
+    {% if not practice.child_support_checkin or not practice.child_support_checkin.day %}
+    <p class="muted">Чтобы скачать событие, сохрани день, месяц и год в поле «Дата сверки».</p>
+    {% endif %}
+    <div class="shop-actions">
+      <button class="secondary action" type="button" data-week="{{ review.activity.week }}"
+              data-practice-template="{{ review.activity.note_template }}" data-practice-marker="{{ review.activity.note_marker }}"
+              hidden>{{ review.activity.action }}</button>
+      <div data-practice-template-fallback>
+        <details><summary>Шаблон сверки поддержки</summary>
+          <textarea rows="7" aria-label="Шаблон сверки поддержки" readonly>{{ review.activity.note_template }}</textarea>
+        </details>
+        <a class="secondary action" href="{{ plan_path }}?write_week={{ review.activity.week }}#result-{{ review.activity.week }}">{{ review.activity.action }}</a>
+      </div>
+    </div>
+    {% set outcome = practice.child_support_outcome %}
+    {% if outcome and (outcome.current or outcome.history or support_draft) %}
+    <section id="child-support-outcome" class="practice-result" aria-labelledby="child-support-outcome-title">
+      <h4 id="child-support-outcome-title">Итог повторной сверки</h4>
+      {% set current = outcome.current %}
+      {% set same_draft = support_draft and current and support_draft.key == current.key %}
+      {% if support_draft %}
+      <p class="notice" role="alert">{{ support_draft.error }}</p>
+      {% if not same_draft %}
+      <p>Черновик прежней сверки</p>
+      <p class="practice-result-saved">{{ support_draft.observed }}</p>
+      {% if support_draft.decision %}<p class="practice-result-saved">{{ support_draft.decision }}</p>{% endif %}
+      {% elif current.revision %}
+      <p>Сохранённый итог</p>
+      <p class="practice-result-saved">{{ current.observed }}</p>
+      {% if current.decision %}<p class="practice-result-saved">{{ current.decision }}</p>{% endif %}
+      {% endif %}
+      {% endif %}
+      {% if current %}
+      <p>{{ current.day|practice_day }} · {{ current.step }}</p>
+      {% if outcome.comparison %}
+      <section id="child-support-comparison" aria-labelledby="child-support-comparison-title">
+        <h5 id="child-support-comparison-title">{{ "Две сверки одного способа" if current.observed else "Прошлая сверка того же шага" }}</h5>
+        <div class="solar-review-comparison">
+          {% for item in [outcome.comparison.previous, current] if item.observed %}
+          <article class="practice-result">
+            <time datetime="{{ item.day }}">{{ item.day|practice_day }}</time>
+            <p class="practice-result-saved">{{ item.observed }}</p>
+            {% if item.decision %}<p><strong>Что дальше</strong> · {{ item.decision }}</p>{% endif %}
+          </article>
+          {% endfor %}
+        </div>
+        <p>{{ outcome.comparison.question }}</p>
+      </section>
+      {% endif %}
+      {% if current.revision and not support_draft %}<p class="muted" role="status">Итог сохранён.</p>{% endif %}
+      {% if practice.child_month and not support_draft %}
+      <p><a class="secondary action" href="{{ order_path }}/months?period={{ practice.child_month.period }}&amp;from_support=1#report-month-support">Продолжить в плане месяца</a></p>
+      {% endif %}
+      <form method="post" action="{{ plan_path }}/support-outcome">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="checkin_key" value="{{ current.key }}">
+        <input type="hidden" name="revision" value="{{ current.revision or '' }}">
+        <label for="child-support-observed">Что заметили при повторе</label>
+        <textarea id="child-support-observed" name="observed" rows="3" maxlength="{{ support_outcome_limit or 160 }}">{{ support_draft.observed if same_draft else current.observed }}</textarea>
+        <label for="child-support-next">Что попробуете дальше</label>
+        <textarea id="child-support-next" name="decision" rows="3" maxlength="{{ support_outcome_limit or 160 }}">{{ support_draft.decision if same_draft else current.decision }}</textarea>
+        <button type="submit" class="action secondary">{{ "Сохранить мой вариант" if same_draft else "Сохранить итог" }}</button>
+      </form>
+      {% endif %}
+      {% if outcome.history %}
+      <details>
+        <summary>Прежние сверки поддержки</summary>
+        {% for item in outcome.history %}
+        <article class="practice-result">
+          <h5>{{ item.day|practice_day }} · {{ item.step }}</h5>
+          <p class="practice-result-saved">{{ item.observed }}</p>
+          {% if item.decision %}<p><strong>Что дальше</strong> {{ item.decision }}</p>{% endif %}
+        </article>
+        {% endfor %}
+      </details>
+      {% endif %}
+    </section>
+    {% endif %}
+  </details>
+  {% endif %}
+</section>
+{% endif %}
+{% if practice.has_results or repeat_linked %}
+{% set recorded = practice.weeks|selectattr('entry')|list %}
+{% set has_comparison = recorded|length > 1 %}
+<details class="panel practice-overview" id="practice-results"{% if repeat_open or practice.repeat_review or practice.month_continuation or practice.summary.completed == practice.weeks|length %} open{% endif %}>
+  <summary>Итоги практики</summary>
+  {% if has_comparison %}
+  {% set compared = [recorded[0].number, recorded[-1].number] %}
+  <section class="practice-comparison" aria-labelledby="practice-comparison-title" data-entry-comparison>
+    <h2 id="practice-comparison-title">Сравнить недели</h2>
+    {% if recorded|length > 2 %}
+    <div class="solar-review-controls" data-compare-controls hidden>
+      {% for label, initial in [('Первая неделя', compared[0]), ('Вторая неделя', compared[1])] %}
+      <label>{{ label }}
+        <select>
+          {% for week in recorded %}
+          <option value="{{ week.number }}"{% if week.number == initial %} selected{% endif %}>Неделя {{ week.number }} · {{ week.title }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="solar-review-comparison" data-compare-cards aria-live="polite">
+      {% for week in recorded %}
+      <article class="solar-review-note" data-compare-number="{{ week.number }}"{% if week.number not in compared %} hidden{% endif %}>
+        <h3>Неделя {{ week.number }} · {{ week.title }}</h3>
+        {% if week.starts_on %}<p>{{ week.starts_on|practice_day }} — {{ week.review_on|practice_day }}</p>{% endif %}
+        <p>{{ week.action }}</p>
+        <p>Что записать · {{ week.result }}</p>
+        <p><strong>Моя запись</strong></p>
+        <p class="practice-result-saved">{{ week.entry.text }}</p>
+        <a class="secondary action" href="#result-{{ week.number }}" data-open-practice-result
+           aria-label="К записи за неделю {{ week.number }}">К записи</a>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="practice-comparison-question">{{ practice.comparison_question }}</p>
+  </section>
+  {% endif %}
+  {% if practice.month_continuation %}
+  {% set month = practice.month_continuation %}
+  <section id="practice-month-continuation" class="practice-continuation" aria-labelledby="practice-month-heading">
+    <h2 id="practice-month-heading">{{ "Следующая сверка" if month.period else "Дневник отчёта" }}</h2>
+    {% if month.period %}
+    <p class="muted">{{ month.next_title }} · сверка {{ month.next_review_on|practice_day }}</p>
+    <p>{{ month.action }}</p>
+    <p>Возьми один вывод из недель и проверь его в этом упражнении.</p>
+    {% else %}
+    <p>Посмотри прошлые упражнения и записи в дневнике.</p>
+    {% endif %}
+    <a class="secondary action" href="{{ order_path }}/months{% if month.period %}?period={{ month.period }}&amp;from_practice=1{% endif %}">
+      {{ ("Открыть месяц для двоих" if month.paired else "Открыть личный месяц") if month.period else "Открыть дневник отчёта" }}
+    </a>
+  </section>
+  {% endif %}
+  {% if practice.summary.completed or recorded %}
+  {% if has_comparison %}<details><summary>Все результаты</summary>{% endif %}
+  <ul aria-label="Сохранённые результаты и отметки">
+    {% for week in practice.weeks if week.completed or week.entry %}
+    <li>
+      <p>Неделя {{ week.number }} · {{ "выполнено" if week.completed else "ещё открыта" }}</p>
+      <h2>{{ week.title }}</h2>
+      {% if week.entry %}<p class="practice-result-saved">{{ week.entry.text }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% if has_comparison %}</details>{% endif %}
+  {% endif %}
+  <a class="secondary action" href="{{ order_path }}/practice-results.txt" download>Скачать итоги (.txt)</a>
+  {% if practice.archived_entries %}<p>В файл войдут и записи к прежним версиям плана.</p>{% endif %}
+  {% if practice.summary.completed or recorded or practice.repeat_review or practice.repeat_history or repeat_linked %}
+  {% set repeat = (repeat_target if repeat_target and not repeat_target.result else none) if repeat_linked else practice.repeat_review %}
+  {% set repeat_history = ([repeat_target] if repeat_target and repeat_target.result else []) if repeat_linked else practice.repeat_history %}
+  <section id="practice-repeat" aria-labelledby="practice-repeat-heading">
+    <h3 id="practice-repeat-heading">Повтор упражнения</h3>
+    {% if repeat_error %}<p role="alert">{{ repeat_error }}</p>{% endif %}
+    {% if repeat_linked and not repeat_target %}<p role="status">Сверка по этой ссылке недоступна. Актуальные даты видны в итогах практики.</p>{% endif %}
+    {% if repeat %}
+    {% set original = practice.weeks[repeat.week - 1] %}
+    <p><a href="#week-{{ repeat.week }}">Неделя {{ repeat.week }} · {{ repeat.exercise_title or original.title }}</a> · {{ repeat.day|practice_day }}</p>
+    <p>{{ repeat.exercise_action or original.action }}</p>
+    <p class="muted">Что записать · {{ repeat.exercise_criterion or original.result }}</p>
+    {% if repeat.first_result %}<p class="practice-result-saved"><strong>Первый результат</strong><br>{{ repeat.first_result }}</p>{% endif %}
+    <form method="post" action="{{ order_path }}/practice/repeat">
+      <input name="csrf" value="{{ csrf }}" type="hidden">
+      <input name="plan_key" value="{{ practice.plan_key }}" type="hidden">
+      <input name="revision" value="{{ repeat.revision }}" type="hidden">
+      {% if repeat_link_id %}<input name="repeat_link_id" value="{{ repeat_link_id }}" type="hidden">{% endif %}
+      <label for="practice-repeat-result">Что изменилось после повтора?</label>
+      <textarea id="practice-repeat-result" name="result" rows="3" maxlength="{{ practice.entry_limit }}">{{ repeat_result_draft | default('') }}</textarea>
+      <button name="action" value="finish" class="action secondary" type="submit">Сохранить результат повтора</button>
+      <button name="action" value="cancel" class="action secondary" type="submit">Убрать дату</button>
+    </form>
+    <a class="secondary action" href="{{ order_path }}/practice-calendar.ics?period=repeat&amp;plan_key={{ practice.plan_key }}&amp;week={{ repeat.week }}&amp;day={{ repeat.day }}" download>Скачать событие (.ics)</a>
+    {% endif %}
+    {% if repeat or (not repeat_linked and (practice.summary.completed or recorded)) %}
+    <form method="post" action="{{ order_path }}/practice/repeat" class="solar-review-controls">
+      <input name="csrf" value="{{ csrf }}" type="hidden">
+      <input name="plan_key" value="{{ practice.plan_key }}" type="hidden">
+      <input name="revision" value="{{ repeat.revision if repeat else '' }}" type="hidden">
+      {% if repeat_link_id %}<input name="repeat_link_id" value="{{ repeat_link_id }}" type="hidden">{% endif %}
+      {% set selected_week = repeat_week_draft or (repeat.week if repeat else none) %}
+      <label>Упражнение
+        <select name="week" required>
+          {% for week in practice.weeks if week.completed or week.entry or (repeat and week.number == repeat.week) %}
+          <option value="{{ week.number }}"{% if week.number == selected_week %} selected{% endif %}>Неделя {{ week.number }} · {{ week.title }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Дата повтора<input name="day" type="date" value="{{ repeat_date_draft or (repeat.day if repeat else '') }}" required></label>
+      <button name="action" value="schedule" class="secondary action" type="submit">{{ "Перенести повтор" if repeat else "Запланировать повтор" }}</button>
+    </form>
+    {% endif %}
+    {% if repeat_history %}
+    <details{% if repeat_linked %} open{% endif %}>
+      <summary>История повторов</summary>
+      {% for entry in repeat_history %}
+      <details{% if loop.first %} open{% endif %}>
+        <summary>Неделя {{ entry.week }}{% if entry.exercise_title %} · {{ entry.exercise_title }}{% endif %} · {{ entry.day|practice_day }}</summary>
+        {% if entry.exercise_action %}<p>{{ entry.exercise_action }}</p><p class="muted">Что записать · {{ entry.exercise_criterion }}</p>{% endif %}
+        {% if entry.first_result %}<p class="practice-result-saved"><strong>Первый результат</strong><br>{{ entry.first_result }}</p>{% endif %}
+        <p class="practice-result-saved"><strong>Результат повтора</strong><br>{{ entry.result }}</p>
+      </details>
+      {% endfor %}
+    </details>
+    {% endif %}
+    {% if repeat_linked %}<a class="secondary action" href="{{ order_path }}/practice?repeat=1#practice-repeat">Все повторы</a>{% endif %}
+  </section>
+  {% endif %}
+</details>
+{% endif %}
+<section class="practice-weeks" aria-label="Упражнения">
+  {% for week in practice.weeks %}
+    <article class="panel practice-week{% if week.completed %} practice-week-done{% elif practice.summary.started and practice.summary.next_week == week.number %} practice-week-next{% endif %}" id="week-{{ week.number }}">
+      <p class="practice-week-heading">
+        <span>Неделя {{ week.number }}{% if week.starts_on %} · {{ week.starts_on|practice_day }} – {{ week.review_on|practice_day }}{% endif %}</span>
+        {% if week.completed %}<span class="practice-done">✓ Выполнено</span>{% endif %}
+      </p>
+      <h2>{{ week.title }}</h2>
+      {% if week.basis %}<p class="practice-basis">{{ week.basis }}</p>{% endif %}
+      <p>{{ week.action }}</p>
+      <p><strong>Что записать</strong> {{ week.result }}</p>
+      {% if week.previous_result_week %}
+        {% set previous = practice.weeks[week.previous_result_week - 1] %}
+        <details class="practice-result practice-previous-result" id="previous-result-{{ week.number }}">
+          <summary>Предыдущая запись · неделя {{ previous.number }}</summary>
+          <p><strong>{{ previous.title }}</strong></p>
+          <p class="practice-result-saved">{{ previous.entry.text }}</p>
+          <p>{{ practice.previous_result_question }}</p>
+        </details>
+      {% endif %}
+      {% set draft = entry_draft if entry_draft and not entry_draft.previous and entry_draft.week == week.number else none %}
+      {% set trial_note = (practice.trial_notes or {}).get(week.number) %}
+      {% set trial_source = (practice.trial_sources or {}).get(week.number) %}
+      {% if trial_source %}
+      <p><a class="secondary action" target="_blank" rel="noopener"
+            href="/shop/{{ bot.id }}/trials/{{ trial_source }}?return_order={{ order.id }}&amp;return_week={{ week.number }}#trial-notes">Открыть исходную пробу</a></p>
+      {% endif %}
+      <details id="result-{{ week.number }}" class="practice-result"{% if week.entry or draft or write_week == week.number or trial_note %} open{% endif %}>
+        <summary>Мой результат{% if week.entry %} · сохранён{% elif trial_note %} · есть запись из пробы{% endif %}</summary>
+        <form method="post" action="{{ plan_path }}/{{ week.number }}/result#result-{{ week.number }}">
+          <input name="csrf" value="{{ csrf }}" type="hidden">
+          <input name="plan_key" value="{{ practice.plan_key }}" type="hidden">
+          <input name="revision" value="{{ week.entry.revision if week.entry else '' }}" type="hidden">
+          {% if draft %}
+            {% if draft.error %}<p class="notice" role="alert">{{ draft.error }}</p>
+            {% elif draft.notice %}<p class="notice" role="status">{{ draft.notice }}</p>{% endif %}
+            {% if draft.compare %}
+              <p class="practice-result-saved"><strong>Сохранённый вариант</strong><br>{{ week.entry.text if week.entry else 'Запись удалена.' }}</p>
+            {% endif %}
+          {% endif %}
+          <label for="result-text-{{ week.number }}">Запись за неделю {{ week.number }}</label>
+          <textarea id="result-text-{{ week.number }}" name="text" rows="3" maxlength="{{ practice.entry_limit }}"
+                    placeholder="Что получилось? Что попробуешь дальше?"{% if draft %} autofocus{% endif %}>{{ draft.text if draft else (week.entry.text if week.entry else '') }}</textarea>
+          {% if trial_note %}
+          <details class="practice-result"{% if draft %} open{% endif %}>
+            <summary>Из бесплатной пробы</summary>
+            {% if trial_note.text %}
+              {% set trial_fields = trial_note.field_answers or trial_note.measurement_answers %}
+              {% if trial_fields %}
+              <ul>
+                {% for field in trial_note.transfer_sheet.fields %}
+                {% if trial_fields[loop.index0] %}<li>{{ field[0] }} · {{ trial_fields[loop.index0] }}</li>{% endif %}
+                {% endfor %}
+              </ul>
+              {% endif %}
+              {% if trial_note.observation_text %}
+              <p class="practice-result-saved">{{ trial_note.observation_text }}</p>
+              <button class="secondary action" type="submit" name="trial_text_revision" value="{{ trial_note.source_revision }}">Добавить наблюдение в черновик</button>
+              {% endif %}
+              {% if trial_note.field_answers %}
+              <button class="secondary action" type="submit" name="trial_fields_revision" value="{{ trial_note.source_revision }}">Заполнить поля из пробы</button>
+              {% elif trial_note.measurement_answers %}
+              <a class="secondary action" href="{{ plan_path }}?measurements=1#finance-measurement-{{ week.number }}"
+                 target="_blank" rel="noopener">К первому замеру</a>
+              {% endif %}
+            {% endif %}
+            {% if trial_note.review_on %}
+              <p>Дата сверки · <time datetime="{{ trial_note.review_on }}">{{ trial_note.review_on|practice_day }}</time></p>
+            {% endif %}
+            {% if trial_note.review_text %}
+              <p class="practice-result-saved">{{ trial_note.review_text }}</p>
+              <button class="secondary action" type="submit" name="trial_review_revision" value="{{ trial_note.source_revision }}">Добавить итог в черновик</button>
+            {% endif %}
+          </details>
+          {% endif %}
+          {% if week.career_note %}
+          <button class="secondary action" type="button" data-week="{{ week.number }}"
+                  data-practice-template="{{ week.career_note.note_template }}"
+                  data-practice-marker="{{ week.career_note.note_marker }}" hidden>Вставить поля для записи</button>
+          <details data-practice-template-fallback>
+            <summary>Поля для записи</summary>
+            <textarea rows="5" aria-label="Шаблон карьерной сверки" readonly>{{ week.career_note.note_template }}</textarea>
+          </details>
+          {% endif %}
+          {% if practice.pair_conversation and practice.pair_conversation.week == week.number %}
+          <p id="pair-note-status" data-practice-template-status role="status" hidden></p>
+          {% elif week.career_note or practice.finance_calendar
+              or (practice.finance_worksheet and week.number in (practice.finance_worksheet.measurement_weeks or (1, 3)))
+              or (practice.relationship_practice and practice.relationship_practice.activity.week == week.number)
+              or (practice.request_review and practice.request_review.activity.week == week.number)
+              or (practice.child_observations and practice.child_observations.week == week.number)
+              or (child_review and child_review.activity.week == week.number)
+              or (practice.vip_start and week.number <= 3) %}
+          <p data-practice-template-status role="status" hidden></p>
+          {% endif %}
+          <div class="shop-actions">
+            <button class="secondary action" type="submit">{{ 'Сохранить мой вариант' if draft and draft.compare else 'Сохранить запись' }}</button>
+            {% if week.entry %}<button class="secondary action" type="submit" name="delete" value="true">Удалить запись</button>{% endif %}
+          </div>
+        </form>
+      </details>
+      {% if week.number == 4 and practice.career_checkin and not draft %}
+      {% if practice.career_month %}
+      <p><a class="secondary action" href="{{ order_path }}/months?period={{ practice.career_month.period }}&amp;from_career=1#report-month-career">Открыть месяц сверки · {{ practice.career_month.next_review_on|practice_day }}</a></p>
+      {% elif practice.career_checkin.day %}
+      <p class="muted">Дата выходит за период этого отчёта.</p>
+      {% else %}
+      <p class="muted">Чтобы открыть месяц сверки, запиши полную дату в поле «Дата и признак».</p>
+      {% endif %}
+      {% endif %}
+      <div class="shop-actions">
+        <form method="post" action="{{ plan_path }}/{{ week.number }}">
+          <input name="csrf" value="{{ csrf }}" type="hidden">
+          <input name="plan_key" value="{{ practice.plan_key }}" type="hidden">
+          <input name="completed" value="{{ 'false' if week.completed else 'true' }}" type="hidden">
+          <button type="submit" class="secondary action" aria-label="{{ 'Снять отметку' if week.completed else 'Отметить выполнение' }} · неделя {{ week.number }}">
+            {{ "Снять отметку" if week.completed else "Отметить выполнение" }}
+          </button>
+        </form>
+        {% if week.review_on and not week.completed %}
+          <a class="secondary action" href="{{ order_path }}/practice-calendar.ics?week={{ week.number }}" download>Сверка в календарь</a>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
+</section>
+{% if practice.archived_entries %}
+  <details class="panel practice-result" id="archived-results"{% if entry_draft and entry_draft.previous %} open{% endif %}>
+    <summary>Записи к прежним версиям плана</summary>
+    {% for entry in practice.archived_entries %}
+      <article class="practice-result-archive">
+        <h2>{{ entry.title }} · неделя {{ entry.week }}</h2>
+        <p class="practice-result-saved">{{ entry.text }}</p>
+        <form method="post" action="{{ plan_path }}/{{ entry.week }}/result#archived-results">
+          <input name="csrf" value="{{ csrf }}" type="hidden">
+          <input name="plan_key" value="{{ entry.plan_key }}" type="hidden">
+          <input name="revision" value="{{ entry.revision }}" type="hidden">
+          <button class="secondary action" type="submit" name="delete" value="true">Удалить запись</button>
+        </form>
+      </article>
+    {% endfor %}
+  </details>
+{% endif %}
+{% endblock %}

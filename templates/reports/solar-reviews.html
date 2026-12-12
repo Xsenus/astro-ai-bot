@@ -1,0 +1,47 @@
+<section class="report-section solar-reviews" aria-labelledby="solar-reviews-title">
+  {{ chapter_heading("Календарь транзитов соляра", "solar-reviews-title") }}
+  <p class="lead">{% if practice_link and practice_link.journal_url and solar_quarters %}Итоги открываются по номеру квартала. Даты в .ics {% if practice_link.web %}на странице заказа{% else %}в «Моих PDF»{% endif %}.{% else %}Четыре сверки. Даты доступны в .ics в «Моих PDF» и на странице заказа.{% endif %}</p>
+  <p class="solar-review-caption">Даты рассчитаны по времени места соляра · {{ solar_reviews.timezone }}. Для сверки выбрана дата аспекта, ближайшая к середине квартала. В квартале без аспекта используется его середина.</p>
+  <div class="solar-review-grid">
+    {% for quarter in solar_reviews.quarters %}
+      {% set worksheet = solar_quarters.get(quarter.number) %}
+      {% set review_link = practice_link.journal_period_url(worksheet.review_period) if practice_link and worksheet else none %}
+      {% set quarter_link = practice_link.journal_quarter_url(quarter.number) if practice_link and worksheet else none %}
+      <article class="solar-review-card">
+        <p class="solar-review-period"><strong>{% if quarter_link %}<a href="{{ quarter_link }}" class="solar-review-link" aria-label="Итоги квартала {{ quarter.number }}">{% endif %}Квартал {{ quarter.number }}{% if quarter_link %}</a>{% endif %}</strong><br>{{ quarter.start_date | date_ru }} — {{ (worksheet.end_date if worksheet else quarter.end_date) | date_ru }}</p>
+        <h3>{{ quarter.title }}</h3>
+        <p class="solar-review-date">Сверка
+          {% if review_link %}<a href="{{ review_link }}" class="solar-review-link">{% endif %}
+          <time datetime="{{ quarter.review_date }}">{{ quarter.review_date | date_ru }}</time>
+          {% if review_link %}</a>{% endif %}
+        </p>
+        <p>{{ quarter.action }}</p>
+        {% if worksheet %}<p class="solar-review-caption"><strong>Что записать</strong> {{ worksheet.fields | join(" · ") }}</p>{% endif %}
+        {% if quarter.review_event %}
+          {% set anchor = quarter.review_event %}
+          {% set moment = anchor | transit_details %}
+          {% set link = sky_event_link(moment.local_time) if moment else none %}
+          <p class="solar-review-caption">Основание · {{ anchor.transit }}, {{ anchor.type }} ({{ anchor.target_degrees }}°) к натальной точке «{{ anchor.natal }}»
+            {% if moment %}<br>Время аспекта · {{ moment.clock }}{% if link %} · <a class="sky-transit-link" href="{{ link }}">Небо в этот момент</a>{% endif %}
+            {% if moment.longitude_note %}<br>{{ moment.longitude_note }}{% endif %}{% endif %}
+          </p>
+          {% if quarter.question %}<p class="solar-review-question">{{ quarter.question }}</p>{% endif %}
+          {% set others = quarter.events | reject('equalto', anchor) | list %}
+          {% if others %}
+          <ul class="solar-review-dates" aria-label="Другие даты аспекта">
+            {% for event in others %}
+            {% set additional = event | transit_details %}
+            {% set link = sky_event_link(additional.local_time) if additional else none %}
+            <li><time datetime="{{ event.local_date }}">{{ event.local_date | date_ru }}</time>{% if additional %}, {{ additional.clock }}{% endif %}
+              · {{ event.transit }}, {{ event.type }} {{ event.target_degrees }}° ({{ event.natal }}){% if link %} <span class="solar-transit-note">· <a class="sky-transit-link" href="{{ link }}">Небо</a></span>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        {% else %}
+          <p class="solar-review-caption">Дата сверки приходится на середину квартала.</p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>

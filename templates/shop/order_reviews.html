@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_practice_queue.html" import next_review with context %}
+{% block title %}Сверки по заказу №{{ order.id }}{% endblock %}
+{% block content %}
+{% set order_path = "/shop/" ~ bot.id ~ "/orders/" ~ order.id %}
+<section class="panel practice-queue" aria-labelledby="order-reviews-heading">
+  <a class="practice-back" href="{{ order_path }}">← К заказу №{{ order.id }}</a>
+  <h1 id="order-reviews-heading">Сверки этого отчёта</h1>
+  <p>{{ order.product.title }}</p>
+  {% if reviews %}
+    <ul>{% for item in reviews %}{{ next_review(item, false) }}{% endfor %}</ul>
+    {% if reviews|selectattr('kind', 'equalto', 'aspect')|first %}
+    <p><a class="secondary action" href="/shop/{{ bot.id }}/aspect-reviews.ics?order_id={{ order.id }}">Календарь аспектов (.ics)</a></p>
+    {% endif %}
+  {% else %}
+    <p>Сейчас открытых сверок по этому отчёту нет.</p>
+  {% endif %}
+  <p><a class="secondary action" href="/shop/{{ bot.id }}#practice-queue-heading">Все сверки</a></p>
+</section>
+{% endblock %}

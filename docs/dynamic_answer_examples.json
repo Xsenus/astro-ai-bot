@@ -1,0 +1,123 @@
+{
+  "schema_version": "stage7.15.dynamic_answer_examples.v1",
+  "case_count": 6,
+  "matched_count": 6,
+  "openai_used": false,
+  "cases": [
+    {
+      "text": "YooKassa webhook 403 и подпись не проходит",
+      "matched": true,
+      "intent": "dynamic_payment_operations",
+      "topic": "payment_operations",
+      "confidence": 0.82,
+      "entities": {
+        "provider": "YooKassa",
+        "provider_code": "yookassa",
+        "component": "Telegram runtime",
+        "component_code": "telegram_runtime",
+        "problem": "ошибка подписи",
+        "problem_code": "signature"
+      },
+      "suggested_actions": [
+        "open_my_orders",
+        "contact_support"
+      ],
+      "openai_used": false,
+      "answer_preview": "Похоже, вопрос про оплату: YooKassa, симптом: ошибка подписи. Проверь статус payment/order, bot_id, сумму, валюту и подпись webhook. Повторный webhook должен обрабатываться идемпотентно и не создавать второй отчёт. OpenAI для такого разбора не нужен: решение п"
+    },
+    {
+      "text": "Docker health/db падает после alembic upgrade",
+      "matched": true,
+      "intent": "dynamic_runtime_operations",
+      "topic": "runtime_operations",
+      "confidence": 0.82,
+      "entities": {
+        "component": "Docker/Compose",
+        "component_code": "docker",
+        "problem": "не работает",
+        "problem_code": "not_working"
+      },
+      "suggested_actions": [
+        "open_admin_logs",
+        "run_healthchecks"
+      ],
+      "openai_used": false,
+      "answer_preview": "Похоже, вопрос про runtime: Docker/Compose, симптом: не работает. Безопасный порядок: проверить healthchecks, env, права на storage, миграции Alembic и логи без вывода секретов. Статус staging-ready нельзя ставить, пока Docker-проверка не прошла полностью."
+    },
+    {
+      "text": "как уменьшить расходы OpenAI и использовать cache",
+      "matched": true,
+      "intent": "dynamic_ai_cost",
+      "topic": "ai_cost",
+      "confidence": 0.81,
+      "entities": {
+        "component": "OpenAI/AI provider",
+        "component_code": "openai",
+        "problem": "стоимость AI",
+        "problem_code": "cost"
+      },
+      "suggested_actions": [
+        "show_privacy",
+        "contact_support"
+      ],
+      "openai_used": false,
+      "answer_preview": "Расходы OpenAI минимизируются так: сначала команды/FSM, затем локальный intent-router, затем база ответов, затем application cache. Внешний AI допускается только при явном ALLOW_LIVE_AI_CALLS=true, provider=openai, разрешённом product_code и cache miss. Resend"
+    },
+    {
+      "text": "у меня Овен и хочу финансовый отчёт без точного времени рождения",
+      "matched": true,
+      "intent": "dynamic_astro_explanation",
+      "topic": "astro_explanation",
+      "confidence": 0.55,
+      "entities": {
+        "product": "финансовый отчёт",
+        "product_code": "finance_report",
+        "zodiac": "Овен",
+        "zodiac_code": "aries"
+      },
+      "suggested_actions": [
+        "show_products",
+        "show_main_menu"
+      ],
+      "openai_used": false,
+      "answer_preview": "Астрологический контекст: Овен, фактор: астрологический фактор. В ASTRO AI это используется как символический контекст для отчёта, а не как медицинский, юридический или финансовый диагноз. Если время рождения неточное, часть выводов надо считать более общей."
+    },
+    {
+      "text": "PDF отчёт готов но не отправился в Telegram",
+      "matched": true,
+      "intent": "dynamic_report_delivery",
+      "topic": "report_delivery",
+      "confidence": 0.44,
+      "entities": {
+        "component": "PDF/report renderer",
+        "component_code": "pdf"
+      },
+      "suggested_actions": [
+        "open_my_reports",
+        "show_products",
+        "contact_support"
+      ],
+      "openai_used": false,
+      "answer_preview": "Похоже, вопрос про отчёт/PDF для продукта «нужный продукт». Сначала проверь существующий ready-report и файл в storage/reports. Если текст отчёта уже quality-approved, повторная отправка или PDF rerender не должны запускать новый AI-запрос."
+    },
+    {
+      "text": "хочу удалить персональные данные и AI payloads",
+      "matched": true,
+      "intent": "dynamic_privacy",
+      "topic": "privacy",
+      "confidence": 0.81,
+      "entities": {
+        "component": "OpenAI/AI provider",
+        "component_code": "openai",
+        "problem": "персональные данные",
+        "problem_code": "privacy"
+      },
+      "suggested_actions": [
+        "show_privacy",
+        "contact_support"
+      ],
+      "openai_used": false,
+      "answer_preview": "По персональным данным действует fail-closed подход: секреты не логируются, ответы проходят quality gate, а анонимизация должна очищать профиль рождения, текст отчётов, AI payloads, payment raw payloads и связанные audit payloads. OpenAI не требуется для удале"
+    }
+  ]
+}

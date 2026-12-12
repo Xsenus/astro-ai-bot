@@ -1,0 +1,56 @@
+<section class="report-section chart-section" aria-labelledby="comparison-title">
+  {% macro comparison_cell(label, number) %}
+  {% if number in pair_exercise_rows %}
+    <a class="pair-row-link" id="pair-source-{{ number }}" href="#pair-practice-{{ number }}"
+       aria-label="{{ label }}. К упражнению «{{ pair_exercise_rows[number] }}»">{{ label }}</a>
+  {% else %}{{ label }}{% endif %}
+  {% endmacro %}
+  {{ chapter_heading("Две карты рождения", "comparison-title") }}
+  <p class="chart-details">Первая карта · {{ profile.name or "первая анкета" }}{% if profile.partner_name %}  /  Вторая карта · {{ profile.partner_name }}{% endif %}</p>
+  {% if comparison.partial %}
+    <p>В таблице показаны знаки, определимые по доступным данным. Для угловых аспектов нужны оба времени рождения.</p>
+  {% else %}
+    <p>В таблице до шести ближайших аспектов между Солнцем, Луной, Меркурием, Венерой и Марсом двух карт. Отклонение показывает, насколько угол отличается от точного значения аспекта.</p>
+  {% endif %}
+  {% if pair_wheel or comparison.aspects or comparison.signs %}
+    <figure class="chart-content relationship-table{% if pair_wheel %} with-wheel pair-wheel-figure{% endif %}">
+      {% if pair_wheel %}{% include "relationship-wheel.html" %}{% endif %}
+      <div>
+      {% if pair_wheel %}
+        <p class="pair-wheel-key"><span class="first">Первая карта · внутри</span><span class="second">Вторая карта · снаружи</span></p>
+        {% if pair_wheel.aspects %}<p class="chart-details">Каждая линия соответствует одной строке таблицы.</p>{% endif %}
+      {% endif %}
+      {% if comparison.aspects or comparison.signs %}
+      <table class="chart-legend">
+        <thead>{% if comparison.partial %}
+          <tr><th scope="col">Объект</th><th scope="col">Первая карта</th><th scope="col">Вторая карта</th></tr>
+        {% else %}
+          <tr><th scope="col">Первая карта</th><th scope="col">Вторая карта</th><th scope="col">Аспект</th><th scope="col">Отклонение</th></tr>
+        {% endif %}</thead>
+        <tbody>
+        {% for row in comparison.signs %}<tr><td>{{ comparison_cell(row.body, loop.index) }}</td><td>{{ row.first }}</td><td>{{ row.second }}</td></tr>{% endfor %}
+        {% for row in comparison.aspects %}
+          <tr><td>{{ row.first }}</td><td>{{ row.second }}</td><td>{{ comparison_cell(row.type, loop.index) }}</td><td class="chart-number">{{ "%.2f"|format(row.orb) }}°</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+      </div>
+    </figure>
+  {% endif %}
+  {% if comparison.practices %}
+  <div class="plan-return">
+    <a class="plan-return-button" href="#pair-exercises-title">К совместным упражнениям</a>
+  </div>
+  {% else %}
+  <article class="section-card">
+    <h3>Вопросы для совместного разговора</h3>
+    <p>Выберите один вопрос, ответьте на него по очереди и запишите одно небольшое изменение на неделю.</p>
+    <ul class="styled-list">
+      {% for question in comparison.questions %}<li>{{ question }}</li>{% else %}
+        <li>Как каждый из вас понимает, что его услышали в сложном разговоре?</li>
+      {% endfor %}
+    </ul>
+  </article>
+  {% endif %}
+</section>

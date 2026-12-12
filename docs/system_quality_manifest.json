@@ -1,0 +1,174 @@
+{
+  "analysis_readiness_passed": true,
+  "catalog_intents": 74000,
+  "catalog_messages": 74051,
+  "catalog_patterns": 150876,
+  "docker_validation_passed": false,
+  "docs_files": 58,
+  "docs_index": [
+    "README.md",
+    "docs/DOCUMENTATION_INDEX.md",
+    "docs/AI_COST_MINIMIZATION.md",
+    "docs/AI_DECISION_ENGINE.md",
+    "docs/ANSWER_QUALITY_AND_SAFETY.md",
+    "docs/LOCAL_RESPONSE_DATABASE_EXPANSION.md",
+    "docs/TESTING_AND_QUALITY_GATES.md",
+    "docs/SYSTEM_QUALITY_MANIFEST.md",
+    "docs/PRODUCTION_READINESS_CHECKLIST.md",
+    "docs/STAGING_DEPLOYMENT.md"
+  ],
+  "live_openai_enabled": false,
+  "live_payments_enabled": false,
+  "live_telegram_enabled": false,
+  "openai_required_for_core_flows": false,
+  "production_ready": false,
+  "python_files": 515,
+  "quality_gates": [
+    {
+      "code": "compileall",
+      "command": "python -m compileall -q app migrations tests scripts",
+      "purpose": "синтаксис Python",
+      "required_for_local": true,
+      "required_for_staging": false
+    },
+    {
+      "code": "catalog_sync",
+      "command": "python scripts/export_response_catalog.py --check",
+      "purpose": "JSON-каталог ответов синхронизирован",
+      "required_for_local": true,
+      "required_for_staging": false
+    },
+    {
+      "code": "catalog_quality",
+      "command": "python scripts/catalog_quality_audit.py --min-messages 70000 --min-intents 70000",
+      "purpose": "минимальный объём локальной базы Stage 7.16+",
+      "required_for_local": true,
+      "required_for_staging": false
+    },
+    {
+      "code": "answer_quality",
+      "command": "python scripts/answer_quality_audit.py --check",
+      "purpose": "ответы не содержат секретов и опасных обещаний",
+      "required_for_local": true,
+      "required_for_staging": false
+    },
+    {
+      "code": "incident_playbook",
+      "command": "python scripts/build_incident_playbook.py --check",
+      "purpose": "локальный playbook диагностики инцидентов синхронизирован",
+      "required_for_local": true,
+      "required_for_staging": false
+    },
+    {
+      "code": "comments",
+      "command": "python scripts/comment_audit.py",
+      "purpose": "русские docstrings у модулей, классов и функций",
+      "required_for_local": true,
+      "required_for_staging": false
+    },
+    {
+      "code": "code_reference",
+      "command": "python scripts/build_code_reference.py --check",
+      "purpose": "документация по коду синхронизирована",
+      "required_for_local": true,
+      "required_for_staging": false
+    },
+    {
+      "code": "manifest",
+      "command": "python scripts/build_system_quality_manifest.py --check",
+      "purpose": "итоговый quality-manifest синхронизирован",
+      "required_for_local": true,
+      "required_for_staging": false
+    },
+    {
+      "code": "tests",
+      "command": "python scripts/run_tests_chunked.py",
+      "purpose": "полный набор pytest чанками",
+      "required_for_local": true,
+      "required_for_staging": false
+    },
+    {
+      "code": "coverage",
+      "command": "./scripts/coverage_report.sh",
+      "purpose": "измеримое покрытие, fail-under=90",
+      "required_for_local": true,
+      "required_for_staging": false
+    },
+    {
+      "code": "staging",
+      "command": "./scripts/staging_check.sh",
+      "purpose": "реальная Docker/staging validation",
+      "required_for_local": false,
+      "required_for_staging": true
+    }
+  ],
+  "requirement_traces": [
+    {
+      "evidence": [
+        "tests/",
+        "scripts/run_tests_chunked.py",
+        "scripts/coverage_report.sh",
+        "docs/TESTING_AND_QUALITY_GATES.md"
+      ],
+      "limitations": [
+        "100% line/branch coverage честно не заявляется без отдельного coverage-аудита"
+      ],
+      "requirement": "код покрыт тестами",
+      "status": "measurable_gate_present"
+    },
+    {
+      "evidence": [
+        "scripts/comment_audit.py",
+        "docs/CODE_COMMENTS_AND_COVERAGE.md",
+        "docs/CODE_REFERENCE.md"
+      ],
+      "limitations": [],
+      "requirement": "русские комментарии",
+      "status": "gate_present"
+    },
+    {
+      "evidence": [
+        "README.md",
+        "docs/DOCUMENTATION_INDEX.md",
+        "docs/SYSTEM_QUALITY_MANIFEST.md"
+      ],
+      "limitations": [],
+      "requirement": "полная документация",
+      "status": "expanded"
+    },
+    {
+      "evidence": [
+        "app/services/analysis/",
+        "app/services/ai/decision.py",
+        "docs/AI_MODE_ANALYSIS_MATRIX.md"
+      ],
+      "limitations": [],
+      "requirement": "анализ с ИИ и без ИИ",
+      "status": "implemented_offline_first"
+    },
+    {
+      "evidence": [
+        "prepared_messages=74051",
+        "docs/response_catalog.json",
+        "scripts/expand_response_database_stage7_16.py"
+      ],
+      "limitations": [],
+      "requirement": "максимальная локальная база ответов",
+      "status": "expanded"
+    },
+    {
+      "evidence": [
+        "scripts/staging_check.sh",
+        "docs/STAGING_DEPLOYMENT.md"
+      ],
+      "limitations": [
+        "Docker недоступен в текущей sandbox-среде"
+      ],
+      "requirement": "не называть staging-ready без Docker",
+      "status": "enforced_by_manifest"
+    }
+  ],
+  "stage": "7.16",
+  "staging_ready": false,
+  "test_files": 95
+}

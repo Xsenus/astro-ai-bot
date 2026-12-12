@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+{% from "_birth_fields.html" import profile_fields with context %}
+{% from "_sample_reading.html" import sample_reading with context %}
+{% block title %}{{ product.title }}{% endblock %}
+{% block scripts %}<script defer src="/report-assets/shop-birth-form.js?v=child-example-trial"></script>{% endblock %}
+{% block content %}
+<div class="split">
+  <section>
+    <span class="symbol" aria-hidden="true">{{ edition.icon }}</span>
+    <h1>{{ product.title }}</h1>
+    <p>{{ edition.promise }}</p>
+    <p class="price">{{ product.price|rubles }} ₽</p>
+    <h2>Что внутри</h2>
+    <ul class="sections">{% for section in edition.sections %}<li>{{ section }}</li>{% endfor %}</ul>
+    <p>{{ edition.result }}</p>
+    {% if ephemeris_enabled %}
+      <p><strong>Данные для расчёта</strong><br>{{ edition.birth_details }}</p>
+      <p><strong>Период расчёта</strong><br>{{ edition.calculation_period }}</p>
+    {% endif %}
+    {% if show_trial %}
+      <p><a class="secondary action" href="#shop-birth-form">Попробовать на своих данных</a></p>
+    {% endif %}
+    {% set finance_examples = finance_sample_views() if ephemeris_enabled and product.code == finance_product_code else [] %}
+    {% set child_pdfs = child_sample_views() if ephemeris_enabled and product.code == child_product_code else [] %}
+    {% set focus_examples = finance_examples or child_pdfs %}
+    {% if focus_examples %}
+    {% set sample_kind = 'finance' if finance_examples else 'child' %}
+    {% set sample_chapter = 'Рабочий лист проверки' if finance_examples else 'Как сравнить четыре эпизода' %}
+    <section id="{{ sample_kind }}-samples" aria-labelledby="{{ sample_kind }}-samples-heading">
+      <h2 id="{{ sample_kind }}-samples-heading">{{ 'Примеры по финансовым задачам' if finance_examples else 'Примеры детского отчёта по ситуациям' }}</h2>
+      {% if child_pdfs %}<p>Во всех PDF одна вымышленная анкета. Меняется ситуация и задания для наблюдения.</p>{% endif %}
+      {% for choice in focus_examples %}
+      <details class="shop-sample-reading">
+        <summary>{{ choice.label }}</summary>
+        <p><a class="secondary action" href="{{ choice.exact.pdf }}" target="_blank" rel="noopener">PDF с точным временем{% if choice.exact.pages %} · {{ choice.exact.pages }} стр.{% endif %}</a></p>
+        {{ sample_reading(choice.exact.code, "Читать пример с точным временем", first_chapter=sample_chapter, trial_link=false) }}
+        {% if choice.date_only %}
+        <p><a class="secondary action" href="{{ choice.date_only.pdf }}" target="_blank" rel="noopener">PDF по дате и городу{% if choice.date_only.pages %} · {{ choice.date_only.pages }} стр.{% endif %}</a></p>
+        {{ sample_reading(choice.date_only.code, "Читать пример по дате и городу", first_chapter=sample_chapter, trial_link=false) }}
+        {% endif %}
+        {% if show_trial %}
+        <p><button type="submit" name="sample_{{ sample_kind }}_focus" value="{{ choice.focus }}" form="shop-birth-form" data-sample-cta
+                   formaction="/shop/{{ bot.id }}/products/{{ product.id }}#shop-birth-form" formnovalidate
+                   aria-label="{{ 'Попробовать задачу' if finance_examples else 'Попробовать ситуацию' }} «{{ choice.label }}»"
+                   class="secondary action">{{ 'Попробовать эту задачу' if finance_examples else 'Попробовать эту ситуацию' }}</button></p>
+        {% endif %}
+      </details>
+      {% endfor %}
+    </section>
+    {% else %}
+    {{ sample_reading(product.code, "Читать пример") }}
+    {% set sample_pdf = report_sample_url(product.code) %}
+    {% if sample_pdf %}
+      <p><a class="secondary action" href="{{ sample_pdf }}" target="_blank" rel="noopener">Открыть пример PDF</a></p>
+    {% endif %}
+    {% if show_partner and report_sample_url(pair_sample_code) %}
+      {{ sample_reading(pair_sample_code, "Читать пример для двоих") }}
+      <p><a class="secondary action" href="{{ report_sample_url(pair_sample_code) }}" target="_blank" rel="noopener">Пример для двоих</a></p>
+    {% endif %}
+    {% set date_sample = date_only_sample_code(product.code) if ephemeris_enabled else none %}
+    {% if date_sample %}
+    <details class="shop-sample-reading">
+      <summary>Примеры без точного времени</summary>
+      {{ sample_reading(date_sample, "Читать пример по дате и городу") }}
+      {% set date_pages = report_sample_pages(date_sample) %}
+      <p><a class="secondary action" href="{{ report_sample_url(date_sample) }}" target="_blank" rel="noopener">PDF по дате и городу{% if date_pages %} · {{ date_pages }} стр.{% endif %}</a></p>
+      {% set pair_date_sample = date_only_sample_code(pair_sample_code) if show_partner else none %}
+      {% if pair_date_sample %}
+        {{ sample_reading(pair_date_sample, "Читать для двоих без точного времени") }}
+        {% set pair_date_pages = report_sample_pages(pair_date_sample) %}
+        <p><a class="secondary action" href="{{ report_sample_url(pair_date_sample) }}" target="_blank" rel="noopener">PDF для двоих по датам и городам{% if pair_date_pages %} · {{ pair_date_pages }} стр.{% endif %}</a></p>
+      {% endif %}
+    </details>
+    {% endif %}
+    {% endif %}
+    {% if show_trial and product.code == child_product_code %}
+    <section id="child-examples" aria-labelledby="child-examples-heading">
+      <h2 id="child-examples-heading">Примеры упражнений по возрасту</h2>
+      <p>Возраст в персональной пробе рассчитается по дате рождения ребёнка.</p>
+      {% for group in child_observation_examples() %}
+      <details class="shop-sample-reading">
+        <summary>{{ group.label|capitalize }}</summary>
+        {% for example in group.situations %}
+        <details class="shop-sample-chapter">
+          <summary>{{ example.label }}</summary>
+          <p>{{ example.situation }}</p>
+          <dl class="calculation-facts">
+            <dt>Что попробовать</dt><dd>{{ example.change }}</dd>
+            <dt>Что заметить</dt><dd>{{ example.observe }}</dd>
+            <dt>Пример записи</dt><dd>{{ example.example }}</dd>
+            <dt>Как вернуться к наблюдению</dt><dd>{{ example.review }}</dd>
+          </dl>
+          <p><button type="submit" name="sample_child_focus" value="{{ example.focus }}" form="shop-birth-form" data-sample-cta
+                     formaction="/shop/{{ bot.id }}/products/{{ product.id }}#shop-birth-form" formnovalidate
+                     aria-label="Попробовать «{{ example.label }}» · {{ group.label }}" class="secondary action">Попробовать эту ситуацию</button></p>
+        </details>
+        {% endfor %}
+      </details>
+      {% endfor %}
+    </section>
+    {% endif %}
+    {% include "_report_method.html" %}
+  </section>
+  <form id="shop-birth-form" class="panel form" method="post">
+    <h2 id="shop-birth-form-title" tabindex="-1">Данные для отчёта</h2>
+    {% if product.code in (finance_product_code, child_product_code) %}
+    <p class="notice" id="shop-sample-{{ 'finance' if product.code == finance_product_code else 'child' }}-selection" data-sample-selection role="status"{% if not sample_selection_label %} hidden{% endif %}>{{ sample_selection_label or '' }}</p>
+    {% endif %}
+    <input name="csrf" type="hidden" value="{{ csrf }}">
+    <input name="request_key" type="hidden" value="{{ fields.get('request_key', '') }}">
+    {% if fields.get('from_trial') %}
+    <input name="from_trial" type="hidden" value="{{ fields['from_trial'] }}">
+    <p class="muted"><a href="/shop/{{ bot.id }}/trials/{{ fields['from_trial'] }}">Вернуться к сохранённой пробе</a></p>
+    {% endif %}
+    {% if birth_suggestions or (ephemeris_enabled and not solar) %}
+    {# Уточнения анкеты применяются по нажатию соответствующей кнопки. #}
+    <button type="submit" hidden disabled></button>
+    {% endif %}
+    {% if error %}<p id="shop-form-error" class="notice" role="alert">{{ error }}</p>{% endif %}
+    {% if birth_selection %}<p class="notice" role="status">{{ birth_selection }}</p>{% endif %}
+    {{ profile_fields(allow_unknown=ephemeris_enabled and not solar) }}
+    {% if show_partner %}
+      <details class="extra-birth" {% if fields.get("partner_name") or fields.get("partner_birth_date") or fields.get("partner_birth_time") or fields.get("partner_birth_city") %}open{% endif %}>
+        <summary>Добавить вторую анкету</summary>
+        <p>Заполни для сравнения двух карт. Если нужен личный разбор, оставь эти поля пустыми.</p>
+        {{ profile_fields(prefix="partner_", required=false) }}
+      </details>
+    {% endif %}
+    {% if solar %}
+    <fieldset><legend>Параметры соляра</legend>
+      <label>Год цикла<input name="solar_year" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" value="{{ fields.get('solar_year', '') }}" placeholder="Ближайший цикл"></label>
+      <label>Место соляра<input name="solar_city" maxlength="255" value="{{ fields.get('solar_city', '') }}" placeholder="Место рождения"></label>
+      {% if choice_field == "solar_geonames_id" and choices %}
+      <div id="shop-solar-place-choices" class="choices" role="group" aria-label="Уточни город соляра">
+        {% for place in choices %}<label class="choice"><input type="radio" name="solar_geonames_id" value="{{ place.geonames_id }}" required>{{ place.label }}</label>{% endfor %}
+      </div>
+      {% elif fields.get("solar_geonames_id") %}<input name="solar_geonames_id" type="hidden" value="{{ fields.solar_geonames_id }}">{% endif %}
+      <button id="solar-preview" class="secondary action" type="submit" name="preview_solar" value="1"
+              formaction="/shop/{{ bot.id }}/products/{{ product.id }}#solar-preview" formnovalidate>Сравнить с городом рождения</button>
+      {% if solar_preview %}
+      <section id="shop-solar-preview-result" class="practice-overview" aria-labelledby="shop-solar-heading">
+        <h2 id="shop-solar-heading">Возвращение в {{ solar_preview.year }} году</h2>
+        <p>{{ solar_preview.utc }} · {{ solar_preview.source }}</p>
+        <div class="solar-review-comparison">
+          {% for place in solar_preview.places %}
+          <article class="solar-review-note">
+            <h3>{{ place.heading }}</h3>
+            <p><strong>{{ place.city }}</strong><br>{{ place.local_time }} · {{ place.timezone }}</p>
+            {% if place.sun_house %}
+            <p>Асцендент · {{ place.ascendant }}<br>Солнце · {{ place.sun_house }}-й дом</p>
+            <p>Тема для наблюдения · {{ place.focus }}</p>
+            {% else %}<p>В этой точке можно показать время возвращения.</p>{% endif %}
+          </article>
+          {% endfor %}
+        </div>
+        {% if solar_preview.places|length > 1 %}
+        <p>Момент возвращения один. Местное время и горизонт рассчитываются для каждого города.</p>
+        {% endif %}
+      </section>
+      {% endif %}
+    </fieldset>
+    {% endif %}
+    {% if product.code == finance_product_code %}
+    <label>Задача финансового плана
+      <select name="finance_focus" id="shop-finance-focus">
+        <option value="">{{ "Подобрать заново по дате выпуска" if finance_continuation else "Стандартный план" }}</option>
+        {% if finance_continuation %}
+          <option value="{{ continue_finance_trial }}" {% if fields.get("finance_focus") == continue_finance_trial %}selected{% endif %}>
+            Продолжить пробу · {{ finance_continuation.step.title }}
+          </option>
+        {% endif %}
+        {% for key, label in finance_focuses.items() %}
+          <option value="{{ key }}" {% if fields.get("finance_focus") == key %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    {% if product.code == child_product_code %}
+    <label>Ситуация для наблюдений
+      <select name="child_focus" id="shop-child-focus">
+        <option value="">Подобрать по возрасту</option>
+        {% for key, label in child_focuses.items() %}
+          <option value="{{ key }}" {% if fields.get("child_focus") == key %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    <details class="cover-choice" {% if fields.get("cover_theme") in cover_themes %}open{% endif %}>
+      <summary>Оформление PDF</summary>
+      <label>Тема обложки
+        <select id="shop-cover-theme" name="cover_theme">
+          <option value="">По умолчанию</option>
+          {% for key, name in cover_themes.items() %}
+            <option value="{{ key }}" {% if fields.get("cover_theme") == key %}selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <img id="shop-cover-preview" width="141" height="200" alt="" hidden>
+    </details>
+    {% if show_trial %}
+      <button id="shop-trial" class="secondary action" type="submit" name="preview_trial" value="1"
+              formaction="/shop/{{ bot.id }}/products/{{ product.id }}#shop-trial" formnovalidate>Попробовать бесплатно</button>
+      {% if report_trial %}
+        <section id="shop-report-trial-result" class="report-trial" aria-labelledby="shop-report-trial-title">
+          <h3 id="shop-report-trial-title">{{ report_trial.step.title }}</h3>
+          {% include "_trial_content.html" %}
+          <div class="shop-actions">
+            {% if saved_preview_id %}
+            <a class="secondary action" href="/shop/{{ bot.id }}/trials/{{ saved_preview_id }}">Открыть сохранённую пробу</a>
+            <a class="secondary action" href="/shop/{{ bot.id }}/trials/{{ saved_preview_id }}/worksheet.pdf">Скачать рабочий лист PDF</a>
+            {% else %}
+            <input type="hidden" name="trial_save_token" value="{{ trial_worksheet_token }}">
+            <button type="submit" class="secondary action" name="save_trial" value="1"
+                    formnovalidate>Сохранить пробу</button>
+            <button type="submit" class="secondary action" form="shop-trial-worksheet-form">Скачать рабочий лист PDF</button>
+            {% endif %}
+          </div>
+          {% if not saved_preview_id %}<p class="muted">Пробу и заметки можно открыть в этом браузере на странице «Мои пробы».</p>{% endif %}
+        </section>
+      {% endif %}
+    {% endif %}
+    <fieldset><legend>Способ оплаты</legend>
+      {% for key in methods %}
+        <label class="choice"><input type="radio" name="method" value="{{ key }}" required {% if fields.get('method') == key %}checked{% endif %}>
+          {{ method_names[key] }}{% if methods[key].test_mode and key != "crypto_pay_testnet" %} · тест{% endif %}
+        </label>
+      {% else %}<p>Касса пока недоступна.</p>{% endfor %}
+    </fieldset>
+    {% if checkout_terms and methods %}
+      <fieldset><legend>Условия покупки</legend>
+        <p><a href="{{ checkout_terms }}" target="_blank" rel="noopener">Прочитать условия покупки</a></p>
+        <label class="choice">
+          <input type="checkbox" name="terms_accepted_url" value="{{ checkout_terms }}" required
+                 {% if fields.get("terms_accepted_url") == checkout_terms %}checked{% endif %}>
+          Я прочитал(а) и принимаю условия
+        </label>
+      </fieldset>
+    {% endif %}
+    <button class="primary action" {% if not methods %}disabled{% endif %}>Продолжить к оплате</button>
+  </form>
+  {% if trial_worksheet_token %}
+    <form id="shop-trial-worksheet-form" method="post" hidden action="/shop/{{ bot.id }}/products/{{ product.id }}/trial-worksheet.pdf">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="worksheet_token" value="{{ trial_worksheet_token }}">
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

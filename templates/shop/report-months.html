@@ -1,0 +1,434 @@
+{% extends "base.html" %}
+{% from "_finance_comparison.html" import finance_comparison %}
+{% block title %}{{ 'Дополнительный план' if journal.additional else 'Месяцы отчёта' }}{% endblock %}
+{% block scripts %}
+  {% if journal.periods[0].paired %}<script defer src="/report-assets/pair-card-copy.js?v=1"></script>{% endif %}
+  {% if journal.review.recorded|length > 1 %}<script defer src="/report-assets/shop-practice.js?v=month-review-shortcut"></script>{% endif %}
+{% endblock %}
+{% block content %}
+{% set order_path = "/shop/" ~ bot.id ~ "/orders/" ~ order.id %}
+{% set journals_path = order_path ~ "/months" %}
+{% set month = journal.periods | selectattr('period', 'equalto', journal.selected) | first %}
+{% set upcoming = journal.review.upcoming %}
+<section class="panel receipt practice-intro">
+  <a class="practice-back" href="{{ order_path }}">← К заказу №{{ order.id }}</a>
+  <h1>{{ 'Дополнительный план' if journal.additional else 'Месяцы отчёта' }}</h1>
+  <p>{{ report.title }}</p>
+  {% if journal.focus_label %}<p>Тема заданий · <strong>{{ journal.focus_label }}</strong></p>{% endif %}
+  {% if journal.review.unfinished %}
+  <details class="practice-result" id="report-month-unfinished">
+    <summary>Шаги без итога · {{ journal.review.unfinished|length }}</summary>
+    <ul>
+      {% for item in journal.review.unfinished %}
+      <li><a class="secondary action" href="{{ journals_path }}?period={{ item.period }}#report-month-note">{{ item.next_title }}</a></li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+  {% if journal.year_plan %}
+  <p>{% if journal.additional %}12 месяцев с месяца подключения.
+    {% elif month.paired %}12 месяцев с начала парного отчёта.
+    {% else %}12 месяцев, начиная с месяца выпуска.{% endif %} Для каждой сверки можно выбрать день.</p>
+  {% if order.status == "completed" and report.status == "ready" and report.pdf_file_path %}
+  <a class="secondary action" href="{{ order_path }}/practice#practice-results">К итогам четырёх недель</a>
+  {% endif %}
+  <a class="secondary action" href="{{ journals_path }}.ics">Скачать календарь (.ics)</a>
+  {% if upcoming %}
+  <div class="report-month-upcoming">
+    <p class="muted"><time datetime="{{ upcoming.next_review_on }}">Сверка {{ upcoming.next_review_on|practice_day }}</time></p>
+    <a class="secondary action" href="{{ journals_path }}?period={{ upcoming.period }}#report-month-detail">К ближайшей сверке</a>
+  </div>
+  {% endif %}
+  <details class="practice-result" id="report-months-overview">
+    <summary>Обзор года · {{ journal.review.recorded|length }} из {{ journal.periods|length }} с записями</summary>
+    <div class="report-month-tiles">
+      {% for item in journal.periods %}
+      <a class="report-month-tile" data-period="{{ item.period }}" href="{{ journals_path }}?period={{ item.period }}#report-month-detail"
+         {% if item.period == month.period %}aria-current="true"{% endif %}>{{ item.label }}<span>{{ item.overview_status }}</span></a>
+      {% endfor %}
+    </div>
+  </details>
+  <details class="practice-result" id="report-month-blocks"{% if quarter_open %} open{% endif %}>
+    <summary>Сверки за три месяца</summary>
+    {% if quarter_error %}<p class="status" role="alert">{{ quarter_error }}</p>{% endif %}
+    {% if journal.review.example %}
+    {% set example = journal.review.example %}
+    <details class="practice-result" id="quarter-review-example">
+      <summary>Заполненный пример</summary>
+      <p class="muted">Вымышленная ситуация</p>
+      <h3>{{ example.title }}</h3>
+      <ol>{% for observation in example.observations %}<li>{{ observation }}</li>{% endfor %}</ol>
+      <p><strong>Вывод</strong><br>{{ example.summary }}</p>
+      <p><strong>Следующий шаг</strong><br>{{ example.next_step }}</p>
+    </details>
+    {% endif %}
+    {% for group in journal.review.blocks %}
+    <details class="practice-result practice-overview" data-review-block="{{ group.periods[0] }}"{% if month.period in group.periods %} open{% endif %}>
+      <summary>{{ group.label }} · {{ group.recorded }} из 3 итогов</summary>
+      {% for period in group.periods %}
+      {% set item = journal.periods | selectattr('period', 'equalto', period) | first %}
+      <article class="solar-review-note" data-review-period="{{ period }}">
+        <h3>{{ item.label }}</h3>
+        {% if item.entry and item.entry.intention %}
+        <p class="practice-result-saved"><strong>Шаг</strong><br>{{ item.entry.intention }}</p>
+        {% endif %}
+        {% if item.entry and item.entry.text %}
+        <p class="practice-result-saved"><strong>Итог</strong><br>{{ item.entry.text }}</p>
+        {% else %}
+        <p class="muted">Итог пока не записан.</p>
+        {% endif %}
+        <a class="secondary action" href="{{ journals_path }}?period={{ period }}#report-month-note"
+           aria-label="{{ 'К записи' if item.entry else 'Открыть месяц' }} · {{ item.label }}">{{ 'К записи' if item.entry else 'Открыть месяц' }}</a>
+      </article>
+      {% endfor %}
+      {% set start = group.periods[0] %}
+      {% set stored = group.entry or {} %}
+      {% set editing = quarter_draft is defined and quarter_draft.period == start %}
+      <form class="practice-result" method="post" action="{{ journals_path }}/{{ start }}" aria-label="Вывод за {{ group.label }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="quarter" value="1">
+        <input type="hidden" name="revision" value="{{ quarter_draft.revision if editing and not quarter_conflict else (stored.revision or '') }}">
+        {% if editing and quarter_conflict %}
+        {% if stored.summary %}<p class="practice-result-saved"><strong>Сохранённый вывод</strong><br>{{ stored.summary }}</p>{% endif %}
+        {% if stored.next_step %}<p class="practice-result-saved"><strong>Сохранённый шаг</strong><br>{{ stored.next_step }}</p>{% endif %}
+        <a class="secondary action" href="{{ journals_path }}?period={{ start }}&amp;quarter_review=1#report-month-blocks">Открыть сохранённую версию</a>
+        {% endif %}
+        <label for="quarter-summary-{{ start }}">Вывод за три месяца</label>
+        <p class="muted" id="quarter-question-{{ start }}">{{ journal.review.reflection }}</p>
+        <textarea name="summary" id="quarter-summary-{{ start }}" rows="3" maxlength="{{ journal.entry_limit }}"
+                  aria-describedby="quarter-question-{{ start }}">{{ quarter_draft.summary if editing else (stored.summary or '') }}</textarea>
+        <label for="quarter-step-{{ start }}">Следующий шаг</label>
+        <textarea name="next_step" id="quarter-step-{{ start }}" rows="2" maxlength="{{ journal.entry_limit }}">{{ quarter_draft.next_step if editing else (stored.next_step or '') }}</textarea>
+        <div class="shop-actions">
+          <button class="primary action" type="submit">{{ 'Сохранить мой вариант' if editing and quarter_conflict else 'Сохранить итог сверки' }}</button>
+          {% if stored and not (editing and quarter_conflict) %}<button class="secondary action" name="delete" value="1" type="submit">Очистить итог сверки</button>{% endif %}
+        </div>
+      </form>
+      {% if group.recorded or group.entry %}
+      {% if group.next_period %}
+      {% set destination = journal.periods | selectattr('period', 'equalto', group.next_period) | first %}
+      <a class="secondary action" href="{{ journals_path }}?period={{ group.next_period }}#report-month-intention">
+        {{ 'К шагу' if destination.entry and destination.entry.intention else 'Наметить шаг' }} · {{ destination.label }}
+      </a>
+      {% endif %}
+      {% endif %}
+    </details>
+    {% endfor %}
+  </details>
+  {% set year = journal.review.year %}
+  {% if year %}
+  {% set saved = year.entry or {} %}
+  {% set editing_year = year_draft is defined %}
+  {% include "_report_year_review.html" %}
+  {% endif %}
+  <form class="shop-actions report-month-picker" method="get" action="{{ journals_path }}#report-month-detail">
+    <label>Месяц
+      <select name="period">
+        {% for item in journal.periods %}
+        <option value="{{ item.period }}"{% if item.period == month.period %} selected{% endif %}>{{ item.label }}{% if item.entry and item.entry.text %} · есть запись{% elif item.entry and item.entry.intention %} · шаг намечен{% endif %}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button class="secondary action" type="submit">Открыть месяц</button>
+  </form>
+  {% else %}
+  <nav class="shop-actions" aria-label="Месяцы отчёта">
+    {% for item in journal.periods %}
+      <a class="{{ 'primary' if item.period == month.period else 'secondary' }} action"
+         {% if item.period == month.period %}aria-current="page"{% endif %}
+         href="{{ journals_path }}?period={{ item.period }}">{{ item.label }}{% if item.entry and item.entry.text %} · есть запись{% elif item.entry and item.entry.intention %} · шаг намечен{% endif %}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+  <h2 id="report-month-detail" tabindex="-1">{{ month.title }}</h2>
+  {% if journal.review.previous_block %}
+  {% set previous = journal.review.previous_block %}
+  <details class="practice-result" id="report-month-previous-quarter">
+    <summary>Из предыдущей трёхмесячной сверки</summary>
+    <p class="muted">{{ previous.label }}</p>
+    {% if previous.entry.summary %}<p class="practice-result-saved"><strong>Вывод</strong><br>{{ previous.entry.summary }}</p>{% endif %}
+    {% if previous.entry.next_step %}<p class="practice-result-saved"><strong>Следующий шаг</strong><br>{{ previous.entry.next_step }}</p>{% endif %}
+    {% if previous.reuse_step_token and not (month.entry and month.entry.intention) and not intention_draft %}
+    <button class="secondary action" type="submit" form="report-month-entry"
+            name="reuse_step" value="{{ previous.reuse_step_token }}" formnovalidate
+            formaction="{{ journals_path }}/{{ month.period }}#report-month-intention">Взять шаг из сверки</button>
+    {% endif %}
+    <a class="secondary action" href="{{ journals_path }}?period={{ previous.periods[0] }}&amp;quarter_review=1#report-month-blocks">К сверке</a>
+  </details>
+  {% endif %}
+  {% if journal.year_plan %}<p class="muted">{{ month.label }} · {{ 'Дополнительный план' if journal.additional else ('Месяц из PDF' if month.from_pdf else ('Продолжение парного плана' if month.paired else 'Продолжение личного плана')) }}</p>{% endif %}
+  {% if month.calculations %}
+  <dl id="report-months-formula" class="report-month-formulas muted">
+    {% for row in month.calculations %}<div><dt>{{ row.label }}</dt><dd>{{ row.formula }}</dd></div>{% endfor %}
+  </dl>
+  {% endif %}
+  <p>{{ month.action }}</p>
+  <ol class="report-month-questions">
+    {% for question in month.questions %}
+    {% set person = month.people[loop.index0] if month.paired else none %}
+    <li>{% if person and person.number and person.theme %}<strong>Число месяца {{ person.number }} · {{ person.theme }}</strong><br>{% endif %}{{ question }}</li>
+    {% endfor %}
+  </ol>
+  {% if month.pair_invitation %}
+  <details class="practice-result" id="report-month-invitation" data-pair-card>
+    <summary>Приглашение на сверку</summary>
+    <textarea aria-label="Текст приглашения для партнёра" rows="7" readonly>{{ month.pair_invitation }}</textarea>
+    <button type="button" class="secondary action" data-copy-pair-card hidden>Скопировать карточку</button>
+    <p class="muted" role="status"></p>
+  </details>
+  {% endif %}
+  {% if month.birthday %}
+  <section class="practice-result" id="report-month-birthday" aria-labelledby="report-month-birthday-title">
+    <h3 id="report-month-birthday-title">Проба по числу дня рождения</h3>
+    <ul>{% for action in month.birthday.actions %}<li>{{ action }}</li>{% endfor %}</ul>
+    <p>{{ month.birthday.instruction }}</p>
+    <p><strong>Через неделю</strong> · {{ month.birthday.question }}</p>
+    {% if not (month.entry and month.entry.intention) and not intention_draft %}
+    <button class="secondary action" type="submit" form="report-month-entry" name="reuse_step" value="birthday"
+            formaction="{{ journals_path }}/{{ month.period }}#report-month-intention">Взять пробу на неделю</button>
+    {% endif %}
+  </section>
+  {% endif %}
+  {% if month.year_practice %}
+  {% set practice = month.year_practice %}
+  <section class="practice-result" id="report-month-year-practice" aria-labelledby="report-month-year-title">
+    <h3 id="report-month-year-title">Шаг личного года · {{ practice.year }} · {{ practice.theme }}</h3>
+    <p class="muted">{{ practice.formula }}</p>
+    <p>{{ practice.action }}</p>
+    <p><strong>Что записать</strong> · {{ practice.evidence }}</p>
+    <p>{{ practice.question }}</p>
+    {% if month.personal_year_step %}
+    <p class="practice-result-saved"><strong>Сохранённый шаг из «Моего личного года»</strong><br>{{ month.personal_year_step.text }}</p>
+    {% if not (month.entry and month.entry.intention) and not intention_draft %}
+    <button class="secondary action" type="submit" form="report-month-entry" name="reuse_step" value="{{ month.personal_year_step.reuse_token }}"
+            formaction="{{ journals_path }}/{{ month.period }}#report-month-intention">Взять мой шаг на месяц</button>
+    {% endif %}
+    {% endif %}
+    {% if not (month.entry and month.entry.intention) and not intention_draft %}
+    <button class="secondary action" type="submit" form="report-month-entry" name="reuse_step" value="year"
+            formaction="{{ journals_path }}/{{ month.period }}#report-month-intention">Взять шаг из главы</button>
+    {% endif %}
+  </section>
+  {% endif %}
+  {% if journal.finance_reference %}
+  {% set finance = journal.finance_reference %}
+  <details class="practice-result practice-overview" id="report-month-finance">
+    <summary>Замеры и следующий шаг</summary>
+    <p>Из четырёхнедельного финансового плана этого отчёта.</p>
+    {% if finance.rows %}{{ finance_comparison(finance.rows) }}{% endif %}
+    {% if finance.control_rows %}
+    <h4>Повторный и контрольный замеры</h4>
+    {{ finance_comparison(finance.control_rows, "Повторный", "Контрольный") }}
+    {% endif %}
+    {% for field, label in [('step', 'Следующий шаг'), ('criterion', 'Признак для сверки'), ('timing', 'Когда проверить'),
+                            ('outcome', 'Результат проверки')] if finance[field] %}
+    <p class="practice-result-saved"><strong>{{ label }}</strong><br>{{ finance[field] }}</p>
+    {% endfor %}
+    <div class="shop-actions">
+      <a class="secondary action" href="{{ order_path }}/practice?measurements=1#finance-measurement-{{ finance.week }}">К финансовому листу</a>
+      {% if finance.revision and not (month.entry and month.entry.intention) and not intention_draft %}
+      <button class="secondary action" type="submit" form="report-month-entry" name="reuse_step" value="{{ finance.revision }}"
+              formaction="{{ journals_path }}/{{ month.period }}#report-month-intention">Взять шаг на месяц</button>
+      {% endif %}
+    </div>
+  </details>
+  {% endif %}
+  {% if journal.pair_reference %}
+  {% set source = journal.pair_reference %}
+  <details class="practice-result practice-overview" id="report-month-pair"{% if request.query_params.get('from_pair') == '1' %} open{% endif %}>
+    <summary>Шаг из парной сверки</summary>
+    <p class="practice-result-saved">{{ source.step }}</p>
+    <p>По чему каждый из вас заметит результат?</p>
+    <div class="shop-actions">
+      <a class="secondary action" href="{{ order_path }}/practice?pair=1#pair-agreement-form">К сверке</a>
+      {% if source.can_reuse and not intention_draft %}
+      <button class="secondary action" type="submit" form="report-month-entry" name="reuse_step" value="{{ source.reuse_token }}"
+              formaction="{{ journals_path }}/{{ month.period }}#report-month-intention">Взять шаг в черновик</button>
+      {% endif %}
+    </div>
+  </details>
+  {% endif %}
+  {% if journal.child_reference %}
+  {% set source = journal.child_reference %}
+  <details class="practice-result practice-overview" id="report-month-support"{% if request.query_params.get('from_support') == '1' %} open{% endif %}>
+    <summary>Из сверки поддержки · {{ source.day|practice_day }}</summary>
+    <p><strong>Что заметили</strong></p>
+    <p class="practice-result-saved">{{ source.observed }}</p>
+    {% if source.step %}
+    <p><strong>Что попробуете дальше</strong></p>
+    <p class="practice-result-saved">{{ source.step }}</p>
+    <p>{{ source.question }}</p>
+    {% endif %}
+    <div class="shop-actions">
+      <a class="secondary action" href="{{ order_path }}/practice?support=1#child-support-outcome">К итогу сверки</a>
+      {% if source.can_reuse and not intention_draft %}
+      <button class="secondary action" type="submit" form="report-month-entry" name="reuse_step" value="{{ source.reuse_token }}"
+              formaction="{{ journals_path }}/{{ month.period }}?from_support=1#report-month-intention">Взять шаг в черновик</button>
+      {% endif %}
+    </div>
+  </details>
+  {% endif %}
+  {% if journal.career_reference %}
+  {% set source = journal.career_reference %}
+  <details class="practice-result practice-overview" id="report-month-career"{% if request.query_params.get('from_career') == '1' %} open{% endif %}>
+    <summary>Из карьерной сверки · {{ source.day|practice_day }}</summary>
+    {% if source.observed %}
+    <p><strong>Как сравнились пробы</strong></p>
+    <p class="practice-result-saved">{{ source.observed }}</p>
+    {% endif %}
+    <p><strong>Следующая проба</strong></p>
+    <p class="practice-result-saved">{{ source.intention }}</p>
+    <div class="shop-actions">
+      <a class="secondary action" href="{{ order_path }}/practice?write_week=4#result-4">К карьерной сверке</a>
+      {% if source.can_reuse and not intention_draft %}
+      <button class="secondary action" type="submit" form="report-month-entry" name="reuse_step" value="{{ source.reuse_token }}"
+              formaction="{{ journals_path }}/{{ month.period }}?from_career=1#report-month-intention">Взять шаг и дату в черновик</button>
+      {% endif %}
+    </div>
+  </details>
+  {% endif %}
+  {% if month.has_week_reference %}
+  <details class="practice-result practice-overview" id="report-month-week-reference"{% if practice_reference_open %} open{% endif %}>
+    <summary>Что взять из недельного плана</summary>
+    {% for reference in journal.week_references | reverse %}
+    <details{% if loop.first %} open{% endif %}>
+      <summary>Неделя {{ reference.week }} · {{ reference.title }}</summary>
+      <p class="practice-result-saved">{{ reference.text }}</p>
+      <p>{{ reference.question }}</p>
+      <div class="shop-actions">
+        <a class="secondary action" href="{{ order_path }}/practice#week-{{ reference.week }}">К упражнению недели</a>
+        {% if reference.reuse_token and not (month.entry and month.entry.intention) and not intention_draft %}
+        <button class="secondary action" type="submit" form="report-month-entry" name="reuse_step" value="{{ reference.reuse_token }}"
+                formaction="{{ journals_path }}/{{ month.period }}#report-month-intention">Взять в черновик шага</button>
+        {% endif %}
+      </div>
+    </details>
+    {% endfor %}
+  </details>
+  {% endif %}
+  {% for source_period, same_numbers, panel_id in [(month.last_recorded_period, false, 'report-month-recent'), (month.previous_period, true, 'report-month-previous')] if source_period and (same_numbers or source_period != month.previous_period) %}
+  {% set previous = journal.periods | selectattr('period', 'equalto', source_period) | first %}
+  <details class="practice-result practice-overview" id="{{ panel_id }}">
+    <summary>{{ 'Прошлая сверка' if same_numbers else 'Предыдущая запись' }} · {{ previous.label }}</summary>
+    {% if same_numbers %}
+    <p class="muted">{{ 'Тогда у обоих были те же числа месяца.' if month.paired else 'Тогда у тебя было то же число месяца.' }}</p>
+    {% endif %}
+    {% if previous.entry.intention %}<p class="practice-result-saved"><strong>{{ 'Наш шаг' if month.paired else 'Мой шаг' }}</strong><br>{{ previous.entry.intention }}</p>{% endif %}
+    <p class="practice-result-saved"><strong>{{ 'Общий итог' if month.paired else 'Моё наблюдение' }}</strong><br>{{ previous.entry.text }}</p>
+    {% if same_numbers %}
+    <p>{{ 'Что изменилось с той сверки? Что хотите повторить вместе?' if month.paired else 'Что изменилось с той сверки? Что стоит повторить?' }}</p>
+    {% else %}
+    <p>{{ 'Какой шаг из этой записи хотите повторить? Как заметите, что он помогает вам обоим?' if month.paired else 'Какой шаг из этой записи стоит повторить? По чему поймёшь, что он помогает?' }}</p>
+    {% endif %}
+    {% if month.entry and month.entry.text and previous.entry.text %}
+    <a class="secondary action" data-month-review-shortcut href="{{ journals_path }}?period={{ month.period }}&amp;compare_first={{ source_period }}&amp;compare_second={{ month.period }}#report-month-review"
+       target="_blank" rel="noopener">{{ "Сравнить итоги по теме" if same_numbers else "Сравнить итоги" }}</a>
+    {% endif %}
+    {% if previous.entry.intention and not (month.entry and month.entry.intention) and not intention_draft %}
+    <button class="secondary action" type="submit" form="report-month-entry" name="reuse_step" value="{{ previous.entry.revision }}"
+            formaction="{{ journals_path }}/{{ month.period }}#report-month-intention">Взять шаг за основу</button>
+    {% endif %}
+  </details>
+  {% endfor %}
+  {% if month.personal_observation %}
+  {% set personal = month.personal_observation %}
+  <details class="practice-result practice-overview" id="report-month-personal"{% if reused_observation and not daily_open %} open{% endif %}>
+    <summary>Запись из «Личного месяца»</summary>
+    <p class="practice-result-saved">{{ personal.text }}</p>
+    <p>{{ personal.question }}</p>
+    {% if not personal.draft %}
+      <p class="muted">Для итога выбери часть записи до {{ journal.entry_limit }} символов.</p>
+    {% elif not (month.entry and month.entry.text) and not draft %}
+      <button class="secondary action" type="submit" form="report-month-entry" name="reuse_personal" value="{{ personal.revision }}"
+              formaction="{{ journals_path }}/{{ month.period }}#report-month-note" formnovalidate>Подставить в черновик итога</button>
+    {% endif %}
+  </details>
+  {% endif %}
+  {% if journal.daily_observations or daily_open %}
+  <details class="practice-result practice-overview" id="report-month-daily"{% if daily_open %} open{% endif %}>
+    <summary>Дневные наблюдения</summary>
+    <p>{{ journal.daily_observation_question }}</p>
+    <ul>
+      {% for source in journal.daily_observations %}
+      <li>
+        <details>
+          <summary><time datetime="{{ source.day }}">{{ source.label }}</time></summary>
+          <p class="muted">{{ source.question }}</p>
+          <p class="practice-result-saved">{{ source.text }}</p>
+          {% if not (month.entry and month.entry.text) and not draft %}
+          <button class="secondary action" type="submit" form="report-month-entry" name="reuse_daily" value="{{ source.revision }}"
+                  formaction="{{ journals_path }}/{{ month.period }}#report-month-note" formnovalidate>Подставить в черновик итога</button>
+          {% endif %}
+        </details>
+      </li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+  <form id="report-month-entry" class="practice-result" method="post" action="{{ journals_path }}/{{ month.period }}">
+    <input name="csrf" value="{{ csrf }}" type="hidden">
+    <input name="revision" value="{{ month.entry.revision if month.entry else '' }}" type="hidden">
+    {% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
+    {% if reused %}<p class="notice" role="status">Шаг подставлен в черновик. Можно изменить его перед сохранением.</p>{% endif %}
+    {% if reused_observation %}<p class="notice" role="status">Наблюдение подставлено в черновик. Можно изменить его перед сохранением.</p>{% endif %}
+    {% if conflict %}
+      <p class="practice-result-saved"><strong>Сохранённый вариант</strong>{% if month.entry %}{% if month.entry.intention %}<br>Шаг · {{ month.entry.intention }}{% endif %}{% if month.entry.review_on %}<br>Дата сверки · {{ month.entry.review_on|practice_day }}{% endif %}{% if month.entry.text %}<br>Итог · {{ month.entry.text }}{% endif %}{% else %}<br>Запись удалена.{% endif %}</p>
+    {% endif %}
+    <label for="report-month-intention">{{ 'Наш шаг на месяц' if month.paired else 'Мой шаг на месяц' }}</label>
+    <textarea id="report-month-intention" name="intention" rows="{{ 5 if month.year_practice else 2 }}" maxlength="{{ journal.entry_limit }}"
+              aria-describedby="report-month-intention-help">{{ intention_draft if intention_draft is defined and intention_draft is not none else (month.entry.intention|default('') if month.entry else '') }}</textarea>
+    <p id="report-month-intention-help" class="muted">{{ 'Что хотите попробовать вместе? Когда сравните, что получилось?' if month.paired else 'Что хочешь попробовать? Когда проверишь, что получилось?' }}</p>
+    <label for="report-month-review-on">Дата сверки</label>
+    <input id="report-month-review-on" name="review_on" type="date" min="{{ month.period }}-01" max="{{ month.default_review_on }}"
+           value="{{ review_on_draft if review_on_draft is defined and review_on_draft is not none else (month.entry.review_on|default('') if month.entry else '') }}"
+           aria-describedby="report-month-review-hint">
+    <p id="report-month-review-hint" class="muted">Пустое поле означает последний день месяца.</p>
+    <label for="report-month-note">{{ 'Общий итог' if month.paired else 'Моё наблюдение' }}</label>
+    <textarea id="report-month-note" name="text" rows="5" maxlength="{{ journal.entry_limit }}"
+              aria-describedby="report-month-note-help">{{ draft if draft is defined else (month.entry.text if month.entry else '') }}</textarea>
+    <p id="report-month-note-help" class="muted">{{ "Что заметил каждый? Какой шаг хотите повторить?" if month.paired else "Что удалось попробовать? Какой результат заметил? Что стоит повторить?" }}</p>
+    <div class="shop-actions">
+      <button class="primary action" type="submit">{{ 'Сохранить мой вариант' if conflict else 'Сохранить запись' }}</button>
+      {% if month.entry %}<button class="secondary action" type="submit" name="delete" value="true">Удалить запись</button>{% endif %}
+    </div>
+  </form>
+  {% set annual_archive = journal.review.year and (journal.review.year.entry or journal.review.year.followup) %}
+  {% if journal.periods|selectattr('entry')|list or journal.review.blocks|selectattr('entry')|list or annual_archive %}
+  <details class="practice-result practice-overview" id="report-month-review" data-entry-comparison{% if review_open %} open{% endif %}>
+    <summary>{{ 'Сохранённые итоги' if journal.review.recorded or journal.review.blocks|selectattr('entry')|list or annual_archive else 'Сохранённые шаги' }}</summary>
+    {% set compared = journal.review.compared %}
+    {% if journal.review.recorded|length > 2 %}
+    <form class="shop-actions report-month-picker" method="get" action="{{ journals_path }}#report-month-review" data-compare-controls>
+      <input type="hidden" name="period" value="{{ month.period }}">
+      {% for field, label, picked in [('compare_first', 'Первый месяц', compared[0]), ('compare_second', 'Второй месяц', compared[1])] %}
+      <label>{{ label }}
+        <select name="{{ field }}" aria-label="{{ label }}">
+          {% for item in journal.periods if item.entry and item.entry.text %}
+          <option value="{{ item.period }}"{% if item.period == picked %} selected{% endif %}>{{ item.label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      {% endfor %}
+      <button class="secondary action" type="submit">Сравнить месяцы</button>
+    </form>
+    {% endif %}
+    <div class="solar-review-comparison" data-compare-cards aria-live="polite">
+      {% for item in journal.periods if item.entry and item.entry.text %}
+      <article class="solar-review-note" data-compare-number="{{ item.period }}"{% if item.period not in compared %} hidden{% endif %}>
+        <h2>{{ item.label }}</h2>
+        <ol>{% for question in item.questions %}<li>{{ question }}</li>{% endfor %}</ol>
+        {% if item.entry.intention %}<p class="practice-result-saved">Шаг · {{ item.entry.intention }}</p>{% endif %}
+        <p class="practice-result-saved">{{ item.entry.text }}</p>
+        <a class="secondary action" href="{{ journals_path }}?period={{ item.period }}#report-month-note"
+           aria-label="К записи за {{ item.label }}">К записи</a>
+      </article>
+      {% endfor %}
+    </div>
+    {% if compared|length > 1 %}
+    <p>{{ 'Что изменилось? Какой шаг вы готовы повторить вместе?' if month.paired else 'Что изменилось? Какой шаг стоит повторить?' }}</p>
+    {% endif %}
+    <a class="secondary action" href="{{ journals_path }}.txt" download>Скачать записи (.txt)</a>
+  </details>
+  {% endif %}
+</section>
+{% endblock %}

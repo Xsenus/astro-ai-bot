@@ -1,0 +1,30 @@
+{% for half in solar_months.periods | batch(6) %}
+<section class="report-section solar-month-page" aria-labelledby="solar-month-title-{{ loop.index }}">
+  {{ chapter_heading("Планер соляра · " ~ ("первое полугодие" if loop.first else "второе полугодие"), "solar-month-title-" ~ loop.index) }}
+  <p class="lead">{{ half[0].start_date | date_ru }} - {{ half[-1].end_date | date_ru }}</p>
+  <p class="solar-review-caption">Число личного месяца рассчитывается по дате рождения для календарного месяца сверки. Даты указаны по времени места соляра.</p>
+  <div class="solar-review-grid solar-month-grid">
+    {% for period in half %}
+      {% set personal = period.personal_month %}
+      {% set review_link = practice_link.journal_period_url(period.number) if practice_link else none %}
+      {% set review_date %}<time datetime="{{ period.review_date }}">{{ period.review_date | date_ru }}</time>{% endset %}
+      <article class="solar-review-card solar-month-card">
+        <p class="solar-review-period"><strong>Период {{ period.number }}</strong> · {{ period.start_date | date_ru }} - {{ period.end_date | date_ru }}</p>
+        <h3>{{ personal.number }} · {{ personal.theme }}</h3>
+        <p>{{ personal.action }}</p>
+        <p class="solar-review-question">{{ personal.question }}</p>
+        <p class="solar-review-date">{{ 'Квартальная сверка' if period.quarterly else 'Сверка' }}
+          {% if review_link %}<a href="{{ review_link }}" class="solar-review-link">{{ review_date }}</a>{% else %}{{ review_date }}{% endif %}
+        </p>
+      </article>
+    {% endfor %}
+  </div>
+  {% if practice_link and practice_link.journal_url %}
+    <div class="plan-return">
+      <a class="plan-return-button" href="{{ practice_link.journal_url }}">Открыть годовой дневник</a>
+      <p class="solar-review-caption">Выбери дату на карточке, чтобы записать наблюдение к этой сверке.</p>
+    </div>
+  {% endif %}
+  <p class="solar-review-caption">Все 12 дат доступны в одном файле .ics в «Мои PDF» и на странице заказа.</p>
+</section>
+{% endfor %}

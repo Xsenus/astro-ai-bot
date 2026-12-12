@@ -1,0 +1,98 @@
+.chart-review-ui{--chart-edge:#454471;--chart-dim:#c3c1d6;--chart-glow:#c7b8ff;--chart-selected:#ffd9ac}
+.chart-review-ui label{display:grid;gap:5px;margin:10px 0;max-width:30rem;font-size:.9rem}
+.chart-review-ui select{width:100%;min-width:0;max-width:100%;color:inherit;background:#1c2239;border:1px solid var(--chart-edge);border-radius:10px;padding:9px}
+.chart-review-shortcuts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chart-review-shortcuts button{background:#20243b;color:inherit;border:1px solid var(--chart-edge);border-radius:10px;padding:6px 10px;min-height:36px;font:inherit;font-size:.85rem;cursor:pointer}
+.chart-review-shortcuts button[aria-pressed="true"]{background:var(--chart-selected);color:#291d2d;border-color:var(--chart-selected)}
+.chart-review-note{color:var(--chart-dim);font-size:.82rem}
+.reading-wheel{display:block;width:min(100%,380px);margin:8px auto 12px;background:radial-gradient(circle,#24243f 0%,#161a30 69%);border:1px solid var(--chart-edge);border-radius:50%;aspect-ratio:1}
+.reading-wheel-ring{fill:none;stroke:#5a5683;stroke-width:1}
+.reading-wheel-sign,.reading-wheel-point text{fill:#f0eafd;stroke:none;text-anchor:middle;dominant-baseline:central;font-size:13px;font-weight:bold;pointer-events:none}
+.reading-wheel-aspect{stroke:#726990;stroke-width:1;opacity:.42}
+.reading-wheel-aspect.related{stroke:var(--chart-glow);stroke-width:3;opacity:1}
+.reading-wheel-aspect.related.tense{stroke:#ffa58d;stroke-dasharray:6 3}
+.reading-wheel-leader{stroke:#7d72aa;stroke-width:1;pointer-events:none}
+.reading-wheel-exact{fill:#c7b8ff;pointer-events:none}
+.reading-wheel-point{cursor:pointer}
+.reading-wheel-point circle{fill:#2b2545;stroke:#998ac4;stroke-width:1.5}
+.reading-wheel-point.current circle{fill:var(--chart-selected);stroke:var(--chart-selected);stroke-width:3}
+.reading-wheel-point.current text{fill:#231b31}
+.chart-review-position,.chart-review-house{padding:12px 14px;border:1px solid var(--chart-edge);border-radius:12px;background:#20243b}
+.chart-review-ui h3{margin:0 0 7px;font-size:1rem;color:inherit}
+.chart-review-ui p{margin:6px 0}
+.chart-review-ui summary{width:fit-content;max-width:100%;overflow-wrap:anywhere}
+.chart-review-houses{margin:12px 0;padding:10px 12px;border:1px solid var(--chart-edge,#454471);border-radius:12px}
+.chart-review-houses summary{cursor:pointer;font-weight:700}
+.chart-house-bookmark{margin-top:8px;min-height:44px}
+.chart-house-observation{margin-top:12px;padding:8px 0;border-top:1px solid var(--chart-edge)}
+.chart-house-observation form{display:grid;gap:8px}
+.chart-house-observation label{margin:6px 0 0}
+.chart-house-observation textarea,.chart-house-observation input[type="date"]{box-sizing:border-box;width:100%;min-width:0;padding:9px;color:inherit;background:#1c2239;border:1px solid var(--chart-edge);border-radius:10px;font:inherit}
+.chart-house-observation textarea{resize:vertical}
+.chart-house-observation input[type="date"]{min-height:44px;color-scheme:dark}
+.chart-house-observation .action{justify-self:start;min-height:44px}
+.chart-house-reminder{padding:8px 0;border-top:1px solid var(--chart-edge)}
+.chart-review-connections:not(:empty){margin:14px 0}
+.chart-review-connections details{padding:6px 0;border-bottom:1px solid var(--chart-edge)}
+.chart-aspect-practice{margin:8px 0;padding:8px 10px;border-left:2px solid var(--chart-glow,#c7b8ff);background:#20243b;border-radius:0 10px 10px 0}
+.chart-aspect-label{font-weight:700}
+.chart-aspect-practice dl{margin:6px 0;font-size:.88rem}
+.chart-aspect-practice dt{font-weight:700}
+.chart-aspect-practice dd{margin:2px 0 7px}
+.chart-aspect-practice .action{margin-top:4px;min-height:44px}
+.chart-aspect-note{margin-top:12px;padding-top:10px;border-top:1px solid var(--chart-edge,#454471)}
+.chart-aspect-note h4{margin:0 0 8px;color:inherit}
+.chart-aspect-note form{display:grid;gap:8px}
+.chart-aspect-note label,.chart-aspect-note-field{display:grid;gap:5px;margin:0;font-size:.9rem}
+.chart-aspect-note textarea,.chart-aspect-note input[type="date"]{box-sizing:border-box;width:100%;min-width:0;padding:9px;color:inherit;background:#1c2239;border:1px solid var(--chart-edge,#454471);border-radius:10px;font:inherit}
+.chart-aspect-note textarea{resize:vertical}
+.chart-aspect-note input[type="date"]{min-height:44px;color-scheme:dark}
+.chart-aspect-note .action{justify-self:start;white-space:normal}
+.chart-aspect-index{margin:10px 0;padding:10px;border:1px solid var(--chart-edge,#454471);border-radius:10px}
+.chart-aspect-index summary{cursor:pointer;font-weight:700}
+.chart-aspect-index ul{padding-inline-start:18px}
+.chart-aspect-index li{margin-top:8px}
+.chart-aspect-index li span{display:block;margin-top:4px}
+.chart-review-fallback li{margin-bottom:8px}
+.chart-time-comparison {
+  margin: 12px 0; padding: 10px; border: 1px solid var(--chart-edge, #454471);
+  border-radius: 12px; background: #1b2239;
+}
+.chart-time-comparison summary {
+  cursor: pointer; min-height: 28px; padding: 4px 0; font-weight: 700;
+}
+.chart-time-comparison summary:focus-visible { outline: 2px solid #c7b8ff; outline-offset: 3px; }
+.chart-time-comparison table {
+  width: 100%; table-layout: fixed; border-collapse: collapse;
+  font-size: .8rem; line-height: 1.36; text-align: start;
+}
+.chart-time-comparison th, .chart-time-comparison td {
+  padding: .4rem .15rem; border-bottom: 1px solid var(--chart-edge, #454471);
+  text-align: start; vertical-align: top; overflow-wrap: anywhere;
+}
+.chart-time-comparison thead th:nth-child(1) { width: 29%; }
+.chart-time-comparison thead th:nth-child(2) { width: 37%; }
+.chart-time-comparison th[scope="row"] span { font-size: .74rem; }
+.chart-time-comparison table span { display: block; font-weight: 400; }
+.chart-time-comparison th[scope="row"] .chart-time-offset {
+  white-space: nowrap; font-size: .69rem; font-variant-numeric: tabular-nums;
+}
+.chart-time-comparison .chart-time-reference { background: #302b48; }
+.chart-time-reference th { color: var(--chart-selected, #ffd9ac); }
+.chart-time-comparison .chart-time-comparison-context {
+  margin: .45rem 0; color: var(--chart-dim, #c3c1d6); font-size: .78rem;
+}
+.chart-time-comparison .chart-time-comparison-result { margin: .45rem 0; font-size: .85rem; }
+.pair-chart-review { margin: .65rem 0 1rem; padding: .8rem; border: 1px solid var(--stroke, #394467); border-radius: .8rem; }
+.pair-chart-review summary { cursor: pointer; font-weight: 700; }
+.pair-chart-review .pair-wheel-key { margin: .65rem 0; font-size: .88rem; }
+.pair-chart-review .pair-wheel-svg { max-width: 25rem; margin: .5rem auto; }
+.pair-chart-review .pair-wheel-sign, .pair-chart-review .pair-wheel-point text { font-size: 16px; }
+.pair-chart-review label { display: block; max-width: 25rem; margin: .65rem auto 0; font-size: .88rem; }
+.pair-chart-review select {
+  display: block; width: 100%; min-width: 0; margin-top: .3rem; padding: 9px;
+  color: inherit; background: #1c2239; border: 1px solid #454471; border-radius: 10px;
+}
+.pair-chart-review select:focus-visible { outline: 2px solid #c7b8ff; outline-offset: 2px; }
+.pair-chart-review .pair-selected-aspect { max-width: 25rem; margin: .45rem auto; font-size: .86rem; }
+.pair-chart-review li { margin: .3rem 0; }

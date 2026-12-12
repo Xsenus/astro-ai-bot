@@ -1,0 +1,34 @@
+{% for group in number_year[3:] | batch(3) %}
+{% set heading_id = "pair-year-practice-" ~ group[0].period %}
+<section class="report-section pair-year-practice" aria-labelledby="{{ heading_id }}">
+  {{ chapter_heading("Вопросы для двоих · месяцы " ~ (loop.index * 3 + 1) ~ "-" ~ (loop.index * 3 + 3), heading_id) }}
+  <div class="year-practice-navigation">
+    <p class="year-practice-range">{{ group[0].label|capitalize }} - {{ group[-1].label|capitalize }}</p>
+    <a class="number-month-link" href="#report-number-year">К обзору 12 месяцев</a>
+  </div>
+  <p class="year-practice-instruction">Ответьте по очереди. Выберите один общий шаг и на сверке запишите, что заметил каждый.</p>
+  {% for month in group %}
+  <article class="year-practice-card" id="report-pair-month-{{ month.period }}">
+    <header>
+      <h3><time datetime="{{ month.period }}">{{ month.label|capitalize }}</time></h3>
+      <p>Сверка <time datetime="{{ month.review_on.isoformat() }}">{{ month.review_on.strftime("%d.%m.%Y") }}</time></p>
+    </header>
+    {% for person in month.people %}
+    <div class="pair-year-question">
+      <h4>{{ pair_month_labels[loop.index0] }} · {{ person.number }} · {{ person.theme }}</h4>
+      {% if month.period.endswith("-01") and person.year_formula %}
+      <p class="pair-year-formula">{{ "Год по сохранённому числу" if person.year_from_snapshot else "Личный год" }} · {{ person.year_formula }}</p>
+      {% endif %}
+      {% if person.formula %}<p class="pair-year-formula">Личный месяц · {{ person.formula }}</p>{% endif %}
+      <p>{{ month.questions[loop.index0] }}</p>
+    </div>
+    {% endfor %}
+    <div class="year-practice-notes">
+      <p>Наш общий шаг</p><p>Что заметили на сверке</p>
+    </div>
+    {% set journal = practice_link.report_month_url(month.period) if practice_link else none %}
+    {% if journal %}<a class="number-month-link" href="{{ journal }}">Записать итог в дневник</a>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endfor %}

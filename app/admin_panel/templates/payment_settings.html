@@ -1,0 +1,182 @@
+{% extends "layout.html" %}
+{% block title %}Настройки оплаты{% endblock %}
+{% block content %}
+<form method="get" class="card toolbar payment-picker" action="/admin/payment-settings#configure">
+  <div><label for="payment-bot">Бот</label><select id="payment-bot" name="bot_id">
+    <option value="0">Все боты</option>
+    {% for bot in bots %}<option value="{{ bot.id }}" {% if selected_bot and selected_bot.id == bot.id %}selected{% endif %}>{{ bot.name }}</option>{% endfor %}
+  </select></div>
+  <div><label for="payment-provider">Провайдер</label><select id="payment-provider" name="provider">
+    <option value="">Все способы</option>
+    {% for key in providers %}<option value="{{ key }}" {% if provider == key %}selected{% endif %}>{{ provider_titles[key] }}</option>{% endfor %}
+  </select></div>
+  <button class="btn" type="submit">Открыть</button>
+</form>
+
+{% if selected_bot %}
+<section class="section" aria-labelledby="payments-overview">
+  <div class="actions payment-overview-heading">
+    <h2 id="payments-overview">{{ selected_bot.name }}</h2>
+    {% if miniapp_configured %}<span class="badge">Общий HTTPS-адрес Mini App задан</span>
+    {% else %}<span class="badge warning">Общий адрес Mini App не задан</span>{% endif %}
+  </div>
+  {% if settings_unreadable %}
+    <p class="card">Сохранённые настройки недоступны. Проверь ключ шифрования приложения.</p>
+  {% elif availability %}
+    <p class="muted">Доступность по настройкам. Результат оплаты проверяется отдельным тестовым заказом.</p>
+    <div class="grid payment-method-grid">
+    {% for item in availability %}
+      <article class="card edition-card">
+        <h3>{{ item.label }}</h3>
+        <div><span class="badge {% if item.available %}success{% else %}warning{% endif %}">{{ item.status }}</span></div>
+        <p>{{ item.detail }}</p>
+        <div class="actions"><a class="btn secondary btn-small" href="/admin/payment-settings?bot_id={{ selected_bot.id }}&amp;provider={{ item.provider }}#configure" aria-label="Настроить {{ item.label }}">Настроить</a></div>
+      </article>
+    {% endfor %}
+    </div>
+  {% else %}
+    <p class="card">Бот выключен. <a href="/admin/bots/{{ selected_bot.id }}/edit">Открыть настройки бота</a></p>
+  {% endif %}
+</section>
+{% elif bots %}
+<p class="muted">Выбери бота, чтобы проверить способы, доступные его покупателям.</p>
+{% endif %}
+
+{% if editor and not settings_unreadable %}
+<section id="configure" class="card section" aria-labelledby="configure-provider">
+  <h2 id="configure-provider">{{ provider_titles[provider] }}</h2>
+  <form method="post" action="/admin/payment-settings">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="bot_id" value="{{ selected_bot.id }}">
+    <input type="hidden" name="provider" value="{{ provider }}">
+
+    {% if provider not in ("crypto_pay", "crypto_pay_testnet") %}
+      <label class="payment-default"><input type="checkbox" name="is_active" value="true" {% if editor.is_active %}checked{% endif %}> Провайдер бота по умолчанию</label>
+    {% endif %}
+
+    {% if provider == "mock" %}
+      <div class="form-grid">
+        <label><input type="checkbox" name="enabled" value="true" {% if editor.get("enabled", true) %}checked{% endif %}> Разрешить имитацию платежей</label>
+        <label>Подтверждение<select name="success_mode">
+          <option value="manual" {% if editor.get("success_mode", "manual") == "manual" %}selected{% endif %}>Вручную</option>
+          <option value="auto" {% if editor.success_mode == "auto" %}selected{% endif %}>Автоматически</option>
+        </select></label>
+        <label>Адрес тестовой кассы<input name="base_url" value="{{ editor.get('base_url', settings.base_url) }}"></label>
+      </div>
+    {% endif %}
+
+    {% if provider in ("telegram_stars", "yookassa", "prodamus") %}
+      <label class="payment-field">Режим<select name="test_mode">
+        <option value="true" {% if editor.get("test_mode", true) %}selected{% endif %}>Тестовый</option>
+        <option value="false" {% if not editor.get("test_mode", true) %}selected{% endif %}>Рабочий</option>
+      </select></label>
+    {% endif %}
+
+    {% if provider == "telegram_stars" %}
+      <input type="hidden" name="catalog_prices" value="1">
+      <input type="hidden" name="currency" value="XTR">
+      <label><input type="checkbox" name="enabled" value="true" {% if editor.get("enabled", true) %}checked{% endif %}> Разрешить приём Stars</label>
+      <h3>Цены в Stars</h3>
+      <p class="muted">Укажи целые цены в XTR. Пустое поле отключает покупку этого отчёта за Stars. Цены в рублях задаются в каталоге.</p>
+      <div class="form-grid">
+        {% for code, title in stars_products.items() %}
+          <label>{{ title }} · XTR
+            <input name="price_xtr_{{ code }}" type="number" inputmode="numeric" min="1" max="10000" step="1" value="{{ editor.prices_xtr.get(code, '') }}">
+          </label>
+        {% endfor %}
+      </div>
+      <label>Секрет полезной нагрузки счёта
+        <input type="password" name="payload_secret" autocomplete="new-password"
+               placeholder="{{ 'Сохранён. Заполни для замены' if editor.has_payload_secret else 'Не задан' }}">
+      </label>
+    {% endif %}
+
+    {% if provider == "yookassa" %}
+      <div class="form-grid">
+        <label>ID магазина<input name="shop_id" value="{{ editor.get('shop_id', '') }}"></label>
+        <label>Ключ магазина
+          <input type="password" name="secret_key" autocomplete="new-password"
+                 placeholder="{{ 'Сохранён. Заполни для замены' if editor.has_secret else 'Не задан' }}">
+        </label>
+        <label>Адрес возврата после оплаты<input name="return_url" value="{{ editor.get('return_url', settings.base_url) }}"></label>
+        <label>Способ счёта по умолчанию<select name="payment_method">
+          <option value="">Способы магазина</option>
+          <option value="sbp" {% if editor.payment_method == "sbp" %}selected{% endif %}>СБП</option>
+          <option value="yoo_money" {% if editor.payment_method == "yoo_money" %}selected{% endif %}>Кошелёк ЮMoney</option>
+        </select></label>
+      </div>
+      {% set methods = editor.get("web_payment_methods", ["sbp", "yoo_money"] if editor.web_checkout_enabled else []) %}
+      <div class="actions">
+        <label><input type="checkbox" name="web_sbp" value="true" {% if "sbp" in methods %}checked{% endif %}> СБП</label>
+        <label><input type="checkbox" name="web_yoo_money" value="true" {% if "yoo_money" in methods %}checked{% endif %}> Кошелёк ЮMoney</label>
+      </div>
+    {% endif %}
+
+    {% if provider == "prodamus" %}
+      <div class="form-grid">
+        <label>Адрес платёжной формы<input name="payment_page_url" value="{{ editor.get('payment_page_url', '') }}"></label>
+        <label>Ключ Prodamus
+          <input type="password" name="secret_key" autocomplete="new-password"
+                 placeholder="{{ 'Сохранён. Заполни для замены' if editor.has_secret else 'Не задан' }}">
+        </label>
+        <label>Адрес возврата<input name="return_url" value="{{ editor.get('return_url', settings.base_url) }}"></label>
+      </div>
+    {% endif %}
+
+    {% if provider in ("crypto_pay", "crypto_pay_testnet") %}
+      <label>{{ "Ключ тестового приложения" if provider == "crypto_pay_testnet" else "Ключ приложения основной сети" }}
+        <input name="{{ 'crypto_testnet_key' if provider == 'crypto_pay_testnet' else 'crypto_mainnet_key' }}"
+               type="password" autocomplete="new-password"
+               placeholder="{{ 'Сохранён. Заполни для замены' if editor.has_secret else 'Не задан' }}">
+      </label>
+    {% endif %}
+
+    {% if provider in ("yookassa", "crypto_pay", "crypto_pay_testnet") %}
+      <label><input type="checkbox" name="web_checkout_enabled" value="true" {% if editor.web_checkout_enabled %}checked{% endif %}> Предлагать на внешней витрине</label>
+    {% endif %}
+
+    {% if provider in ("yookassa", "prodamus", "mock") %}
+      <label class="payment-field">Секрет уведомлений
+        <input type="password" name="webhook_secret" autocomplete="new-password"
+               placeholder="{{ 'Сохранён. Заполни для замены' if editor.has_webhook_secret else 'Не задан' }}">
+      </label>
+    {% endif %}
+    <div class="actions"><button class="btn" type="submit">Сохранить {{ provider_titles[provider] }}</button></div>
+  </form>
+</section>
+{% endif %}
+
+<section class="card section" aria-labelledby="saved-providers">
+  <h2 id="saved-providers">Сохранённые провайдеры</h2>
+  <div class="payment-table">
+    <table>
+      <thead><tr><th scope="col">Бот</th><th scope="col">Провайдер</th><th scope="col">Касса бота</th><th scope="col">Адрес уведомлений</th><th scope="col">Действия</th></tr></thead>
+      <tbody>
+      {% for row in payment_settings %}
+      <tr>
+        <td>{{ bot_map.get(row.bot_id).name if bot_map.get(row.bot_id) else row.bot_id }}</td>
+        <td><b>{{ provider_titles.get(row.provider, row.provider) }}</b>
+          {% if row.webhook_secret_encrypted %}<br><span class="muted">•••• Секрет уведомлений сохранён</span>{% endif %}
+        </td>
+        <td>{% if row.is_active %}<span class="badge success">По умолчанию</span>{% else %}—{% endif %}</td>
+        <td>
+          {% if row.provider == "mock" %}—{% elif row.provider == "telegram_stars" and not settings.bot_webhook_enabled %}Обновления Telegram
+          {% else %}<code>{{ webhook_urls.get(row.id) }}</code>{% endif %}
+        </td>
+        <td>
+          <div class="actions">
+            <a class="btn secondary btn-small" href="/admin/payment-settings?bot_id={{ row.bot_id }}&amp;provider={{ row.provider }}#configure">Изменить</a>
+            {% if row.provider != "crypto_pay" %}<a class="btn secondary btn-small" href="/admin/payment-settings/{{ row.id }}/test">Тестовый заказ</a>{% endif %}
+            <form method="post" action="/admin/payment-settings/{{ row.id }}/check">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button class="btn secondary btn-small" type="submit">Проверить настройки</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% else %}<tr><td colspan="5">Выбери бота и провайдера, чтобы добавить настройки.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% macro birth_choice(field) %}
+  {% if birth_field == field and birth_suggestions %}
+  <fieldset class="choices">
+    <legend>{{ "Уточни дату рождения" if field.endswith("birth_date") else "Уточни местное время" }}</legend>
+    {% for value in birth_suggestions %}
+    <button type="submit" name="apply_birth_choice" value="{{ field }}:{{ value }}" class="secondary action"
+            formnovalidate {% if loop.first %}autofocus{% endif %}>{{ value }}</button>
+    {% endfor %}
+  </fieldset>
+  {% endif %}
+{% endmacro %}
+
+{% macro profile_fields(prefix="", required=true, allow_unknown=true) %}
+  {% set name_key = prefix ~ "name" %}
+  {% set date_key = prefix ~ "birth_date" %}
+  {% set time_key = prefix ~ "birth_time" %}
+  {% set city_key = prefix ~ "birth_city" %}
+  {% set place_key = prefix ~ "geonames_id" %}
+  {% set offset_key = prefix ~ "birth_utc_offset_seconds" %}
+  {% set scope = "shop-partner" if prefix else "shop" %}
+  <label>Имя<input name="{{ name_key }}" maxlength="100" value="{{ fields.get(name_key, '') }}"
+    {% if required %}autocomplete="given-name" required{% endif %}></label>
+  <label>Дата рождения<textarea name="{{ date_key }}" class="birth-details-input" rows="1" maxlength="420"
+    placeholder="10 июля 1992" {% if birth_field == date_key %}{% if not birth_suggestions %}autofocus {% endif %}aria-invalid="true" aria-describedby="shop-form-error"{% endif %}
+    {% if required %}required{% endif %}>{{ fields.get(date_key, '') }}</textarea></label>
+  {{ birth_choice(date_key) }}
+  <label>Местное время рождения<input name="{{ time_key }}" maxlength="80" value="{{ fields.get(time_key, '') }}"
+    placeholder="{% if allow_unknown %}08:45 или «не знаю»{% else %}08:45{% endif %}"
+    {% if birth_field == time_key and not time_choices %}{% if not birth_suggestions %}autofocus {% endif %}aria-invalid="true" aria-describedby="shop-form-error"{% endif %}></label>
+  {% if not prefix %}<p class="muted">В поле даты можно вставить дату, время и город одной строкой или с подписями. Можно указать время со смещением, например 08:45 UTC+03:00.</p>{% endif %}
+  {{ birth_choice(time_key) }}
+  {% if allow_unknown and fields.get(time_key) != 'не знаю' %}
+    <button type="submit" class="secondary action" name="set_unknown_birth_time" value="{{ time_key }}" formnovalidate
+            {% if prefix %}aria-label="Не знаю время второго участника"{% endif %}>Не знаю время</button>
+  {% endif %}
+  <label>Место рождения<input name="{{ city_key }}" maxlength="255" value="{{ fields.get(city_key, '') }}"
+    placeholder="Палех, Ивановская область" {% if birth_field == city_key %}autofocus aria-invalid="true" aria-describedby="shop-form-error"{% endif %}></label>
+  {% if choice_field == place_key and choices %}
+    <fieldset id="{{ scope }}-place-choices"><legend>Уточни место рождения</legend>
+      {% for place in choices %}
+        <label class="choice"><input type="radio" name="{{ place_key }}" value="{{ place.geonames_id }}"
+          {% if loop.first %}autofocus{% endif %} required>{{ place.label }}</label>
+      {% endfor %}
+    </fieldset>
+  {% elif fields.get(place_key) %}
+    <input type="hidden" name="{{ place_key }}" value="{{ fields[place_key] }}">
+  {% endif %}
+  {% if birth_field == time_key and time_choices %}
+    <fieldset id="{{ scope }}-time-choices"><legend>Уточни смещение при рождении</legend>
+      {% for choice in time_choices %}
+        <label class="choice"><input type="radio" name="{{ offset_key }}" value="{{ choice.seconds }}"
+          {% if loop.first %}autofocus{% endif %} required>{{ choice.label }}</label>
+      {% endfor %}
+    </fieldset>
+  {% elif fields.get(offset_key) %}
+    <input type="hidden" name="{{ offset_key }}" value="{{ fields[offset_key] }}">
+  {% endif %}
+{% endmacro %}

@@ -1,0 +1,25 @@
+<svg class="pair-wheel-svg" viewBox="0 0 420 420" role="img" aria-label="Положения пяти точек в каждой карте и связи между картами">
+  <rect class="pair-wheel-backdrop" width="420" height="420" rx="22"/>
+  {% for radius, ring in pair_wheel.rings %}
+  <circle cx="210" cy="210" r="{{ radius }}" class="pair-wheel-ring {{ ring }}"/>
+  {% endfor %}
+  {% for sector in pair_wheel.sectors %}
+  <line class="pair-wheel-ring" x1="{{ sector.from[0] }}" y1="{{ sector.from[1] }}" x2="{{ sector.to[0] }}" y2="{{ sector.to[1] }}"/>
+  <text class="pair-wheel-sign" x="{{ sector.label_point[0] }}" y="{{ sector.label_point[1] }}">{{ sector.label }}</text>
+  {% endfor %}
+  {% for aspect in pair_wheel.aspects %}
+  <line class="pair-wheel-aspect {{ aspect.style }}" data-pair-line="{{ loop.index }}"
+        x1="{{ aspect.from[0] }}" y1="{{ aspect.from[1] }}" x2="{{ aspect.to[0] }}" y2="{{ aspect.to[1] }}">
+    <title>{{ aspect.name }}</title>
+  </line>
+  {% endfor %}
+  {% for body in pair_wheel.points %}
+  <g class="pair-wheel-point {{ body.ring }}">
+    <title>{{ body.name }}</title>
+    <line x1="{{ body.point[0] }}" y1="{{ body.point[1] }}" x2="{{ body.label_point[0] }}" y2="{{ body.label_point[1] }}"/>
+    <circle cx="{{ body.point[0] }}" cy="{{ body.point[1] }}" r="4"/>
+    <rect x="{{ body.label_point[0] - 17 }}" y="{{ body.label_point[1] - 10 }}" rx="7" width="34" height="20"/>
+    <text x="{{ body.label_point[0] }}" y="{{ body.label_point[1] }}">{{ body.label }}</text>
+  </g>
+  {% endfor %}
+</svg>

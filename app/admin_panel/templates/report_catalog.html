@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block title %}Программа отчётов{% endblock %}
+{% block content %}
+<form method="get" class="toolbar">
+  <div><label for="report-bot">Бот</label><select name="bot_id" id="report-bot">{% for bot in bots %}<option value="{{ bot.id }}" {% if bot.id == bot_id %}selected{% endif %}>{{ bot.name }}</option>{% endfor %}</select></div>
+  <button class="btn">Показать</button>
+  {% if bot_id %}<a class="btn ghost" href="/miniapp/{{ bot_id }}">Открыть витрину</a>{% endif %}
+  <a class="btn ghost" href="/admin/report-engagement?bot_id={{ bot_id }}">Работа с отчётами</a>
+</form>
+<p class="muted">Сумма в рублях задаётся в карточке продукта, цены в Stars — в платёжных настройках. Тема PDF на стоимость не влияет. {% if settings.astro_ephemeris_enabled %}Для анкет с известным часовым поясом показываются рассчитанные положения на момент рождения.{% else %}Используется демонстрационная астрологическая модель.{% endif %}</p>
+<div class="grid section">
+{% for product in products %}
+  {% set edition = editions.get(product.code) %}
+  <article class="card edition-card">
+    <div class="edition-top"><span>{{ edition.icon if edition else "✦" }}</span><span class="badge {{ 'success' if product.is_active else 'warning' }}">{{ 'В каталоге' if product.is_active else 'Скрыт' }}</span></div>
+    <h2>{{ product.title }}</h2>
+    <p><strong>{{ product.price|round(2) }} {{ product.currency }}</strong>{% if prices.get(product.code) %} · {{ prices[product.code] }} ⭐{% endif %}</p>
+    {% if edition %}
+    <p>{{ edition.promise }}</p>
+    <ul>{% for item in edition.sections %}<li>{{ item }}</li>{% endfor %}</ul>
+    <p><strong>Что получит читатель</strong><br>{{ edition.result }}</p>
+    <p class="muted">{{ edition.format }}</p>
+    {% endif %}
+    <div class="actions">
+      <a class="btn secondary" href="/admin/products/{{ product.id }}/edit">Цена и доступность</a>
+      {% if edition and bot_id %}<a class="btn ghost" href="/admin/reports/preview-pdf?bot_id={{ bot_id }}&amp;product_code={{ product.code }}">Пример PDF</a>{% endif %}
+    </div>
+  </article>
+{% endfor %}
+</div>
+{% endblock %}

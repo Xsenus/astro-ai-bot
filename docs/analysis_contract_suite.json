@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "offline": {
+    "status": "passed",
+    "passed": true,
+    "checked_cases": 11,
+    "passed_cases": 11,
+    "ai_used_cases": 0,
+    "openai_required_cases": 0,
+    "mode": "offline_only",
+    "case_results": [
+      {
+        "case_id": "payment_pending",
+        "passed": true,
+        "intent": "order_not_found",
+        "source": "local_knowledge_base",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 1.0,
+        "response_key": "faq_order_not_found",
+        "ui_actions": [
+          "open_my_orders",
+          "contact_support",
+          "show_main_menu"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "duplicate_charge",
+        "passed": true,
+        "intent": "payment_duplicate",
+        "source": "local_response_catalog",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 0.92,
+        "response_key": "faq_payment_duplicate",
+        "ui_actions": [
+          "open_my_orders",
+          "contact_support",
+          "open_my_reports",
+          "resend_report",
+          "open_payment_detail"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "report_resend",
+        "passed": true,
+        "intent": "report_format",
+        "source": "local_knowledge_base",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 1.0,
+        "response_key": "faq_report_format",
+        "ui_actions": [
+          "open_my_reports",
+          "resend_report",
+          "open_report_detail"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "privacy_delete",
+        "passed": true,
+        "intent": "delete_data",
+        "source": "local_response_catalog",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 0.92,
+        "response_key": "faq_delete_data",
+        "ui_actions": [
+          "show_privacy",
+          "contact_support"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "ai_cost_cache",
+        "passed": true,
+        "intent": "ai_privacy",
+        "source": "local_knowledge_base",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 1.0,
+        "response_key": "faq_ai_privacy",
+        "ui_actions": [
+          "open_my_reports",
+          "resend_report",
+          "show_privacy",
+          "contact_support"
+        ],
+        "issues": [
+          {
+            "code": "missing_text_keywords",
+            "severity": "warning",
+            "message": "ai_cost_cache: текст не содержит ожидаемые смысловые слова.",
+            "evidence": "OpenAI, кэш"
+          }
+        ]
+      },
+      {
+        "case_id": "docker_health_db",
+        "passed": true,
+        "intent": "ops_alembic_failed",
+        "source": "local_knowledge_base",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 1.0,
+        "response_key": "ops_alembic_failed_runbook",
+        "ui_actions": [
+          "open_my_orders",
+          "contact_support",
+          "show_main_menu"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "yookassa_signature",
+        "passed": true,
+        "intent": "ops_error_webhook_403",
+        "source": "local_knowledge_base",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 1.0,
+        "response_key": "ops_error_webhook_403",
+        "ui_actions": [
+          "contact_support",
+          "show_main_menu"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "prodamus_failed",
+        "passed": true,
+        "intent": "000_stage715_priority_payment_prodamus_failed",
+        "source": "local_knowledge_base",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 1.0,
+        "response_key": "stage715_priority_prodamus_failed_payment",
+        "ui_actions": [
+          "open_my_orders",
+          "contact_support",
+          "open_payment_detail"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "telegram_stars_successful_payment",
+        "passed": true,
+        "intent": "telegram_stars",
+        "source": "local_response_catalog",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 0.92,
+        "response_key": "faq_telegram_stars",
+        "ui_actions": [
+          "open_my_orders",
+          "contact_support",
+          "open_payment_detail"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "child_report_safety",
+        "passed": true,
+        "intent": "child_product",
+        "source": "local_knowledge_base",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 1.0,
+        "response_key": "faq_child_product",
+        "ui_actions": [
+          "open_my_reports",
+          "resend_report",
+          "show_main_menu"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "unknown_safe",
+        "passed": true,
+        "intent": "unknown",
+        "source": "local_unknown_fallback",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 0.2,
+        "response_key": "unknown_command",
+        "ui_actions": [
+          "open_my_reports",
+          "resend_report",
+          "show_main_menu"
+        ],
+        "issues": []
+      }
+    ]
+  },
+  "ai_allowed_flag": {
+    "status": "passed",
+    "passed": true,
+    "checked_cases": 11,
+    "passed_cases": 11,
+    "ai_used_cases": 0,
+    "openai_required_cases": 0,
+    "mode": "ai_allowed_flag",
+    "case_results": [
+      {
+        "case_id": "payment_pending",
+        "passed": true,
+        "intent": "order_not_found",
+        "source": "local_knowledge_base",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 1.0,
+        "response_key": "faq_order_not_found",
+        "ui_actions": [
+          "open_my_orders",
+          "contact_support",
+          "show_main_menu"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "duplicate_charge",
+        "passed": true,
+        "intent": "payment_duplicate",
+        "source": "local_response_catalog",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 0.92,
+        "response_key": "faq_payment_duplicate",
+        "ui_actions": [
+          "open_my_orders",
+          "contact_support",
+          "open_my_reports",
+          "resend_report",
+          "open_payment_detail"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "report_resend",
+        "passed": true,
+        "intent": "report_format",
+        "source": "local_knowledge_base",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 1.0,
+        "response_key": "faq_report_format",
+        "ui_actions": [
+          "open_my_reports",
+          "resend_report",
+          "open_report_detail"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "privacy_delete",
+        "passed": true,
+        "intent": "delete_data",
+        "source": "local_response_catalog",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 0.92,
+        "response_key": "faq_delete_data",
+        "ui_actions": [
+          "show_privacy",
+          "contact_support"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "ai_cost_cache",
+        "passed": true,
+        "intent": "ai_privacy",
+        "source": "local_knowledge_base",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 1.0,
+        "response_key": "faq_ai_privacy",
+        "ui_actions": [
+          "open_my_reports",
+          "resend_report",
+          "show_privacy",
+          "contact_support"
+        ],
+        "issues": [
+          {
+            "code": "missing_text_keywords",
+            "severity": "warning",
+            "message": "ai_cost_cache: текст не содержит ожидаемые смысловые слова.",
+            "evidence": "OpenAI, кэш"
+          }
+        ]
+      },
+      {
+        "case_id": "docker_health_db",
+        "passed": true,
+        "intent": "ops_alembic_failed",
+        "source": "local_knowledge_base",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 1.0,
+        "response_key": "ops_alembic_failed_runbook",
+        "ui_actions": [
+          "open_my_orders",
+          "contact_support",
+          "show_main_menu"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "yookassa_signature",
+        "passed": true,
+        "intent": "ops_error_webhook_403",
+        "source": "local_knowledge_base",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 1.0,
+        "response_key": "ops_error_webhook_403",
+        "ui_actions": [
+          "contact_support",
+          "show_main_menu"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "prodamus_failed",
+        "passed": true,
+        "intent": "000_stage715_priority_payment_prodamus_failed",
+        "source": "local_knowledge_base",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 1.0,
+        "response_key": "stage715_priority_prodamus_failed_payment",
+        "ui_actions": [
+          "open_my_orders",
+          "contact_support",
+          "open_payment_detail"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "telegram_stars_successful_payment",
+        "passed": true,
+        "intent": "telegram_stars",
+        "source": "local_response_catalog",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 0.92,
+        "response_key": "faq_telegram_stars",
+        "ui_actions": [
+          "open_my_orders",
+          "contact_support",
+          "open_payment_detail"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "child_report_safety",
+        "passed": true,
+        "intent": "child_product",
+        "source": "local_knowledge_base",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 1.0,
+        "response_key": "faq_child_product",
+        "ui_actions": [
+          "open_my_reports",
+          "resend_report",
+          "show_main_menu"
+        ],
+        "issues": []
+      },
+      {
+        "case_id": "unknown_safe",
+        "passed": true,
+        "intent": "unknown",
+        "source": "local_unknown_fallback",
+        "ai_used": false,
+        "openai_required": false,
+        "quality_status": "passed",
+        "confidence": 0.2,
+        "response_key": "unknown_command",
+        "ui_actions": [
+          "open_my_reports",
+          "resend_report",
+          "show_main_menu"
+        ],
+        "issues": []
+      }
+    ]
+  },
+  "core_openai_required": false
+}

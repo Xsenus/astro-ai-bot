@@ -1,0 +1,727 @@
+{
+  "schema_version": 1,
+  "stage": "7.14",
+  "example_count": 5,
+  "all_ai_free": true,
+  "all_sendable": true,
+  "traces": [
+    {
+      "request_kind": "auto",
+      "channel": "telegram",
+      "text_fingerprint": "1da9c2c7c728f64c",
+      "ai_used": false,
+      "passed": true,
+      "plan": {
+        "channel": "telegram",
+        "text": "Иногда подтверждение платежа приходит с задержкой. Не оплачивай повторно: открой /my_reports, затем сообщи поддержке номер заказа. Повторный webhook обрабатывается идемпотентно и не создаёт второй отчёт.",
+        "source": "local_knowledge_base",
+        "ai_used": false,
+        "should_send": true,
+        "needs_human_support": false,
+        "confidence": 1.0,
+        "intent": "payment_pending",
+        "response_key": "faq_payment_pending",
+        "ui_actions": [
+          "open_my_orders",
+          "contact_support",
+          "open_my_reports",
+          "resend_report",
+          "open_payment_detail"
+        ],
+        "audit_tags": [
+          "kind:knowledge",
+          "source:local_knowledge_base",
+          "channel:telegram",
+          "ai:not_used",
+          "status:ok",
+          "intent:payment_pending",
+          "product:finance_report",
+          "intent_family:payment_pending",
+          "ai_policy:offline_only"
+        ],
+        "safe_metadata": {
+          "product_code": "finance_report",
+          "analysis_kind": "knowledge",
+          "analysis_status": "ok",
+          "answer_scenario_id": "telegram::finance_report::payment_pending::pending_payment::succeeded::none::offline_only",
+          "answer_scenario_response_key": "faq_payment_pending",
+          "openai_required": false,
+          "answer_quality": {
+            "status": "passed",
+            "score": 1.0,
+            "passed": true,
+            "should_block_auto_send": false,
+            "checked_items": 1,
+            "issues": []
+          }
+        }
+      },
+      "steps": [
+        {
+          "name": "input_normalized",
+          "status": "ok",
+          "summary": "Входной текст нормализован и представлен только fingerprint/длиной.",
+          "details": {
+            "text_length": 29,
+            "text_preview": "Я оплатил, но отчёт не пришёл",
+            "context_keys": [
+              "payment_status",
+              "product_code",
+              "report_status"
+            ],
+            "payload_keys": []
+          }
+        },
+        {
+          "name": "local_first_policy",
+          "status": "ok",
+          "summary": "Локальный intent/knowledge/domain анализ выполняется до любого внешнего AI.",
+          "details": {
+            "allow_external_ai_requested": false
+          }
+        },
+        {
+          "name": "analysis_result",
+          "status": "ok",
+          "summary": "Выбран intent=payment_pending через source=local_knowledge_base.",
+          "details": {
+            "intent": "payment_pending",
+            "response_key": "faq_payment_pending",
+            "confidence": 1.0,
+            "ai_used": false
+          }
+        },
+        {
+          "name": "scenario_matrix",
+          "status": "ok",
+          "summary": "Сценарная матрица выбрала UI-actions и escalation policy.",
+          "details": {
+            "scenario_id": "telegram::finance_report::payment_pending::pending_payment::succeeded::none::offline_only",
+            "scenario_response_key": "faq_payment_pending",
+            "ui_actions": [
+              "open_my_orders",
+              "contact_support",
+              "open_my_reports",
+              "resend_report",
+              "open_payment_detail"
+            ],
+            "needs_human_support": false
+          }
+        },
+        {
+          "name": "answer_quality_gate",
+          "status": "passed",
+          "summary": "Ответ проверен на секреты, traceback, unsafe claims и AI-policy.",
+          "details": {
+            "score": 1.0,
+            "should_block_auto_send": false,
+            "issues": []
+          }
+        },
+        {
+          "name": "ai_guard",
+          "status": "not_used",
+          "summary": "OpenAI не требуется для core-flow, если metadata openai_required=false.",
+          "details": {
+            "openai_required": false,
+            "ai_used": false,
+            "allow_external_ai_requested": false
+          }
+        },
+        {
+          "name": "delivery_plan",
+          "status": "send",
+          "summary": "Финальный план доставки готов без раскрытия секретов и PII.",
+          "details": {
+            "channel": "telegram",
+            "should_send": true,
+            "audit_tags": [
+              "kind:knowledge",
+              "source:local_knowledge_base",
+              "channel:telegram",
+              "ai:not_used",
+              "status:ok",
+              "intent:payment_pending",
+              "product:finance_report",
+              "intent_family:payment_pending",
+              "ai_policy:offline_only"
+            ]
+          }
+        }
+      ],
+      "name": "payment_pending"
+    },
+    {
+      "request_kind": "auto",
+      "channel": "telegram",
+      "text_fingerprint": "cef7d8fda64873e0",
+      "ai_used": false,
+      "passed": true,
+      "plan": {
+        "channel": "telegram",
+        "text": "Открой /my_reports и нажми повторную отправку у нужного отчёта. Система использует уже готовый PDF и не обращается к OpenAI повторно.",
+        "source": "local_response_catalog",
+        "ai_used": false,
+        "should_send": true,
+        "needs_human_support": false,
+        "confidence": 0.92,
+        "intent": "stage710_report_resend_direct",
+        "response_key": "faq_report_resend",
+        "ui_actions": [
+          "open_my_reports",
+          "resend_report",
+          "open_report_detail"
+        ],
+        "audit_tags": [
+          "kind:message",
+          "source:local_response_catalog",
+          "channel:telegram",
+          "ai:not_used",
+          "status:ok",
+          "intent:stage710_report_resend_direct",
+          "product:relationship_report",
+          "intent_family:report_resend",
+          "ai_policy:offline_only"
+        ],
+        "safe_metadata": {
+          "bot_id": null,
+          "user_id": null,
+          "language": "ru",
+          "product_code": "relationship_report",
+          "conversation_stage": null,
+          "analysis_kind": "message",
+          "analysis_status": "ok",
+          "answer_scenario_id": "telegram::relationship_report::report_resend::pending_payment::none::ready::offline_only",
+          "answer_scenario_response_key": "faq_report_resend",
+          "openai_required": false,
+          "answer_quality": {
+            "status": "passed",
+            "score": 1.0,
+            "passed": true,
+            "should_block_auto_send": false,
+            "checked_items": 1,
+            "issues": []
+          }
+        }
+      },
+      "steps": [
+        {
+          "name": "input_normalized",
+          "status": "ok",
+          "summary": "Входной текст нормализован и представлен только fingerprint/длиной.",
+          "details": {
+            "text_length": 18,
+            "text_preview": "Пришли PDF ещё раз",
+            "context_keys": [
+              "product_code",
+              "report_status"
+            ],
+            "payload_keys": []
+          }
+        },
+        {
+          "name": "local_first_policy",
+          "status": "ok",
+          "summary": "Локальный intent/knowledge/domain анализ выполняется до любого внешнего AI.",
+          "details": {
+            "allow_external_ai_requested": false
+          }
+        },
+        {
+          "name": "analysis_result",
+          "status": "ok",
+          "summary": "Выбран intent=stage710_report_resend_direct через source=local_response_catalog.",
+          "details": {
+            "intent": "stage710_report_resend_direct",
+            "response_key": "faq_report_resend",
+            "confidence": 0.92,
+            "ai_used": false
+          }
+        },
+        {
+          "name": "scenario_matrix",
+          "status": "ok",
+          "summary": "Сценарная матрица выбрала UI-actions и escalation policy.",
+          "details": {
+            "scenario_id": "telegram::relationship_report::report_resend::pending_payment::none::ready::offline_only",
+            "scenario_response_key": "faq_report_resend",
+            "ui_actions": [
+              "open_my_reports",
+              "resend_report",
+              "open_report_detail"
+            ],
+            "needs_human_support": false
+          }
+        },
+        {
+          "name": "answer_quality_gate",
+          "status": "passed",
+          "summary": "Ответ проверен на секреты, traceback, unsafe claims и AI-policy.",
+          "details": {
+            "score": 1.0,
+            "should_block_auto_send": false,
+            "issues": []
+          }
+        },
+        {
+          "name": "ai_guard",
+          "status": "not_used",
+          "summary": "OpenAI не требуется для core-flow, если metadata openai_required=false.",
+          "details": {
+            "openai_required": false,
+            "ai_used": false,
+            "allow_external_ai_requested": false
+          }
+        },
+        {
+          "name": "delivery_plan",
+          "status": "send",
+          "summary": "Финальный план доставки готов без раскрытия секретов и PII.",
+          "details": {
+            "channel": "telegram",
+            "should_send": true,
+            "audit_tags": [
+              "kind:message",
+              "source:local_response_catalog",
+              "channel:telegram",
+              "ai:not_used",
+              "status:ok",
+              "intent:stage710_report_resend_direct",
+              "product:relationship_report",
+              "intent_family:report_resend",
+              "ai_policy:offline_only"
+            ]
+          }
+        }
+      ],
+      "name": "report_resend"
+    },
+    {
+      "request_kind": "auto",
+      "channel": "telegram",
+      "text_fingerprint": "f95739618f1cc380",
+      "ai_used": false,
+      "passed": true,
+      "plan": {
+        "channel": "telegram",
+        "text": "Для запроса используй /delete_my_data и затем подтверди обращение через поддержку. Автоматическое удаление без подтверждения не выполняется, чтобы другой человек не смог стереть профиль от твоего имени.",
+        "source": "local_response_catalog",
+        "ai_used": false,
+        "should_send": true,
+        "needs_human_support": true,
+        "confidence": 0.92,
+        "intent": "stage710_privacy_delete_direct",
+        "response_key": "faq_delete_data",
+        "ui_actions": [
+          "show_privacy",
+          "contact_support"
+        ],
+        "audit_tags": [
+          "kind:message",
+          "source:local_response_catalog",
+          "channel:telegram",
+          "ai:not_used",
+          "status:ok",
+          "intent:stage710_privacy_delete_direct",
+          "product:free_mini_report",
+          "intent_family:privacy",
+          "ai_policy:offline_only"
+        ],
+        "safe_metadata": {
+          "bot_id": null,
+          "user_id": null,
+          "language": "ru",
+          "product_code": null,
+          "conversation_stage": "support",
+          "analysis_kind": "message",
+          "analysis_status": "ok",
+          "answer_scenario_id": "telegram::free_mini_report::privacy::pending_payment::none::none::offline_only",
+          "answer_scenario_response_key": "faq_privacy_delete",
+          "openai_required": false,
+          "answer_quality": {
+            "status": "passed",
+            "score": 1.0,
+            "passed": true,
+            "should_block_auto_send": false,
+            "checked_items": 1,
+            "issues": []
+          }
+        }
+      },
+      "steps": [
+        {
+          "name": "input_normalized",
+          "status": "ok",
+          "summary": "Входной текст нормализован и представлен только fingerprint/длиной.",
+          "details": {
+            "text_length": 37,
+            "text_preview": "Удалите мои данные и профиль рождения",
+            "context_keys": [
+              "conversation_stage"
+            ],
+            "payload_keys": []
+          }
+        },
+        {
+          "name": "local_first_policy",
+          "status": "ok",
+          "summary": "Локальный intent/knowledge/domain анализ выполняется до любого внешнего AI.",
+          "details": {
+            "allow_external_ai_requested": false
+          }
+        },
+        {
+          "name": "analysis_result",
+          "status": "ok",
+          "summary": "Выбран intent=stage710_privacy_delete_direct через source=local_response_catalog.",
+          "details": {
+            "intent": "stage710_privacy_delete_direct",
+            "response_key": "faq_delete_data",
+            "confidence": 0.92,
+            "ai_used": false
+          }
+        },
+        {
+          "name": "scenario_matrix",
+          "status": "ok",
+          "summary": "Сценарная матрица выбрала UI-actions и escalation policy.",
+          "details": {
+            "scenario_id": "telegram::free_mini_report::privacy::pending_payment::none::none::offline_only",
+            "scenario_response_key": "faq_privacy_delete",
+            "ui_actions": [
+              "show_privacy",
+              "contact_support"
+            ],
+            "needs_human_support": true
+          }
+        },
+        {
+          "name": "answer_quality_gate",
+          "status": "passed",
+          "summary": "Ответ проверен на секреты, traceback, unsafe claims и AI-policy.",
+          "details": {
+            "score": 1.0,
+            "should_block_auto_send": false,
+            "issues": []
+          }
+        },
+        {
+          "name": "ai_guard",
+          "status": "not_used",
+          "summary": "OpenAI не требуется для core-flow, если metadata openai_required=false.",
+          "details": {
+            "openai_required": false,
+            "ai_used": false,
+            "allow_external_ai_requested": false
+          }
+        },
+        {
+          "name": "delivery_plan",
+          "status": "send",
+          "summary": "Финальный план доставки готов без раскрытия секретов и PII.",
+          "details": {
+            "channel": "telegram",
+            "should_send": true,
+            "audit_tags": [
+              "kind:message",
+              "source:local_response_catalog",
+              "channel:telegram",
+              "ai:not_used",
+              "status:ok",
+              "intent:stage710_privacy_delete_direct",
+              "product:free_mini_report",
+              "intent_family:privacy",
+              "ai_policy:offline_only"
+            ]
+          }
+        }
+      ],
+      "name": "privacy_delete"
+    },
+    {
+      "request_kind": "auto",
+      "channel": "telegram",
+      "text_fingerprint": "4aa5f3644600a894",
+      "ai_used": false,
+      "passed": true,
+      "plan": {
+        "channel": "telegram",
+        "text": "Расходы AI минимизируются через локальный FAQ, конечные автоматы, шаблонные отчёты, HMAC-fingerprint кэш, лимиты output tokens и запрет автоматических retry.",
+        "source": "local_knowledge_base",
+        "ai_used": false,
+        "should_send": true,
+        "needs_human_support": false,
+        "confidence": 1.0,
+        "intent": "ai_cost",
+        "response_key": "faq_ai_cost",
+        "ui_actions": [
+          "open_my_reports",
+          "resend_report",
+          "show_main_menu"
+        ],
+        "audit_tags": [
+          "kind:knowledge",
+          "source:local_knowledge_base",
+          "channel:telegram",
+          "ai:not_used",
+          "status:ok",
+          "intent:ai_cost",
+          "product:vip_all_reports",
+          "intent_family:ai_cost",
+          "ai_policy:offline_only"
+        ],
+        "safe_metadata": {
+          "product_code": "vip_all_reports",
+          "analysis_kind": "knowledge",
+          "analysis_status": "ok",
+          "answer_scenario_id": "telegram::vip_all_reports::ai_cost::pending_payment::none::none::offline_only",
+          "answer_scenario_response_key": "faq_ai_cost_minimization",
+          "openai_required": false,
+          "answer_quality": {
+            "status": "passed",
+            "score": 1.0,
+            "passed": true,
+            "should_block_auto_send": false,
+            "checked_items": 1,
+            "issues": []
+          }
+        }
+      },
+      "steps": [
+        {
+          "name": "input_normalized",
+          "status": "ok",
+          "summary": "Входной текст нормализован и представлен только fingerprint/длиной.",
+          "details": {
+            "text_length": 54,
+            "text_preview": "Как вы минимизируете расходы OpenAI и используете кэш?",
+            "context_keys": [
+              "product_code"
+            ],
+            "payload_keys": []
+          }
+        },
+        {
+          "name": "local_first_policy",
+          "status": "ok",
+          "summary": "Локальный intent/knowledge/domain анализ выполняется до любого внешнего AI.",
+          "details": {
+            "allow_external_ai_requested": false
+          }
+        },
+        {
+          "name": "analysis_result",
+          "status": "ok",
+          "summary": "Выбран intent=ai_cost через source=local_knowledge_base.",
+          "details": {
+            "intent": "ai_cost",
+            "response_key": "faq_ai_cost",
+            "confidence": 1.0,
+            "ai_used": false
+          }
+        },
+        {
+          "name": "scenario_matrix",
+          "status": "ok",
+          "summary": "Сценарная матрица выбрала UI-actions и escalation policy.",
+          "details": {
+            "scenario_id": "telegram::vip_all_reports::ai_cost::pending_payment::none::none::offline_only",
+            "scenario_response_key": "faq_ai_cost_minimization",
+            "ui_actions": [
+              "open_my_reports",
+              "resend_report",
+              "show_main_menu"
+            ],
+            "needs_human_support": false
+          }
+        },
+        {
+          "name": "answer_quality_gate",
+          "status": "passed",
+          "summary": "Ответ проверен на секреты, traceback, unsafe claims и AI-policy.",
+          "details": {
+            "score": 1.0,
+            "should_block_auto_send": false,
+            "issues": []
+          }
+        },
+        {
+          "name": "ai_guard",
+          "status": "not_used",
+          "summary": "OpenAI не требуется для core-flow, если metadata openai_required=false.",
+          "details": {
+            "openai_required": false,
+            "ai_used": false,
+            "allow_external_ai_requested": false
+          }
+        },
+        {
+          "name": "delivery_plan",
+          "status": "send",
+          "summary": "Финальный план доставки готов без раскрытия секретов и PII.",
+          "details": {
+            "channel": "telegram",
+            "should_send": true,
+            "audit_tags": [
+              "kind:knowledge",
+              "source:local_knowledge_base",
+              "channel:telegram",
+              "ai:not_used",
+              "status:ok",
+              "intent:ai_cost",
+              "product:vip_all_reports",
+              "intent_family:ai_cost",
+              "ai_policy:offline_only"
+            ]
+          }
+        }
+      ],
+      "name": "ai_cost"
+    },
+    {
+      "request_kind": "auto",
+      "channel": "telegram",
+      "text_fingerprint": "b9980a1dabeb31d5",
+      "ai_used": false,
+      "passed": true,
+      "plan": {
+        "channel": "telegram",
+        "text": "Не понял команду. Используй кнопки меню, /help, /reports, /my_reports или /support.",
+        "source": "local_unknown_fallback",
+        "ai_used": false,
+        "should_send": true,
+        "needs_human_support": true,
+        "confidence": 0.2,
+        "intent": "unknown",
+        "response_key": "unknown_command",
+        "ui_actions": [
+          "open_my_reports",
+          "resend_report",
+          "show_main_menu"
+        ],
+        "audit_tags": [
+          "kind:message",
+          "source:local_unknown_fallback",
+          "channel:telegram",
+          "ai:not_used",
+          "status:unknown",
+          "intent:unknown",
+          "product:free_mini_report",
+          "intent_family:unknown",
+          "ai_policy:offline_only"
+        ],
+        "safe_metadata": {
+          "bot_id": null,
+          "user_id": null,
+          "language": "ru",
+          "product_code": null,
+          "conversation_stage": "unknown",
+          "weak_hit_count": 0,
+          "analysis_kind": "message",
+          "analysis_status": "unknown",
+          "answer_scenario_id": "telegram::free_mini_report::unknown::pending_payment::none::none::offline_only",
+          "answer_scenario_response_key": "product_free_mini_report",
+          "openai_required": false,
+          "answer_quality": {
+            "status": "passed",
+            "score": 1.0,
+            "passed": true,
+            "should_block_auto_send": false,
+            "checked_items": 1,
+            "issues": []
+          }
+        }
+      },
+      "steps": [
+        {
+          "name": "input_normalized",
+          "status": "ok",
+          "summary": "Входной текст нормализован и представлен только fingerprint/длиной.",
+          "details": {
+            "text_length": 28,
+            "text_preview": "Абырвалг и непонятный вопрос",
+            "context_keys": [
+              "conversation_stage"
+            ],
+            "payload_keys": []
+          }
+        },
+        {
+          "name": "local_first_policy",
+          "status": "ok",
+          "summary": "Локальный intent/knowledge/domain анализ выполняется до любого внешнего AI.",
+          "details": {
+            "allow_external_ai_requested": false
+          }
+        },
+        {
+          "name": "analysis_result",
+          "status": "unknown",
+          "summary": "Выбран intent=unknown через source=local_unknown_fallback.",
+          "details": {
+            "intent": "unknown",
+            "response_key": "unknown_command",
+            "confidence": 0.2,
+            "ai_used": false
+          }
+        },
+        {
+          "name": "scenario_matrix",
+          "status": "ok",
+          "summary": "Сценарная матрица выбрала UI-actions и escalation policy.",
+          "details": {
+            "scenario_id": "telegram::free_mini_report::unknown::pending_payment::none::none::offline_only",
+            "scenario_response_key": "product_free_mini_report",
+            "ui_actions": [
+              "open_my_reports",
+              "resend_report",
+              "show_main_menu"
+            ],
+            "needs_human_support": true
+          }
+        },
+        {
+          "name": "answer_quality_gate",
+          "status": "passed",
+          "summary": "Ответ проверен на секреты, traceback, unsafe claims и AI-policy.",
+          "details": {
+            "score": 1.0,
+            "should_block_auto_send": false,
+            "issues": []
+          }
+        },
+        {
+          "name": "ai_guard",
+          "status": "not_used",
+          "summary": "OpenAI не требуется для core-flow, если metadata openai_required=false.",
+          "details": {
+            "openai_required": false,
+            "ai_used": false,
+            "allow_external_ai_requested": false
+          }
+        },
+        {
+          "name": "delivery_plan",
+          "status": "send",
+          "summary": "Финальный план доставки готов без раскрытия секретов и PII.",
+          "details": {
+            "channel": "telegram",
+            "should_send": true,
+            "audit_tags": [
+              "kind:message",
+              "source:local_unknown_fallback",
+              "channel:telegram",
+              "ai:not_used",
+              "status:unknown",
+              "intent:unknown",
+              "product:free_mini_report",
+              "intent_family:unknown",
+              "ai_policy:offline_only"
+            ]
+          }
+        }
+      ],
+      "name": "unknown_safe"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "all_changed": true,
+  "all_safe_after_redaction": true,
+  "case_count": 4,
+  "cases": [
+    {
+      "case_id": "contact_and_birth_data",
+      "metadata": {
+        "changed": true,
+        "original_length": 87,
+        "redacted_length": 102,
+        "redaction_counts": {
+          "birth_date": 1,
+          "birth_time": 1,
+          "email": 1,
+          "phone": 1
+        }
+      },
+      "redacted_text": "Пользователь [REDACTED_EMAIL], телефон [REDACTED_PHONE], дата [REDACTED_DATE] и время [REDACTED_TIME].",
+      "safe_for_external_ai": true
+    },
+    {
+      "case_id": "telegram_and_openai_tokens",
+      "metadata": {
+        "changed": true,
+        "original_length": 103,
+        "redacted_length": 84,
+        "redaction_counts": {
+          "openai_api_key": 1,
+          "telegram_bot_token": 1
+        }
+      },
+      "redacted_text": "В логе встретились bot token [REDACTED_TELEGRAM_TOKEN] и ключ [REDACTED_OPENAI_KEY].",
+      "safe_for_external_ai": true
+    },
+    {
+      "case_id": "database_and_fernet",
+      "metadata": {
+        "changed": true,
+        "original_length": 114,
+        "redacted_length": 65,
+        "redaction_counts": {
+          "database_url": 1,
+          "env_secret": 1
+        }
+      },
+      "redacted_text": "DATABASE_URL=[REDACTED_DATABASE_URL] [REDACTED_SECRET_ASSIGNMENT]",
+      "safe_for_external_ai": true
+    },
+    {
+      "case_id": "url_secret_and_coordinates",
+      "metadata": {
+        "changed": true,
+        "original_length": 92,
+        "redacted_length": 70,
+        "redaction_counts": {
+          "coordinates": 1,
+          "url_secret": 1
+        }
+      },
+      "redacted_text": "Webhook [REDACTED_URL_WITH_QUERY] и координаты [REDACTED_COORDINATES].",
+      "safe_for_external_ai": true
+    }
+  ],
+  "schema_version": 1
+}

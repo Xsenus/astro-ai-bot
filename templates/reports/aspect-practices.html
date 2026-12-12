@@ -1,0 +1,37 @@
+<section class="report-section aspect-practices" aria-labelledby="report-aspect-practices"
+         data-practice-count="{{ aspect_observations|length }}">
+  {{ chapter_heading("Практики по аспектам", "report-aspect-practices") }}
+  {% set chart = aspect_observations[0].chart_key %}
+  <p class="lead">Выберите одну практику.
+    {% if product_code == "finance_report" %}Возьмите рабочую задачу или привычное решение о расходах.
+    {% elif product_code == "relationship_report" %}Возьмите недавний разговор или бытовую договорённость.
+    {% elif product_code == "solar_year_report" %}Возьмите один шаг из плана на выбранный период соляра.
+    {% else %}Возьмите задачу, в которой приходится учитывать несколько приоритетов.{% endif %}
+    Запишите, что изменилось после пробы.</p>
+  <p><a class="aspect-chart-link" href="#chart-{{ chart }}-title">
+    {{ "Карта солнечного возвращения" if chart == "solar" else "Карта первой анкеты" if comparison else "Карта рождения" }}
+  </a> · Для темы отчёта выбраны аспекты с наименьшим отклонением от точного угла.</p>
+  {% for aspect in aspect_observations %}
+  <article class="aspect-observation">
+    <div class="aspect-observation-heading">
+      <h3>{{ aspect.first }} и {{ aspect.second }}</h3>
+      {% set aspect_url = practice_link.aspect_url(aspect.key) if practice_link else none %}
+      {% if aspect_url %}<a href="{{ aspect_url }}">{{ "Открыть в заказе" if practice_link.web else "Открыть в Telegram" }}</a>{% endif %}
+    </div>
+    <p class="aspect-observation-basis">{{ aspect.type|capitalize }} · угол {{ aspect.angle|replace(".", ",") }} · отклонение от точного угла {{ aspect.orb|replace(".", ",") }}</p>
+    <p><strong class="aspect-action-label">Что попробовать</strong> {{ aspect.practice.action }}</p>
+    <p><strong>Что записать</strong></p>
+    <dl>{% for record in aspect.practice.records %}
+      <div><dt>{{ record.point }} · {{ record.theme }}</dt><dd>{{ record.evidence }}</dd></div>
+    {% endfor %}</dl>
+  </article>
+  {% endfor %}
+  <aside class="aspect-action-sheet">
+    <h3>Моя проба</h3>
+    <div class="finance-worksheet-fields">
+      <div><strong>Аспект и ситуация</strong><span aria-hidden="true"></span></div>
+      <div><strong>Что изменилось</strong><span aria-hidden="true"></span></div>
+      <div><strong>Дата следующей сверки</strong><span aria-hidden="true"></span></div>
+    </div>
+  </aside>
+</section>

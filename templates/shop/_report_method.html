@@ -1,0 +1,11 @@
+<details class="panel methodology">
+  <summary>Как строится отчёт и откуда берутся данные</summary>
+  <ul>{% for step in report_methodology() %}<li>{{ step }}</li>{% endfor %}</ul>
+  <a class="action secondary" href="/miniapp/{{ bot.id }}?view=sky">Проверить расчёт неба</a>
+  <a class="action secondary" href="/miniapp/{{ bot.id }}?view=sky&amp;{{ moon_method_comparison_params() }}">Сравнить расстояние до Луны</a>
+  {% set example = finance_method_example() %}
+  {% if example %}
+    <a class="action secondary" href="/miniapp/{{ bot.id }}?{{ example.sky_query }}">Небо на дату примера</a>
+    <a class="action secondary" href="/miniapp/{{ bot.id }}?{{ example.comparison_query }}">Проверить угол Венеры в примере</a>
+  {% endif %}
+</details>

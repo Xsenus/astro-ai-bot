@@ -1,0 +1,37 @@
+{% for group in number_year | batch(3) %}
+{% set heading_id = "personal-year-practice-" ~ group[0].period %}
+<section class="report-section personal-year-practice" aria-labelledby="{{ heading_id }}">
+  {{ chapter_heading("Личные пробы · месяцы " ~ (loop.index0 * 3 + 1) ~ "-" ~ (loop.index * 3), heading_id) }}
+  <div class="year-practice-navigation">
+    <p class="year-practice-range">{{ group[0].label|capitalize }} - {{ group[-1].label|capitalize }}</p>
+    <a class="number-month-link" href="#report-number-year">К обзору 12 месяцев</a>
+  </div>
+  <p class="year-practice-instruction">Наметьте небольшой шаг. На сверке запишите один наблюдаемый результат.</p>
+  {% for month in group %}
+  <article class="year-practice-card personal-year-card" id="report-personal-month-{{ month.period }}">
+    <header>
+      <h3><time datetime="{{ month.period }}">{{ month.label|capitalize }}</time></h3>
+      <p>Сверка <time datetime="{{ month.review_on.isoformat() }}">{{ month.review_on.strftime("%d.%m.%Y") }}</time></p>
+    </header>
+    <h4>{{ month.number }} · {{ month.title }}</h4>
+    {% set show_year = month.period.endswith("-01") and month.year_formula %}
+    {% if show_year or month.formula %}<p class="number-cycle-formula">
+      {% if show_year %}
+      <span>{{ "Год по сохранённому числу" if month.year_from_snapshot else "Личный год" }} · {{ month.year_formula }}</span>
+      {% endif %}
+      {% if month.formula %}<span>Личный месяц · {{ month.formula }}</span>{% endif %}
+    </p>{% endif %}
+    <p class="personal-year-action">{{ month.action }}</p>
+    <p class="number-question personal-year-question">{{ month.questions[0] }}</p>
+    <div class="year-practice-notes"><p>Мой шаг</p><p>Что получилось</p></div>
+    {% set journal = practice_link.report_month_url(month.period) if practice_link else none %}
+    {% if journal or month.previous_period %}
+    <div class="personal-month-links">
+      {% if journal %}<a class="number-month-link" href="{{ journal }}">Записать итог в дневник</a>{% endif %}
+      {% if month.previous_period %}<a class="number-month-link" href="#report-personal-month-{{ month.previous_period }}">К предыдущей пробе</a>{% endif %}
+    </div>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endfor %}

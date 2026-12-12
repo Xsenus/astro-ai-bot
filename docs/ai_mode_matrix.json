@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "case_count": 8,
+  "all_passed": true,
+  "rows": [
+    {
+      "case_id": "offline_mock_finance",
+      "title": "Mock provider: финансовый отчёт локально",
+      "product_code": "finance_report",
+      "operation": "generate",
+      "provider_name": "mock",
+      "call_policy": "hybrid",
+      "allow_live_ai_calls": false,
+      "expected_external_ai": false,
+      "expected_source": "local_template",
+      "actual_external_ai": false,
+      "actual_source": "local_template",
+      "passed": true,
+      "decision": {
+        "should_call_external_ai": false,
+        "generation_source": "local_template",
+        "provider_kind": "local_template",
+        "reason_codes": [
+          "provider_not_openai"
+        ],
+        "cost_risk": "zero_external_cost",
+        "recommended_action": "use_safe_local_template"
+      }
+    },
+    {
+      "case_id": "live_disabled_vip",
+      "title": "OpenAI выбран, но live-флаг выключен",
+      "product_code": "vip_all_reports",
+      "operation": "generate",
+      "provider_name": "openai",
+      "call_policy": "hybrid",
+      "allow_live_ai_calls": false,
+      "expected_external_ai": false,
+      "expected_source": "local_template",
+      "actual_external_ai": false,
+      "actual_source": "local_template",
+      "passed": true,
+      "decision": {
+        "should_call_external_ai": false,
+        "generation_source": "local_template",
+        "provider_kind": "local_template",
+        "reason_codes": [
+          "live_ai_disabled"
+        ],
+        "cost_risk": "zero_external_cost",
+        "recommended_action": "use_safe_local_template"
+      }
+    },
+    {
+      "case_id": "hybrid_non_allowlisted",
+      "title": "Hybrid: обычный продукт не в allowlist",
+      "product_code": "relationship_report",
+      "operation": "generate",
+      "provider_name": "openai",
+      "call_policy": "hybrid",
+      "allow_live_ai_calls": true,
+      "expected_external_ai": false,
+      "expected_source": "local_template",
+      "actual_external_ai": false,
+      "actual_source": "local_template",
+      "passed": true,
+      "decision": {
+        "should_call_external_ai": false,
+        "generation_source": "local_template",
+        "provider_kind": "local_template",
+        "reason_codes": [
+          "hybrid_product_not_allowlisted"
+        ],
+        "cost_risk": "zero_external_cost",
+        "recommended_action": "use_local_template_for_non_premium_product"
+      }
+    },
+    {
+      "case_id": "hybrid_vip_allowlisted",
+      "title": "Hybrid: VIP продукт может идти во внешний AI",
+      "product_code": "vip_all_reports",
+      "operation": "generate",
+      "provider_name": "openai",
+      "call_policy": "hybrid",
+      "allow_live_ai_calls": true,
+      "expected_external_ai": true,
+      "expected_source": "external_provider",
+      "actual_external_ai": true,
+      "actual_source": "external_provider",
+      "passed": true,
+      "decision": {
+        "should_call_external_ai": true,
+        "generation_source": "external_provider",
+        "provider_kind": "openai",
+        "reason_codes": [
+          "external_ai_allowed_by_policy"
+        ],
+        "cost_risk": "bounded_external_request",
+        "recommended_action": "call_openai_compatible_provider_once_then_quality_check"
+      }
+    },
+    {
+      "case_id": "cache_hit_zero_cost",
+      "title": "Cache hit всегда без внешнего AI",
+      "product_code": "vip_all_reports",
+      "operation": "generate",
+      "provider_name": "openai",
+      "call_policy": "openai_only",
+      "allow_live_ai_calls": true,
+      "expected_external_ai": false,
+      "expected_source": "application_cache",
+      "actual_external_ai": false,
+      "actual_source": "application_cache",
+      "passed": true,
+      "decision": {
+        "should_call_external_ai": false,
+        "generation_source": "application_cache",
+        "provider_kind": "application_cache",
+        "reason_codes": [
+          "cache_hit"
+        ],
+        "cost_risk": "zero_external_cost",
+        "recommended_action": "reuse_cached_quality_checked_report"
+      }
+    },
+    {
+      "case_id": "ready_report_resend",
+      "title": "Готовый отчёт отправляется повторно без AI",
+      "product_code": "solar_year_report",
+      "operation": "resend",
+      "provider_name": "openai",
+      "call_policy": "openai_only",
+      "allow_live_ai_calls": true,
+      "expected_external_ai": false,
+      "expected_source": "existing_report",
+      "actual_external_ai": false,
+      "actual_source": "existing_report",
+      "passed": true,
+      "decision": {
+        "should_call_external_ai": false,
+        "generation_source": "existing_report",
+        "provider_kind": "existing_report",
+        "reason_codes": [
+          "existing_ready_report"
+        ],
+        "cost_risk": "zero_external_cost",
+        "recommended_action": "send_existing_report_without_ai"
+      }
+    },
+    {
+      "case_id": "pdf_failed_rerender_only",
+      "title": "PDF failed пересобирает только PDF из текста",
+      "product_code": "child_report",
+      "operation": "pdf_rerender",
+      "provider_name": "openai",
+      "call_policy": "openai_only",
+      "allow_live_ai_calls": true,
+      "expected_external_ai": false,
+      "expected_source": "pdf_rerender",
+      "actual_external_ai": false,
+      "actual_source": "pdf_rerender",
+      "passed": true,
+      "decision": {
+        "should_call_external_ai": false,
+        "generation_source": "pdf_rerender",
+        "provider_kind": "pdf_rerender",
+        "reason_codes": [
+          "pdf_rerender_only"
+        ],
+        "cost_risk": "zero_external_cost",
+        "recommended_action": "rerender_pdf_from_saved_text"
+      }
+    },
+    {
+      "case_id": "failed_quality_no_auto_retry",
+      "title": "Failed quality check не запускает новый AI автоматически",
+      "product_code": "finance_report",
+      "operation": "generate",
+      "provider_name": "openai",
+      "call_policy": "openai_only",
+      "allow_live_ai_calls": true,
+      "expected_external_ai": false,
+      "expected_source": "blocked",
+      "actual_external_ai": false,
+      "actual_source": "blocked",
+      "passed": true,
+      "decision": {
+        "should_call_external_ai": false,
+        "generation_source": "blocked",
+        "provider_kind": "blocked",
+        "reason_codes": [
+          "quality_failed_no_auto_retry"
+        ],
+        "cost_risk": "blocked",
+        "recommended_action": "require_admin_regenerate_or_support_review"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block title %}Тестовый платёж{% endblock %}
+{% block content %}
+<div class="card section">
+  <h2>Sandbox/test платёж</h2>
+  <p>Bot: <b>{{ bot.name }}</b> · Provider: <b>{{ setting.provider }}</b> · Setting #{{ setting.id }}</p>
+  <p>Webhook URL:</p>
+  <p><code>{{ webhook_url }}</code></p>
+  <p>Masked settings: <code>{{ masked_settings }}</code></p>
+  <p>Webhook secret: {{ webhook_secret_mask }}</p>
+  <p class="muted">Будет создан тестовый пользователь, birth profile, order и payment. Live-вызовы не выполняются, пока ALLOW_LIVE_PAYMENT_CALLS=false.</p>
+  <form method="post" action="/admin/payment-settings/{{ setting.id }}/test">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button class="btn">Создать тестовый платёж</button>
+    <a class="btn secondary" href="/admin/payment-settings">Назад</a>
+  </form>
+</div>
+{% endblock %}

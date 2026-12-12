@@ -1,0 +1,30 @@
+{% set comparison = child_observations.comparison_example %}
+<section class="report-section child-comparison-example" aria-labelledby="child-comparison-example-title">
+  {{ chapter_heading(comparison.heading, "child-comparison-example-title") }}
+  <p class="lead">{{ comparison.intro }}</p>
+  <aside class="child-comparison-setting">
+    <h3>Ситуация и проба</h3>
+    <p>{{ comparison.setting }}</p>
+    <p>{{ child_observations.change }}</p>
+  </aside>
+  <table class="child-observation-table child-comparison-table" aria-label="Заполненный лист из четырёх эпизодов">
+    <thead><tr><th scope="col">Эпизод</th><th scope="col">День и обстановка</th><th scope="col">Что сделал или сказал ребёнок</th></tr></thead>
+    <tbody>
+      {% for row in comparison.episodes %}
+      <tr{% if row.different_setting %} class="different-setting"{% endif %}>
+        <th scope="row"><span>{{ row.heading }}</span>{% if row.different_setting %}<small>Другая обстановка</small>{% endif %}</th>
+        <td>{{ row.context }}</td><td>{{ row.action }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <aside class="child-comparison-conclusion">
+    <h3>Что можно сравнить</h3>
+    <p>{{ comparison.comparison }}</p>
+  </aside>
+  <aside class="child-comparison-conclusion">
+    <h3>Следующая проба</h3>
+    <p>{{ comparison.next_step }}</p>
+  </aside>
+  <p class="child-comparison-return"><a href="#child-observations-title">К своему листу наблюдений</a></p>
+</section>

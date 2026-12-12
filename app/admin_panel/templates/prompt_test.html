@@ -1,0 +1,7 @@
+{% extends "layout.html" %}
+{% block title %}Prompt preview #{{ prompt.id }}{% endblock %}
+{% block content %}
+<div class="card"><h2>{{ prompt.code }} · {{ prompt.version }}</h2><p><span class="badge {% if prompt.bot_id %}warning{% else %}success{% endif %}">{{ 'bot-specific' if prompt.bot_id else 'global' }}</span> <span class="badge {% if prompt.is_active %}success{% endif %}">{{ 'active' if prompt.is_active else 'inactive' }}</span></p><div class="actions"><a class="btn secondary" href="/admin/prompts/{{ prompt.id }}/edit">edit</a><form method="post" action="/admin/prompts/{{ prompt.id }}/test-generate"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn">test generate with mock AI</button></form></div></div>
+<h2 class="section">Rendered user prompt</h2><div class="pre">{{ rendered_prompt }}</div>
+{% if generated_text %}<h2 class="section">Mock AI output</h2><div class="pre">{{ generated_text }}</div>{% endif %}
+{% endblock %}

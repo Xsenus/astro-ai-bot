@@ -1,0 +1,30 @@
+<section class="report-section quarter-review-example" aria-labelledby="quarter-example-title">
+  {{ chapter_heading(quarter_example_title, "quarter-example-title") }}
+  <p class="lead">Сопоставьте записи за три месяца. Выберите одно действие, результат которого можно проверить ещё раз.</p>
+  <article class="number-exercise">
+    <p class="quarter-example-caption">Вымышленный пример</p>
+    <h3>{{ quarter_example.title }}</h3>
+    <ol class="quarter-example-observations">
+      {% for observation in quarter_example.observations %}
+      <li><strong>Месяц {{ loop.index }}</strong><p>{{ observation }}</p></li>
+      {% endfor %}
+    </ol>
+    <dl class="quarter-example-results">
+      <div><dt>Вывод</dt><dd>{{ quarter_example.summary }}</dd></div>
+      <div><dt>Следующий шаг</dt><dd>{{ quarter_example.next_step }}</dd></div>
+    </dl>
+  </article>
+  <div class="numerology-cycle-notes">
+    <h3>{{ "Наша сверка" if number_year[0].paired else "Моя сверка" }}</h3>
+    <p>{{ "Какие месяцы сравниваем" if number_year[0].paired else "Какие месяцы сравниваю" }}</p>
+    <p>Какое наблюдение повторилось</p>
+    <p>{{ "Что проверим в следующий раз" if number_year[0].paired else "Что проверю в следующий раз" }}</p>
+    <p>Дата и признак результата</p>
+  </div>
+  <p class="number-year-return">
+    {% set review = practice_link.report_quarter_review_url(number_year[0].period) if practice_link else none %}
+    {% if review %}<a href="{{ review }}">Открыть первую сверку</a>{% else %}<a href="#report-number-year">К плану на год</a>{% endif %}
+    {% set annual = practice_link.report_year_review_url(number_year[-1].period) if practice_link else none %}
+    {% if annual %} · <a href="{{ annual }}">Открыть итог года</a>{% endif %}
+  </p>
+</section>

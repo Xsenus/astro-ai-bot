@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ASTRO AI Admin Login</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#160D2F,#7C3AED);font-family:Inter,system-ui;color:#171326}.card{width:min(440px,92vw);background:white;border-radius:24px;padding:30px;box-shadow:0 24px 80px rgba(0,0,0,.25)}h1{margin:0 0 8px}.muted{color:#6B7280;font-size:13px}label{font-weight:800;font-size:13px}input{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #DDD6FE;border-radius:12px;margin:6px 0 15px;font:inherit}.btn{width:100%;padding:12px 16px;border:0;border-radius:14px;background:#7C3AED;color:white;font-weight:900;cursor:pointer}.flash{border-radius:12px;padding:10px 12px;margin:10px 0;background:#FEF2F2;color:#B91C1C}.brand{font-weight:900;color:#7C3AED;letter-spacing:.04em}</style>
+</head>
+<body><form class="card" method="post" action="/admin/login">
+  <div class="brand">✦ ASTRO AI</div><h1>Вход в админку</h1><p class="muted">Используйте ADMIN_USERNAME / ADMIN_PASSWORD из env. После входа создаётся session cookie.</p>
+  {% for flash in flashes %}<div class="flash">{{ flash.message }}</div>{% endfor %}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Username</label><input name="username" autocomplete="username" required>
+  <label>Password</label><input name="password" type="password" autocomplete="current-password" required>
+  <button class="btn" type="submit">Войти</button>
+</form></body></html>

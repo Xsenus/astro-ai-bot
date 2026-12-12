@@ -1,0 +1,27 @@
+<section class="report-section pair-exercises" aria-labelledby="pair-exercises-title">
+  {{ chapter_heading("Совместные упражнения", "pair-exercises-title") }}
+  <p class="lead">Выберите одну ситуацию. Ответьте по очереди и договоритесь о небольшом действии на неделю.</p>
+  {% for practice in comparison.practices %}
+  {% set source = pair_evidence.get(practice.title) %}
+  <article class="pair-exercise"{% if source %} id="pair-practice-{{ source.row }}"{% endif %}>
+    {% if source %}<a class="pair-source-link" href="#pair-source-{{ source.row }}">К строке сравнения</a>{% endif %}
+    <h3>{{ practice.title }}</h3>
+    <p class="pair-basis">{{ practice.basis }}{% if source and source.detail %}<br> {{ source.detail }}{% endif %}</p>
+    <p>{{ practice.situation }} {{ practice.step }}</p>
+    <p class="pair-question">{{ practice.question }}</p>
+    <p><strong>Что записать вместе</strong> {{ practice.result }}</p>
+    {% if practice.review_question %}
+    <p class="pair-exercise-review"><strong>Через неделю</strong> {{ practice.review_question }}</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+  <aside class="pair-exercise-notes" aria-labelledby="pair-exercise-notes-title">
+    <div class="pair-exercise-notes-heading">
+      <strong id="pair-exercise-notes-title">Наше действие и дата сверки</strong>
+      {% if practice_link and practice_link.result_url(2) %}
+      <a href="{{ practice_link.result_url(2) }}">Открыть запись на второй неделе</a>
+      {% endif %}
+    </div>
+    <div class="pair-conversation-lines" aria-hidden="true"></div>
+  </aside>
+</section>

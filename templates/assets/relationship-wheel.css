@@ -1,0 +1,30 @@
+.pair-wheel-svg { display: block; width: 100%; height: auto; }
+.pair-wheel-backdrop { fill: #101932; }
+.pair-wheel-ring { fill: none; stroke: #596889; }
+.pair-wheel-ring.zodiac { fill: #28385d; }
+.pair-wheel-ring.field { fill: #152140; }
+.pair-wheel-ring.first { fill: #192d4b; stroke: #71e0d5; stroke-opacity: .55; }
+.pair-wheel-ring.second { stroke: #ffd587; stroke-opacity: .6; stroke-dasharray: 2 4; }
+.pair-wheel-sign, .pair-wheel-point text {
+  text-anchor: middle; dominant-baseline: central;
+  font: 700 14px "Segoe UI", sans-serif;
+}
+.pair-wheel-sign { fill: #dae4ff; }
+.pair-wheel-point.first, .pair-wheel-key .first { --pair-ink: #71e0d5; }
+.pair-wheel-point.second, .pair-wheel-key .second { --pair-ink: #ffd587; }
+.pair-wheel-point line { stroke: var(--pair-ink); stroke-opacity: .75; }
+.pair-wheel-point circle { fill: var(--pair-ink); stroke: #101932; stroke-width: 1.5; }
+.pair-wheel-point rect { fill: #101932; stroke: var(--pair-ink); }
+.pair-wheel-point text { fill: var(--pair-ink); }
+.pair-wheel-aspect { stroke-width: 2.5; stroke-linecap: round; opacity: .8; }
+.pair-wheel-aspect.aligned { stroke: #f5f0ad; }
+.pair-wheel-aspect.flowing { stroke: #b4abff; }
+.pair-wheel-aspect.tense { stroke: #fc91a6; stroke-dasharray: 5 3; }
+.pair-wheel-aspect.muted-line { opacity: .14; }
+.pair-wheel-aspect.active-line { opacity: 1; stroke-width: 4; }
+.pair-wheel-key { display: flex; flex-wrap: wrap; gap: .25em .85em; }
+.pair-wheel-key span::before {
+  content: ""; display: inline-block; vertical-align: .07em;
+  width: .65em; height: .65em; margin-inline-end: .3em;
+  border-radius: 50%; background: var(--pair-ink); border: 1px solid #46546b;
+}

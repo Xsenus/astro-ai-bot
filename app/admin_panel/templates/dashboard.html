@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<form method="get" class="card toolbar">
+  <div><label>Bot filter</label><select name="bot_id"><option value="0">Все боты</option>{% for bot in bots %}<option value="{{ bot.id }}" {% if bot_id==bot.id %}selected{% endif %}>{{ bot.name }}</option>{% endfor %}</select></div>
+  <button class="btn">Применить</button>
+  <a class="btn secondary" href="/admin/delivery{% if bot_id %}?bot_id={{ bot_id }}{% endif %}">Диагностика выдачи PDF</a>
+</form>
+<div class="grid">
+  <div class="card"><div class="stat-label">Всего ботов</div><div class="stat">{{ counts.bots }}</div></div>
+  <div class="card"><div class="stat-label">Активных ботов</div><div class="stat">{{ counts.active_bots }}</div></div>
+  <div class="card"><div class="stat-label">Пользователей</div><div class="stat">{{ counts.users }}</div></div>
+  <div class="card"><div class="stat-label">Заказов</div><div class="stat">{{ counts.orders }}</div></div>
+  <div class="card"><div class="stat-label">Оплат</div><div class="stat">{{ counts.payments }}</div></div>
+  <div class="card"><div class="stat-label">Успешных оплат</div><div class="stat">{{ counts.successful_payments }}</div></div>
+  <div class="card"><div class="stat-label">Отчётов</div><div class="stat">{{ counts.reports }}</div></div>
+  <div class="card"><div class="stat-label">Ошибок генерации</div><div class="stat">{{ counts.generation_errors }}</div></div>
+  <div class="card"><div class="stat-label">Сумма оплаченных заказов</div><div class="stat">{{ counts.paid_amount }}</div></div>
+</div>
+<div class="grid section">
+  <div class="card"><h2>Последние 10 заказов</h2>{% for order in recent_orders %}<p><a href="/admin/orders/{{ order.id }}">#{{ order.id }}</a> · bot {{ order.bot_id }} · <span class="badge">{{ order.status }}</span> · {{ order.amount }} {{ order.currency }}</p>{% else %}<p class="muted">Нет заказов.</p>{% endfor %}</div>
+  <div class="card"><h2>Последние 10 платежей</h2>{% for payment in recent_payments %}<p><a href="/admin/payments/{{ payment.id }}">#{{ payment.id }}</a> · order {{ payment.order_id }} · {{ payment.provider }} · <span class="badge {% if payment.status=='succeeded' %}success{% endif %}">{{ payment.status }}</span></p>{% else %}<p class="muted">Нет платежей.</p>{% endfor %}</div>
+  <div class="card"><h2>Последние 10 отчётов</h2>{% for report in recent_reports %}<p><a href="/admin/reports/{{ report.id }}">#{{ report.id }}</a> · {{ report.product_code }} · <span class="badge {% if report.status=='ready' %}success{% endif %}">{{ report.status }}</span></p>{% else %}<p class="muted">Нет отчётов.</p>{% endfor %}</div>
+</div>
+{% endblock %}

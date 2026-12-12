@@ -1,0 +1,56 @@
+{% macro sample_link(code, title) %}
+  {% set url = report_sample_url(code) %}
+  {% set pages = report_sample_pages(code) %}
+  {% if url %}
+  <a class="report-compare-link" href="{{ url }}" target="_blank" rel="noopener">{{ title }}{% if pages %} · {{ pages }} стр.{% endif %}</a>
+  {% endif %}
+{% endmacro %}
+<details class="panel report-compare" id="report-comparison"{% if comparison_open %} open{% endif %}>
+  <summary>Сравнить две программы</summary>
+  <form action="/shop/{{ bot.id }}#report-comparison" method="get">
+    <div class="report-compare-fields">
+      {% for selected in comparison %}
+        <label>{{ "Первый отчёт" if loop.first else "Второй отчёт" }}
+          <select name="{{ 'compare_left' if loop.first else 'compare_right' }}">
+            {% for product in products %}
+            <option value="{{ product.id }}"{% if product.id == selected.id %} selected{% endif %}>{{ product.title }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      {% endfor %}
+    </div>
+    <button type="submit" class="secondary action">Сравнить</button>
+  </form>
+  <table class="report-compare-table" aria-label="Сравнение программ">
+    <thead><tr>{% for product in comparison %}<th id="shop-compare-{{ loop.index }}" scope="col">{{ product.title }}</th>{% endfor %}</tr></thead>
+    {% set groups = [('price', 'Цена на сайте'), ('result', 'Задача и результат'), ('contents', 'Что внутри')] %}
+    {% if ephemeris_enabled %}{% set groups = groups + [('birth', 'Данные рождения'), ('period', 'Период расчёта')] %}{% endif %}
+    {% for key, label in groups + [('sample', 'Примеры PDF'), ('choose', 'Открыть программу')] %}
+    <tbody>
+      <tr><th id="shop-compare-{{ key }}" colspan="2" scope="rowgroup">{{ label }}</th></tr>
+      <tr>
+      {% for product in comparison %}
+        {% set edition = editions[product.code] %}
+        <td headers="shop-compare-{{ key }} shop-compare-{{ loop.index }}">
+          {% if key == 'price' %}<strong class="report-compare-cost">{{ product.price|rubles }} ₽</strong>
+          {% elif key == 'result' %}{{ edition.result }}
+          {% elif key == 'contents' %}<ul>{% for section in edition.sections %}<li>{{ section }}</li>{% endfor %}</ul>
+          {% elif key == 'birth' %}{{ edition.birth_details }}
+          {% elif key == 'period' %}{{ edition.calculation_period }}
+          {% elif key == 'sample' %}
+            {% if product.code == 'relationship_report' and ephemeris_enabled %}
+              {{ sample_link(product.code, "Личный") }}
+              {{ sample_link(pair_sample_code, "Для двоих") }}
+            {% elif report_sample_url(product.code) %}{{ sample_link(product.code, "Открыть PDF") }}
+            {% else %}Пока готовится{% endif %}
+          {% else %}
+            <a href="/shop/{{ bot.id }}/products/{{ product.id }}" aria-label="К программе «{{ product.title }}»">К программе</a>
+          {% endif %}
+        </td>
+      {% endfor %}
+      </tr>
+    </tbody>
+    {% endfor %}
+  </table>
+  <p class="report-compare-caption">Число страниц указано для примеров по вымышленным анкетам.</p>
+</details>

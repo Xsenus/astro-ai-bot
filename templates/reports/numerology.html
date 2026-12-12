@@ -1,0 +1,68 @@
+<section class="report-section number-section{% if numerology.exercise %} number-section-full{% endif %}">
+  {{ chapter_heading("Числа рождения и личный месяц", "report-numerology-title") }}
+  <p class="number-method">Нумерология использует дату рождения как символическую подсказку для наблюдений. Задания ниже можно попробовать и оценить по собственному опыту.</p>
+  <div class="number-summary">
+    <article class="number-tile">
+      <h3>Число жизненного пути</h3>
+      <div class="number-value"><strong>{{ numerology.life_path }}</strong><span>{{ numerology.life_theme }}</span></div>
+      <p class="number-method">День, месяц и год сводятся по отдельности. В этом расчёте сохраняются 11, 22 и 33.</p>
+      <p class="number-formula">{{ numerology.formula }}</p>
+    </article>
+    <article class="number-tile">
+      <h3>Личный год</h3>
+      <div class="number-value"><strong>{{ numerology.months[0].year_number }}</strong><span>{{ numerology.months[0].label.split()[-1] }} год</span></div>
+      <p class="number-method">Складываем день, месяц рождения и год из карточки. Затем складываем цифры суммы до одной цифры.</p>
+      {% if numerology.months[0].year_formula %}<p class="number-formula">{{ numerology.months[0].year_formula }}</p>{% endif %}
+      <p class="number-method">Для личного месяца к числу года прибавляется номер календарного месяца.</p>
+    </article>
+  </div>
+  {% if numerology.birthday %}
+  <aside class="number-birthday">
+    <h3>{% if birthday_url %}<a class="number-month-link" href="{{ birthday_url }}" aria-label="Открыть пробу по числу дня рождения">{% endif %}Число дня рождения · {{ numerology.birthday.number }} · {{ numerology.birthday.theme }}{% if birthday_url %}</a>{% endif %}</h3>
+    <p class="number-method">Берём день месяца рождения. Двузначные числа сохраняем целиком.</p>
+    {% if product_code == "child_report" %}<p class="number-method">Предложите ребёнку попробовать в знакомой игре или занятии, если ему интересно.</p>{% endif %}
+    <p>{{ numerology.birthday.practice }}</p>
+  </aside>
+  {% endif %}
+  {% if number_year %}
+  {% if numerology.focus %}<p class="number-method">Тема заданий · <strong>{{ numerology.focus.label }}</strong></p>{% endif %}
+  <p class="number-method number-return"><a class="number-month-link" href="#report-number-year">Открыть обзор 12 месяцев</a></p>
+  {% else %}
+  <h3>{{ "Три месяца наблюдений" if numerology.exercise else "Текущий месяц" }}</h3>
+  {% if numerology.focus %}<p class="number-method">Тема заданий · <strong>{{ numerology.focus.label }}</strong></p>{% endif %}
+  <div class="number-months">
+    {% for cycle in numerology.months %}
+    <article class="number-month">
+      <div class="number-month-index">{{ cycle.number }}</div>
+      <div>
+        {% set month_link = practice_link.report_month_url(cycle.period) if practice_link else none %}
+        <h4><time datetime="{{ cycle.period }}">{% if month_link %}<a class="number-month-link" href="{{ month_link }}">{{ cycle.label }}</a>{% else %}{{ cycle.label }}{% endif %}</time> · {{ cycle.theme }}</h4>
+        {% if cycle.formula %}
+        <p class="number-cycle-formula">
+          {% if not loop.first and cycle.year_formula and cycle.year_formula != loop.previtem.year_formula %}
+          <span>Личный год · {{ cycle.year_formula }}</span>
+          {% endif %}
+          <span>Личный месяц · {{ cycle.formula }}</span>
+        </p>
+        {% endif %}
+        <p>{{ cycle.action }}</p>
+        <p class="number-question">{{ cycle.question }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if numerology.exercise and not practice_plan %}
+  <aside class="number-exercise">
+    <h3>{{ numerology.exercise.title }}</h3>
+    <p>{{ numerology.exercise.text }}</p>
+  </aside>
+  {% endif %}
+  {% if practice_link and practice_link.report_months_url %}
+  <p class="number-method number-return">{% if number_year %}
+    <a class="number-month-link" href="{{ practice_link.report_months_url }}">Весь план на 12 месяцев</a> включает календарь сверок.
+    {% else %}Нажмите на название месяца, чтобы записать наблюдение.{% endif %}</p>
+  {% elif not number_year %}
+  <p class="number-method number-return">В Mini App открой «Небо» и выбери свою анкету. В плане на 12 месяцев можно посмотреть будущие упражнения, а в личном дневнике записать, что получилось.</p>
+  {% endif %}
+</section>
