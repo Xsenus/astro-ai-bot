@@ -34,13 +34,15 @@ from app.services.payments.cryptopay import CRYPTO_PAY_PROVIDERS, CryptoPayProvi
 from app.services.payments.manager import PaymentProviderManager
 from app.services.payments.processing import PaymentProcessingService
 from app.services.payments.yookassa_provider import yookassa_remote_enabled
+from app.services.payments.yoomoney import YOOMONEY, wallet_issue
 from app.services.reports.catalog import validate_birth_input_for_product, validate_partner_input
 from app.services.reports.web_trials import find_web_trial
 from app.utils.dates import BirthInputError
 
 
 METHODS = {
-    "sbp": "СБП", "yoo_money": "Кошелёк ЮMoney", "crypto_pay": "Криптовалюта · Crypto Pay",
+    "sbp": "СБП", "yoo_money": "Кошелёк ЮMoney через ЮKassa",
+    YOOMONEY: "ЮMoney напрямую", "crypto_pay": "Криптовалюта · Crypto Pay",
     "crypto_pay_testnet": "Crypto Pay Testnet · JET",
 }
 
@@ -70,13 +72,17 @@ async def available_web_methods(session: AsyncSession, bot_id: int) -> dict[str,
     manager = PaymentProviderManager(session)
     rows = await session.scalars(select(BotPaymentSetting).where(
         BotPaymentSetting.bot_id == bot_id,
-        BotPaymentSetting.provider.in_(("yookassa", *CRYPTO_PAY_PROVIDERS)),
+        BotPaymentSetting.provider.in_(("yookassa", YOOMONEY, *CRYPTO_PAY_PROVIDERS)),
     ))
     methods: dict[str, WebPaymentMethod] = {}
     development = settings.is_dev_mode and not settings.is_production
     for row in rows:
         config = manager.decrypt_setting(row)
         if config.get("web_checkout_enabled") is not True:
+            continue
+        if row.provider == YOOMONEY:
+            if wallet_issue(config) is None:
+                methods[YOOMONEY] = WebPaymentMethod(YOOMONEY, row, False)
             continue
         if row.provider == "yookassa":
             test_mode = bool(config.get("test_mode", True))

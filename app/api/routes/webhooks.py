@@ -15,6 +15,7 @@ from app.services.payments.processing import PaymentProcessingError, PaymentProc
 from app.services.payments.manager import PaymentProviderManager
 from app.services.payments.cryptopay import CryptoPayProvider
 from app.services.payments.telegram_stars_provider import unpack_invoice_identity
+from app.services.payments.yoomoney import YooMoneyProvider
 from app.services.telegram_delivery import TelegramDeliveryService
 
 router = APIRouter(prefix="/webhooks", tags=["webhooks"])
@@ -64,6 +65,12 @@ async def _handle_payment_webhook(provider: str, bot_id: int, payload: dict[str,
         raise HTTPException(status_code=403, detail="Stars events require authenticated Telegram updates")
     headers = {key: value for key, value in request.headers.items()}
     try:
+        if isinstance(provider_obj, YooMoneyProvider):
+            if request.headers.get("content-type", "").split(";")[0].strip().lower() != "application/x-www-form-urlencoded":
+                raise HTTPException(status_code=415, detail="YooMoney notification must be a form")
+            form = await request.form()
+            if len(form.multi_items()) != len(form):
+                raise HTTPException(status_code=400, detail="Duplicate notification fields")
         if isinstance(provider_obj, CryptoPayProvider):
             if "application/json" not in request.headers.get("content-type", "").lower():
                 raise HTTPException(status_code=415, detail="Crypto Pay notification must be JSON")

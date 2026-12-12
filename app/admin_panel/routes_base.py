@@ -27,13 +27,14 @@ from app.services.admin.secrets import decrypt_json, encrypt_json, mask_secret
 from app.services.ai.mock_provider import MockAIProvider
 from app.services.bots.token_crypto import TokenCrypto
 from app.services.payments.cryptopay import CRYPTO_PAY_PROVIDERS
+from app.services.payments.yoomoney import WALLET, YOOMONEY
 from app.services.reports.catalog import REPORT_EDITIONS
 
 templates = Jinja2Templates(directory="app/admin_panel/templates")
 templates.env.filters["mask_secret"] = mask_secret
 templates.env.filters["delivery_time_utc"] = delivery_time_utc
 
-PAYMENT_PROVIDERS = ["mock", "yookassa", "prodamus", "telegram_stars", "crypto_pay", "crypto_pay_testnet"]
+PAYMENT_PROVIDERS = ["mock", "yookassa", YOOMONEY, "prodamus", "telegram_stars", "crypto_pay", "crypto_pay_testnet"]
 
 
 def demo_profile(product_code: str = "") -> dict[str, Any]:
@@ -183,6 +184,14 @@ def payment_settings_payload(provider: str, form: dict[str, Any]) -> dict[str, A
             "base_url": form.get("base_url") or settings.base_url,
             "test_mode": True,
         }
+    if provider == YOOMONEY:
+        receiver = str(form.get("receiver") or "").strip()
+        if receiver and not WALLET.fullmatch(receiver):
+            raise ValueError("Укажи номер кошелька ЮMoney, начинающийся с 4100, без пробелов.")
+        return {
+            "receiver": receiver, "test_mode": False,
+            "web_checkout_enabled": checkbox(form.get("web_checkout_enabled")),
+        }
     if provider == "yookassa":
         method = str(form.get("payment_method") or "")
         if method not in {"", "sbp", "yoo_money"}:
@@ -257,7 +266,7 @@ async def upsert_payment_setting(
     """Русский комментарий: функция `upsert_payment_setting` в `app/admin_panel/routes.py`; объясняет назначение блока, его безопасную роль и проверяемое поведение MVP."""
     if provider not in PAYMENT_PROVIDERS:
         raise HTTPException(status_code=400, detail="Unsupported payment provider")
-    if provider in CRYPTO_PAY_PROVIDERS:
+    if provider in CRYPTO_PAY_PROVIDERS or provider == YOOMONEY:
         is_active = False
     if await session.get(Bot, bot_id, with_for_update=True) is None:
         raise HTTPException(status_code=404, detail="Bot not found")
@@ -276,9 +285,11 @@ async def upsert_payment_setting(
     existing.is_active = is_active
     if settings_payload:
         updated = {**previous, **settings_payload}
-        for key in ("secret_key", "payload_secret"):
+        for key in ("secret_key", "payload_secret", "receiver"):
             if not updated.get(key) and previous.get(key):
                 updated[key] = previous[key]
+        if provider == YOOMONEY and previous.get("receiver") != updated.get("receiver"):
+            existing.webhook_secret_encrypted = None
         if retain_star_prices and "prices_xtr" in previous:
             updated["prices_xtr"] = previous["prices_xtr"]
         existing.settings_encrypted = encrypt_json(updated)
