@@ -2,7 +2,7 @@
 map "$request_method:$uri" $astro_public_route {
     default 0;
 
-    ~^(GET|HEAD):/miniapp/[0-9]+(/(catalog|sky(/(moon|year))?|account|orders|reports/[0-9]+(/(reading|practice(-calendar\.ics|-results\.txt)?|solar-calendar\.ics))?|journal/[0-9]+(/export\.txt)?|transits/[0-9]+|numerology/[0-9]+(/calendar\.ics)?|calendar/practice\.ics))?$ 1;
+    ~^(GET|HEAD):/miniapp/[0-9]+(/(catalog|sky(/(moon|year|stations))?|account|orders|reports/[0-9]+(/(reading|practice(-calendar\.ics|-results\.txt)?|solar-calendar\.ics))?|journal/[0-9]+(/export\.txt)?|transits/[0-9]+|numerology/[0-9]+(/calendar\.ics)?|calendar/practice\.ics))?$ 1;
     ~^POST:/miniapp/[0-9]+/(profile|solar-preview|(checkout|report-trial)/[0-9]+)$ 1;
     ~^(GET|HEAD):/miniapp/[0-9]+/saved-trials(/[0-9]+(/(worksheet\.pdf|review\.ics))?)?$ 1;
     ~^POST:/miniapp/[0-9]+/report-trial/worksheet\.pdf$ 1;

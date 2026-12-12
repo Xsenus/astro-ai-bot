@@ -246,3 +246,18 @@ async def test_web_requires_current_terms_to_create_an_invoice(session, seeded_b
         second = await session.scalar(select(Order).order_by(Order.id.desc()))
         assert second.id != first.id and second.terms_accepted_url == V2
         assert (await client.post(ordered.headers["location"] + "/pay", data={"csrf": form["csrf"]})).status_code == 303
+
+
+async def test_shop_explains_unavailable_checkout_before_input(session, seeded_bot, browser):  # noqa: F811
+    """Проверяет раннее предупреждение и доступ к примерам без формы."""
+    seeded_bot.support_url = "https://example.org/help"
+    seeded_bot.privacy_url = "javascript:alert(7)"
+    product = await ProductRepository(session).get_by_code(code="finance_report", bot_id=seeded_bot.id)
+    path = f"/shop/{seeded_bot.id}"
+    async with httpx.AsyncClient(transport=browser, base_url="http://local") as client:
+        for url in [path, f"{path}/products/{product.id}"]:
+            html = (await client.get(url)).raise_for_status().text
+            assert "Оплата на сайте пока недоступна" in html
+            assert seeded_bot.support_url in html and seeded_bot.privacy_url not in html
+        assert html.index("Оплата на сайте") < html.index('id="shop-birth-form"')
+        assert "PDF с точным временем" in html and "PDF по дате и городу" in html

@@ -24,7 +24,7 @@
 <section class="hero">
   <div>
     <h1>Космос ближе, чем кажется</h1>
-    <p>Персональные расчёты по данным рождения и вопросы для размышления. Готовый PDF появится в заказе после оплаты.</p>
+    <p>Персональные расчёты по данным рождения и вопросы для размышления. {% if checkout_available %}Готовый PDF появится в заказе после оплаты.{% else %}Оплата на сайте пока недоступна. Выбери тему, чтобы посмотреть содержание и бесплатные примеры без анкеты.{% endif %}</p>
   </div>
 </section>
 {% if orders %}
@@ -65,7 +65,7 @@
       <span class="symbol" aria-hidden="true">{{ edition.icon }}</span>
       <h3>{{ product.title }}</h3>
       <p>{{ edition.promise }}</p>
-      <a class="secondary action" href="/shop/{{ bot.id }}/products/{{ product.id }}">Выбрать · {{ product.price|rubles }} ₽</a>
+      <a class="secondary action" href="/shop/{{ bot.id }}/products/{{ product.id }}">{{ 'Выбрать' if checkout_available else 'Подробнее' }} · {{ product.price|rubles }} ₽</a>
     </article>
   {% else %}
     <p>Отчёты пока недоступны.</p>

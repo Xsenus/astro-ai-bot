@@ -22,7 +22,7 @@
   "live_telegram_enabled": false,
   "openai_required_for_core_flows": false,
   "production_ready": false,
-  "python_files": 520,
+  "python_files": 521,
   "quality_gates": [
     {
       "code": "compileall",

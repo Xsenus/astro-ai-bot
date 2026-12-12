@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "summary": {
-    "source_module_count": 315,
+    "source_module_count": 316,
     "test_file_count": 97,
-    "direct_count": 312,
+    "direct_count": 313,
     "domain_count": 3,
     "global_quality_gate_count": 0,
     "unmapped_count": 0
@@ -697,6 +697,22 @@
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
     {
+      "module": "app/bot/customer_help.py",
+      "category": "bot",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_checkout_terms.py",
+        "tests/test_miniapp_order_history.py",
+        "tests/test_paid_report_resume.py",
+        "tests/test_report_trials_telegram.py",
+        "tests/test_stage7_13_ai_decision_matrix.py",
+        "tests/test_stage7_16_analysis_contract_suite.py",
+        "tests/test_stage7_5_utility_coverage.py",
+        "tests/test_stage7_6_api_helpers_catalog.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
       "module": "app/bot/handlers/__init__.py",
       "category": "bot",
       "evidence_level": "direct",
@@ -978,7 +994,7 @@
         "tests/test_report_trials_telegram.py",
         "tests/test_sky.py",
         "tests/test_stage7_6_bot_handler_paths.py",
-        "tests/test_web_shop.py"
+        "tests/test_stage7_staging_validation.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -1019,14 +1035,14 @@
       "category": "bot",
       "evidence_level": "direct",
       "test_files": [
+        "tests/test_checkout_terms.py",
         "tests/test_client_and_scenarios.py",
         "tests/test_local_ephemeris.py",
         "tests/test_miniapp_checkout.py",
         "tests/test_numerology_reports.py",
         "tests/test_practice_exercises_telegram.py",
         "tests/test_report_trials_telegram.py",
-        "tests/test_reports_and_admin.py",
-        "tests/test_stage3_admin.py"
+        "tests/test_reports_and_admin.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -2850,7 +2866,8 @@
         "tests/test_stage7_4_analysis_catalog_docs.py",
         "tests/test_stage7_8_catalog_and_admin_quality.py",
         "tests/test_stage7_8_catalog_and_docs.py",
-        "tests/test_stage7_9_quality_gates_and_repositories.py"
+        "tests/test_stage7_9_quality_gates_and_repositories.py",
+        "tests/test_stage7_staging_validation.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -2898,7 +2915,7 @@
         "tests/test_report_trials_telegram.py",
         "tests/test_sky.py",
         "tests/test_stage7_6_bot_handler_paths.py",
-        "tests/test_web_shop.py"
+        "tests/test_stage7_staging_validation.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -4663,12 +4680,12 @@
       "test_files": [
         "tests/test_aspect_notes.py",
         "tests/test_audit_cost_minimization.py",
+        "tests/test_checkout_terms.py",
         "tests/test_chunked_runner.py",
         "tests/test_client_and_scenarios.py",
         "tests/test_generated_document_contracts.py",
         "tests/test_local_ephemeris.py",
-        "tests/test_miniapp_checkout.py",
-        "tests/test_miniapp_order_history.py"
+        "tests/test_miniapp_checkout.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },

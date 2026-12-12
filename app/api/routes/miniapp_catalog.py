@@ -125,6 +125,7 @@ async def miniapp_catalog(bot: Bot = Depends(get_miniapp_bot), session: AsyncSes
     example = finance_method_example()
     return {
         "brand": bot.brand_name, "username": bot.telegram_username,
+        "privacy_url": purchase_terms_url(bot.privacy_url), "support_url": purchase_terms_url(bot.support_url),
         "products": [{
             "id": p.id, "code": p.code, "title": p.title, "description": p.description or "",
             "price": str(p.price), "currency": p.currency, "stars": prices.get(p.code),

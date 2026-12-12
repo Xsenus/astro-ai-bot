@@ -14,6 +14,13 @@
   </header>
   <main>
     {% block content %}{% endblock %}
+    {% if checkout_terms or privacy_link or help_link %}
+    <footer class="panel" aria-label="Информация для покупателя">
+      {% if help_link %}<p><a href="{{ help_link }}" rel="noreferrer">Помощь и возвраты</a></p>{% endif %}
+      {% if checkout_terms %}<p><a href="{{ checkout_terms }}" rel="noreferrer">Условия покупки</a></p>{% endif %}
+      {% if privacy_link %}<p><a href="{{ privacy_link }}" rel="noreferrer">Как используются данные</a></p>{% endif %}
+    </footer>
+    {% endif %}
   </main>
 </body>
 </html>

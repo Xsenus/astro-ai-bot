@@ -4,19 +4,23 @@ import re
 
 from aiogram import F, Router
 from aiogram.filters import Command
-from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message, WebAppInfo
+from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message, WebAppInfo
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.bot.customer_help import customer_help, public_catalog_answer
 from app.bot.handlers.common import is_shared_chat
 from app.bot.handlers.profile import answer_birth_input_help
 from app.bot.handlers.reports import answer_report_catalog_question
 from app.bot.keyboards.main import BTN_SUPPORT
 from app.bot.keyboards.products import price_text
+from app.models.admin_log import AdminLog
 from app.models.bot import Bot
+from app.models.user import User
 from app.models.order import Order
 from app.models.payment import Payment
 from app.repositories.users import UserRepository
+from app.services.admin.logger import log_admin_action
 from app.services.analysis import AnalysisContext
 from app.services.analysis.message_analyzer import get_telegram_analyzer
 from app.services.payments.checkout_terms import purchase_terms_url
@@ -31,24 +35,42 @@ ORDER_LINK_QUESTION = re.compile(
 )
 
 
+def _help_links(bot: Bot | None) -> list[list[InlineKeyboardButton]]:
+    """Показывает только настроенные публичные HTTPS-адреса продавца."""
+    links = (("Написать в поддержку", "support_url"), ("Условия покупки", "terms_url"),
+             ("Как используются данные", "privacy_url"))
+    return [[InlineKeyboardButton(text=label, url=url)] for label, key in links
+            if (url := purchase_terms_url(getattr(bot, key, None)))]
+
+
 async def support(message: Message, current_bot: Bot | None = None):
-    """Русский комментарий: функция `support` в `app/bot/handlers/support.py`; объясняет назначение блока, его безопасную роль и проверяемое поведение MVP."""
-    if current_bot and current_bot.support_url:
-        await message.answer(f"Поддержка: {current_bot.support_url}\nНапиши туда, если нужна помощь с заказом или отчётом.")
-    else:
-        await message.answer("Поддержка MVP: напиши администратору проекта и укажи свой Telegram ID и номер заказа, если он есть.")
+    """Предлагает быстрые действия и контакты именно этого магазина."""
+    lines = [
+        "Чем помочь?",
+        "/profile — заполнить анкету или исправить данные",
+        "/samples — посмотреть примеры без анкеты",
+        "/my_reports — найти готовый PDF",
+        "/paysupport — проверить оплату или узнать о возврате",
+        "/delete_my_data — запросить удаление данных",
+    ]
+    if url := purchase_terms_url(getattr(current_bot, "support_url", None)):
+        lines.append(f"\nСвязаться с нами — {url}")
+    lines.append("Если деньги списались, не плати повторно. Для проверки хватит номера заказа. "
+                 "Не присылай данные карты, пароли и коды из SMS.")
+    rows = [] if is_shared_chat(message) else [[InlineKeyboardButton(text="Мои PDF", callback_data="welcome:reports"),
+                                               InlineKeyboardButton(text="Примеры", callback_data="report_samples")]]
+    rows.extend(_help_links(current_bot))
+    await message.answer("\n".join(lines), parse_mode=None,
+                         reply_markup=InlineKeyboardMarkup(inline_keyboard=rows) if rows else None)
 
 
 async def show_terms(message: Message, current_bot: Bot | None = None) -> None:
-    """Показывает опубликованные условия по команде /terms."""
-    url = purchase_terms_url(current_bot.terms_url if current_bot else None)
-    if url is None:
-        await message.answer("Условия покупки пока не опубликованы.")
-        return
-    await message.answer(
-        "Здесь можно прочитать условия покупки до оплаты.",
-        reply_markup=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="Условия покупки", url=url)]]),
-    )
+    """Показывает условия, контакты и политику до оформления заказа."""
+    links = _help_links(current_bot)
+    text = ("Перед оплатой ознакомься с условиями покупки."
+            if purchase_terms_url(getattr(current_bot, "terms_url", None))
+            else "Условия покупки пока не опубликованы.")
+    await message.answer(text, reply_markup=InlineKeyboardMarkup(inline_keyboard=links) if links else None)
 
 
 async def payment_support(message: Message, session: AsyncSession, bot_id: int, current_bot: Bot | None = None) -> None:
@@ -72,10 +94,11 @@ async def payment_support(message: Message, session: AsyncSession, bot_id: int, 
         f"№{order_id} · {price_text(amount, 'Stars' if currency == 'XTR' else currency)} · {status_names.get(status, status)}"
         for order_id, amount, currency, status in recent
     )
-    if current_bot and current_bot.support_url:
-        lines.append(f"Напиши в поддержку магазина и укажи номер заказа. {current_bot.support_url}")
+    lines.append("Если деньги списались, не плати повторно. Готовые PDF — в /my_reports.")
+    if url := purchase_terms_url(getattr(current_bot, "support_url", None)):
+        lines.append(f"Для проверки или возврата укажи номер заказа. Поддержка — {url}")
     else:
-        lines.append("Укажи номер заказа при обращении к администратору магазина.")
+        lines.append("Помощь с заказами — /support.")
     rows = []
     if account and recent and (bot := current_bot or await session.get(Bot, bot_id)):
         pending = await resumable_telegram_payments(session, user=account, order_ids=[row[0] for row in recent if row[3] == "pending"])
@@ -86,15 +109,46 @@ async def payment_support(message: Message, session: AsyncSession, bot_id: int, 
                          reply_markup=InlineKeyboardMarkup(inline_keyboard=rows) if rows else None)
 
 
-async def delete_my_data(message: Message, current_bot: Bot | None = None):
-    """Русский комментарий: функция `delete_my_data` в `app/bot/handlers/support.py`; объясняет назначение блока, его безопасную роль и проверяемое поведение MVP."""
-    support_line = f"Поддержка: {current_bot.support_url}" if current_bot and current_bot.support_url else "Напиши в поддержку проекта."
-    await message.answer(
-        "Запрос на удаление данных принят как MVP-заглушка. "
-        "Для безопасности я не удаляю профиль автоматически без дополнительного подтверждения. "
-        f"{support_line}\n"
-        f"Твой Telegram ID: {message.from_user.id if message.from_user else 'не определён'}."
-    )
+async def delete_my_data(message: Message, current_bot: Bot | None = None, session: AsyncSession | None = None):
+    """До подтверждения не регистрирует обращение и не меняет профиль."""
+    if is_shared_chat(message) or message.from_user is None:
+        await message.answer("Открой личный чат с ботом и отправь /delete_my_data.")
+        return
+    text = ("Запрос на удаление данных\n\nПосле обработки запроса станут недоступны анкеты и отчёты. "
+            "Сохрани нужные PDF заранее. Для отправки запроса нажми кнопку ниже.")
+    rows = _help_links(current_bot)
+    if session is not None and current_bot:
+        account = await UserRepository(session).get_by_telegram_id(current_bot.id, message.from_user.id)
+        if account is None:
+            await message.answer("В этом боте у тебя пока нет профиля.")
+            return
+        rows.insert(0, [InlineKeyboardButton(text="Отправить запрос на удаление", callback_data=f"erase_request:{account.id}")])
+    else:
+        text = f"Запрос на удаление данных можно передать через поддержку. Твой Telegram ID: {message.from_user.id}."
+    await message.answer(text, reply_markup=InlineKeyboardMarkup(inline_keyboard=rows) if rows else None)
+
+
+async def confirm_erasure(callback: CallbackQuery, session: AsyncSession, bot_id: int) -> None:
+    """Регистрирует один запрос владельца анкеты для ручной проверки в админке."""
+    if not callback.message or getattr(callback.message.chat, "type", None) != "private":
+        await callback.answer("Открой личный чат с ботом.", show_alert=True)
+        return
+    user = await session.scalar(select(User).where(
+        User.bot_id == bot_id, User.telegram_id == callback.from_user.id,
+    ).with_for_update())
+    if not user or callback.data != f"erase_request:{user.id}":
+        await callback.answer("Анкета не найдена. Открой /delete_my_data заново.", show_alert=True)
+        return
+    entry = await session.scalar(select(AdminLog).where(
+        AdminLog.bot_id == bot_id, AdminLog.entity_type == "user", AdminLog.entity_id == str(user.id),
+        AdminLog.action == "request_erasure",
+    ))
+    if entry is None:
+        entry = await log_admin_action(session, bot_id=bot_id, admin_username=None, action="request_erasure",
+                                       entity_type="user", entity_id=user.id)
+    number = entry.id
+    await session.commit()
+    await callback.answer(f"Запрос №{number} зарегистрирован. Данные удалят после проверки.", show_alert=True)
 
 
 async def local_intent_fallback(message: Message, bot_id: int | None = None, session: AsyncSession | None = None):
@@ -122,23 +176,30 @@ async def local_intent_fallback(message: Message, bot_id: int | None = None, ses
         return
     if await answer_birth_input_help(message):
         return
+    if reply := customer_help(text):
+        await message.answer(reply, parse_mode=None)
+        return
+    if re.match(r"^\s*\d{1,4}[./-]\d{1,2}[./-]\d{2,4}\b", text):
+        await message.answer("Для ввода даты открой /profile и сначала укажи имя или псевдоним.")
+        return
     analyzer = await get_telegram_analyzer()
     result = await analyzer.analyze_text(
         text,
         context=AnalysisContext(bot_id=bot_id, conversation_stage="telegram_fallback"),
         allow_external_ai=False,
     )
-    await message.answer(result.answer_text)
+    await message.answer(public_catalog_answer(result.response_key, result.answer_text), parse_mode=None)
 
 
 def build_router() -> Router:
     """Русский комментарий: функция `build_router` в `app/bot/handlers/support.py`; объясняет назначение блока, его безопасную роль и проверяемое поведение MVP."""
     router = Router(name="support")
-    router.message.register(support, Command("support"))
+    router.message.register(support, Command("support", "help"))
     router.message.register(payment_support, Command("paysupport"))
     router.message.register(show_terms, Command("terms"))
     router.message.register(support, F.text == BTN_SUPPORT)
     router.message.register(delete_my_data, Command("delete_my_data"))
+    router.callback_query.register(confirm_erasure, F.data.startswith("erase_request:"))
     router.message.register(local_intent_fallback, F.text)
     return router
 

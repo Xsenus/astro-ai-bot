@@ -150,6 +150,7 @@ def test_nginx_config_contains_required_proxy_settings():
     for expected in [
         'map "$request_method:$uri" $astro_public_route',
         "default 0;",
+        "sky(/(moon|year|stations))?",
         "if ($astro_public_route = 0) { return 404; }",
         r"~^(GET|HEAD):/miniapp/[0-9]+/calendar/(aspect-reviews|trial-reviews)\.ics$ 1;",
         r"~^(GET|HEAD):/shop/[0-9]+/trials(/(calendar\.ics|[0-9]+(/(worksheet\.pdf|review\.ics))?))?$ 1;",

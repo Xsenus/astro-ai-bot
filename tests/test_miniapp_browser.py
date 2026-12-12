@@ -53,6 +53,9 @@ async def test_catalog_and_profile_in_mobile_chromium(session, seeded_bot):
                 assert {"Финансы", "Отношения", "Соляр на год"} <= set(
                     await cards.all_text_contents()
                 )
+                await page.set_viewport_size({"width": 320, "height": 680})
+                assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                await page.set_viewport_size({"width": 390, "height": 844})
                 await page.locator('#catalog .hero a[href="#profile"]').click()
                 await page.locator("#profile").wait_for(state="visible")
                 assert await page.locator("#catalog").is_hidden()

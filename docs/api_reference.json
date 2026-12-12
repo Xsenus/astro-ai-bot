@@ -193,28 +193,28 @@
       "function": "miniapp_sky",
       "method": "GET",
       "path": "/{bot_id:int}/sky",
-      "line": 177
+      "line": 178
     },
     {
       "file": "app/api/routes/miniapp_catalog.py",
       "function": "miniapp_moon_calendar",
       "method": "GET",
       "path": "/{bot_id:int}/sky/moon",
-      "line": 236
+      "line": 237
     },
     {
       "file": "app/api/routes/miniapp_catalog.py",
       "function": "miniapp_planet_stations",
       "method": "GET",
       "path": "/{bot_id:int}/sky/stations",
-      "line": 270
+      "line": 271
     },
     {
       "file": "app/api/routes/miniapp_catalog.py",
       "function": "miniapp_sky_year",
       "method": "GET",
       "path": "/{bot_id:int}/sky/year",
-      "line": 291
+      "line": 292
     },
     {
       "file": "app/api/routes/miniapp_checkout.py",
