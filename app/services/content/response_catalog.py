@@ -13,6 +13,8 @@ from functools import lru_cache, partial
 from pathlib import Path
 from typing import Any, ParamSpec, TypeVar
 
+from app.services.runtime_index import runtime_index
+
 DEFAULT_UNKNOWN_RESPONSE_KEY = "unknown_command"
 SCHEMA_VERSION = 1
 _LOOKUP_PARAMETERS = ParamSpec("_LOOKUP_PARAMETERS")
@@ -161,7 +163,22 @@ class ResponseCatalog:
 @lru_cache(maxsize=1)
 def get_catalog() -> ResponseCatalog:
     """Русский комментарий: функция `get_catalog` в `app/services/content/response_catalog.py`; объясняет назначение блока, его безопасную роль и проверяемое поведение MVP."""
-    return ResponseCatalog.load()
+    archive = runtime_index()
+    if archive is None:
+        return ResponseCatalog.load()
+    with archive.open("messages.jsonl") as stream:
+        messages = dict(json.loads(line) for line in stream)
+    # Повторяющиеся строки правил разделяют память. Текст сообщений не дублируется.
+    strings = {k: k for k in messages}
+    intents = []
+    with archive.open("intents.jsonl") as stream:
+        for line in stream:
+            intent, key, patterns = json.loads(line)
+            intents.append(IntentRuleExport(
+                strings.setdefault(intent, intent), strings.setdefault(key, key),
+                [strings.setdefault(p, p) for p in patterns],
+            ))
+    return ResponseCatalog(messages, intents)
 
 
 

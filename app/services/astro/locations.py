@@ -12,6 +12,7 @@ from threading import Lock
 
 from geonamescache import GeonamesCache
 
+from app.services.runtime_index import Lookup, runtime_index
 from app.utils.dates import ValidationError
 
 _geonames = GeonamesCache(min_city_population=500)
@@ -96,8 +97,8 @@ class _City:
 class _Directory:
     """Сопоставляет идентификаторы и нормализованные названия GeoNames."""
 
-    cities: dict[int, _City]
-    names: dict[str, int | list[int]]
+    cities: dict[int, _City] | Lookup
+    names: dict[str, int | list[int]] | Lookup
     regions: dict[str, frozenset[str]]
 
 
@@ -167,6 +168,18 @@ def _qualifier(value: str) -> str:
 @lru_cache(maxsize=1)
 def _load_directory() -> _Directory:
     """Читает набор cities500 один раз и строит индекс по точным названиям."""
+    archive = runtime_index()
+    if archive is not None:
+        regions = json.loads(archive.read("regions.json"))
+        return _Directory(
+            Lookup(archive, "cities", _City), Lookup(archive, "names"),
+            {k: frozenset(v) for k, v in regions.items()},
+        )
+    return _build_directory()
+
+
+def _build_directory() -> _Directory:
+    """Собирает исходный справочник на машине сборки или при обычном запуске."""
     cities = {}
     names: dict[str, int | list[int]] = {}
     regions = {}

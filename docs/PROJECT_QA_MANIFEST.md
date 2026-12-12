@@ -3,10 +3,10 @@
 Этот документ фиксирует статические метрики качества проекта. Он не присваивает staging-ready: Docker validation остаётся отдельным обязательным шагом.
 
 - Stage: `7.16`
-- Python files: `517`
+- Python files: `520`
 - Markdown docs: `58`
-- Test files: `96`
-- Test functions: `696`
+- Test files: `97`
+- Test functions: `698`
 - Response messages: `74051`
 - Intent rules: `74000`
 - Regex patterns: `150876`
