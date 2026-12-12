@@ -223,8 +223,8 @@ async def test_native_queue_reopens_exact_review_and_refreshes_paid_progress(ses
 
     try:
         returning = await feed("/start")
-        assert returning.text.startswith("С возвращением!") and returning.protect_content
-        assert "Ближайшая сверка" in returning.text and "Одна категория" in returning.text
+        assert returning.caption.startswith("С возвращением!") and returning.protect_content
+        assert "Ближайшая сверка" in returning.caption and "Одна категория" in returning.caption
         assert click(returning, "К финансовой сверке") == f"rfin:{finance.id}:20261202"
         assert click(returning, "🗓 Все сверки") == "rqueue:1"
         assert "Шаг 1 из 4" in (await feed("/start", actor=67890)).text
@@ -302,8 +302,8 @@ async def test_native_queue_reopens_exact_review_and_refreshes_paid_progress(ses
         assert f"rfin:{finance.id}:20261202" not in callbacks(scoped) and memo not in scoped.text
         assert all(secret not in refreshed.text for secret in (memo, "Личная запись о соляре", "Личный итог совместного месяца"))
         after_review = await feed("/start")
-        assert callbacks(after_review)[0] == current[0] and "Одна категория" not in after_review.text
-        assert memo not in after_review.text
+        assert callbacks(after_review)[0] == current[0] and "Одна категория" not in after_review.caption
+        assert memo not in after_review.caption
 
         paired.chart_data = {**paired.chart_data, "pair_numerology": pair_numerology_snapshot(
             date(1990, 11, 4), partner.birth_date, ZONE, now=NOW - timedelta(days=30),

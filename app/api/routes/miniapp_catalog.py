@@ -16,6 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.routes.miniapp_base import ASSETS, MONTH_PATTERN, SKY_DATE_PATTERN, get_miniapp_bot
 from app.config import settings
 from app.database import get_session
+from app.services.bots.appearance import interface_theme
 from app.models.bot import Bot
 from app.repositories.products import ProductRepository
 from app.services.astro.local_birth_time import BirthTimeSelectionError, resolve_birth_time
@@ -124,6 +125,7 @@ async def miniapp_catalog(bot: Bot = Depends(get_miniapp_bot), session: AsyncSes
     prices = await available_star_prices(session, bot)
     example = finance_method_example()
     return {
+        "interface_theme": await interface_theme(session, bot.id),
         "brand": bot.brand_name, "username": bot.telegram_username,
         "privacy_url": purchase_terms_url(bot.privacy_url), "support_url": purchase_terms_url(bot.support_url),
         "products": [{

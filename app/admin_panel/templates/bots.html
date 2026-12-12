@@ -19,6 +19,7 @@
     <td>Payments: {% for s in bot.payment_settings %}<span class="badge {% if s.is_active %}success{% endif %}">{{ s.provider }}</span> {% endfor %}<br>PDF: {{ bot.report_settings.pdf_theme if bot.report_settings else '—' }}</td>
     <td class="actions">
       <a class="btn btn-small" href="/admin/bots/{{ bot.id }}/edit">Редактировать</a>
+      <a class="btn btn-small secondary" href="/admin/bots/{{ bot.id }}/edit#appearance">Оформление</a>
       <a class="btn btn-small secondary" href="/admin/bots/{{ bot.id }}/telegram">Telegram</a>
       <form class="inline-form" method="post" action="/admin/bots/{{ bot.id }}/toggle"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn btn-small secondary">{% if bot.status=='active' %}Выключить{% else %}Включить{% endif %}</button></form>
       <form class="inline-form" method="post" action="/admin/bots/{{ bot.id }}/check"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn btn-small ghost">Проверить</button></form>

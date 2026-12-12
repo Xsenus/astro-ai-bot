@@ -4,7 +4,7 @@
 Он не заменяет OpenAPI schema runtime, но помогает ревьюировать endpoints без Docker/DB.
 
 ```text
-routes: 236
+routes: 237
 ```
 
 | Method | Path | Function | File |
@@ -27,13 +27,13 @@ routes: 236
 | `GET` | `/{bot_id:int}/orders` | `miniapp_orders` | `app/api/routes/miniapp_account.py:147` |
 | `POST` | `/{bot_id:int}/orders/{order_id:int}/restore-pdf` | `miniapp_restore_pdf` | `app/api/routes/miniapp_account.py:171` |
 | `POST` | `/{bot_id:int}/orders/{order_id:int}/resume-report` | `miniapp_resume_report` | `app/api/routes/miniapp_account.py:196` |
-| `GET` | `/assets/{filename}` | `miniapp_asset` | `app/api/routes/miniapp_catalog.py:95` |
-| `GET` | `/{bot_id:int}` | `miniapp_page` | `app/api/routes/miniapp_catalog.py:109` |
-| `GET` | `/{bot_id:int}/catalog` | `miniapp_catalog` | `app/api/routes/miniapp_catalog.py:121` |
-| `GET` | `/{bot_id:int}/sky` | `miniapp_sky` | `app/api/routes/miniapp_catalog.py:178` |
-| `GET` | `/{bot_id:int}/sky/moon` | `miniapp_moon_calendar` | `app/api/routes/miniapp_catalog.py:237` |
-| `GET` | `/{bot_id:int}/sky/stations` | `miniapp_planet_stations` | `app/api/routes/miniapp_catalog.py:271` |
-| `GET` | `/{bot_id:int}/sky/year` | `miniapp_sky_year` | `app/api/routes/miniapp_catalog.py:292` |
+| `GET` | `/assets/{filename}` | `miniapp_asset` | `app/api/routes/miniapp_catalog.py:96` |
+| `GET` | `/{bot_id:int}` | `miniapp_page` | `app/api/routes/miniapp_catalog.py:110` |
+| `GET` | `/{bot_id:int}/catalog` | `miniapp_catalog` | `app/api/routes/miniapp_catalog.py:122` |
+| `GET` | `/{bot_id:int}/sky` | `miniapp_sky` | `app/api/routes/miniapp_catalog.py:180` |
+| `GET` | `/{bot_id:int}/sky/moon` | `miniapp_moon_calendar` | `app/api/routes/miniapp_catalog.py:239` |
+| `GET` | `/{bot_id:int}/sky/stations` | `miniapp_planet_stations` | `app/api/routes/miniapp_catalog.py:273` |
+| `GET` | `/{bot_id:int}/sky/year` | `miniapp_sky_year` | `app/api/routes/miniapp_catalog.py:294` |
 | `POST` | `/{bot_id:int}/checkout/{product_id}` | `miniapp_checkout` | `app/api/routes/miniapp_checkout.py:98` |
 | `POST` | `/{bot_id:int}/profile` | `miniapp_profile` | `app/api/routes/miniapp_checkout.py:42` |
 | `GET` | `/{bot_id:int}/reports/{report_id}` | `miniapp_download` | `app/api/routes/miniapp_checkout.py:142` |
@@ -181,25 +181,26 @@ routes: 236
 | `POST` | `/payments/{provider}` | `payment_webhook_without_bot` | `app/api/routes/webhooks.py:26` |
 | `POST` | `/payments/{provider}/{bot_id}` | `payment_webhook` | `app/api/routes/webhooks.py:36` |
 | `POST` | `/telegram-stars` | `telegram_stars_webhook` | `app/api/routes/webhooks.py:43` |
-| `GET` | `` | `dashboard` | `app/admin_panel/routes_dashboard.py:89` |
-| `GET` | `/` | `dashboard` | `app/admin_panel/routes_dashboard.py:89` |
-| `GET` | `/bots` | `bots_page` | `app/admin_panel/routes_dashboard.py:151` |
-| `POST` | `/bots` | `create_bot_from_form` | `app/admin_panel/routes_dashboard.py:280` |
-| `GET` | `/bots/new` | `bot_form_new` | `app/admin_panel/routes_dashboard.py:160` |
-| `GET` | `/bots/{bot_id}` | `bot_detail` | `app/admin_panel/routes_dashboard.py:177` |
-| `POST` | `/bots/{bot_id}` | `update_bot_from_form` | `app/admin_panel/routes_dashboard.py:340` |
-| `POST` | `/bots/{bot_id}/check` | `check_bot_settings` | `app/admin_panel/routes_dashboard.py:398` |
-| `GET` | `/bots/{bot_id}/edit` | `bot_form_edit` | `app/admin_panel/routes_dashboard.py:166` |
-| `GET` | `/bots/{bot_id}/telegram` | `bot_telegram_page` | `app/admin_panel/routes_dashboard.py:200` |
-| `POST` | `/bots/{bot_id}/telegram/check` | `check_bot_telegram_runtime` | `app/admin_panel/routes_dashboard.py:233` |
-| `POST` | `/bots/{bot_id}/telegram/generate-secret` | `generate_bot_webhook_secret` | `app/admin_panel/routes_dashboard.py:221` |
-| `POST` | `/bots/{bot_id}/telegram/simulate-message` | `simulate_bot_message_delivery` | `app/admin_panel/routes_dashboard.py:252` |
-| `POST` | `/bots/{bot_id}/telegram/simulate-pdf` | `simulate_bot_pdf_delivery` | `app/admin_panel/routes_dashboard.py:264` |
-| `POST` | `/bots/{bot_id}/toggle` | `toggle_bot` | `app/admin_panel/routes_dashboard.py:386` |
-| `GET` | `/delivery` | `delivery_page` | `app/admin_panel/routes_dashboard.py:113` |
-| `GET` | `/login` | `login_page` | `app/admin_panel/routes_dashboard.py:47` |
-| `POST` | `/login` | `login_submit` | `app/admin_panel/routes_dashboard.py:53` |
-| `POST` | `/logout` | `logout_submit` | `app/admin_panel/routes_dashboard.py:73` |
+| `GET` | `` | `dashboard` | `app/admin_panel/routes_dashboard.py:90` |
+| `GET` | `/` | `dashboard` | `app/admin_panel/routes_dashboard.py:90` |
+| `GET` | `/bots` | `bots_page` | `app/admin_panel/routes_dashboard.py:152` |
+| `POST` | `/bots` | `create_bot_from_form` | `app/admin_panel/routes_dashboard.py:301` |
+| `GET` | `/bots/new` | `bot_form_new` | `app/admin_panel/routes_dashboard.py:161` |
+| `GET` | `/bots/{bot_id}` | `bot_detail` | `app/admin_panel/routes_dashboard.py:198` |
+| `POST` | `/bots/{bot_id}` | `update_bot_from_form` | `app/admin_panel/routes_dashboard.py:361` |
+| `POST` | `/bots/{bot_id}/appearance` | `update_appearance` | `app/admin_panel/routes_dashboard.py:179` |
+| `POST` | `/bots/{bot_id}/check` | `check_bot_settings` | `app/admin_panel/routes_dashboard.py:419` |
+| `GET` | `/bots/{bot_id}/edit` | `bot_form_edit` | `app/admin_panel/routes_dashboard.py:167` |
+| `GET` | `/bots/{bot_id}/telegram` | `bot_telegram_page` | `app/admin_panel/routes_dashboard.py:221` |
+| `POST` | `/bots/{bot_id}/telegram/check` | `check_bot_telegram_runtime` | `app/admin_panel/routes_dashboard.py:254` |
+| `POST` | `/bots/{bot_id}/telegram/generate-secret` | `generate_bot_webhook_secret` | `app/admin_panel/routes_dashboard.py:242` |
+| `POST` | `/bots/{bot_id}/telegram/simulate-message` | `simulate_bot_message_delivery` | `app/admin_panel/routes_dashboard.py:273` |
+| `POST` | `/bots/{bot_id}/telegram/simulate-pdf` | `simulate_bot_pdf_delivery` | `app/admin_panel/routes_dashboard.py:285` |
+| `POST` | `/bots/{bot_id}/toggle` | `toggle_bot` | `app/admin_panel/routes_dashboard.py:407` |
+| `GET` | `/delivery` | `delivery_page` | `app/admin_panel/routes_dashboard.py:114` |
+| `GET` | `/login` | `login_page` | `app/admin_panel/routes_dashboard.py:48` |
+| `POST` | `/login` | `login_submit` | `app/admin_panel/routes_dashboard.py:54` |
+| `POST` | `/logout` | `logout_submit` | `app/admin_panel/routes_dashboard.py:74` |
 | `GET` | `/payment-settings` | `payment_settings_page` | `app/admin_panel/routes_products.py:201` |
 | `POST` | `/payment-settings` | `payment_settings_upsert` | `app/admin_panel/routes_products.py:251` |
 | `POST` | `/payment-settings/{setting_id}/check` | `payment_setting_check` | `app/admin_panel/routes_products.py:423` |

@@ -105,13 +105,15 @@ function attachChildExamples(card, product) {
 function addProduct(product, target, ephemerisEnabled) {
   const card = byId("product-card").content.cloneNode(true);
   const article = card.firstElementChild;
+  article.dataset.topic = product.code;
   const financeSamples = Boolean(product.finance_samples?.length);
   const focusSamples = financeSamples ? product.finance_samples : product.child_samples;
   card.querySelector(".product-icon").textContent = product.edition?.icon || "✦";
   const price = card.querySelector(".tag");
   price.hidden = product.code !== "free_mini_report" && product.stars == null;
   if (!price.hidden) price.textContent = priceLabel(product);
-  card.querySelector("h3").textContent = product.title;
+  card.querySelector("h3").textContent = product.code === "free_mini_report" && product.title === "Бесплатный мини-отчёт"
+    ? "Мини-разбор" : product.title;
   card.querySelector(".description").textContent = product.edition?.promise || product.description;
   if (product.edition) {
     for (const section of product.edition.sections) {
@@ -134,7 +136,7 @@ function addProduct(product, target, ephemerisEnabled) {
     [".sample-pdf", product.sample_pdf, "Пример PDF «" + product.title + "»"],
     [".pair-sample-link", product.pair_sample_pdf, "Пример для двоих"],
   ]) {
-    if (!href || (focusSamples?.length && selector === ".sample-pdf")) continue;
+    if (!href) continue;
     const sample = card.querySelector(selector);
     sample.href = href;
     sample.setAttribute("aria-label", label);
@@ -146,7 +148,7 @@ function addProduct(product, target, ephemerisEnabled) {
       });
     }
   }
-  if (!focusSamples?.length && product.sample_reading && product.sample_pdf) {
+  if (product.sample_reading && product.sample_pdf) {
     const preview = card.querySelector(".sample-reading");
     preview.hidden = false;
     preview.setAttribute("aria-label", `Читать пример отчёта «${product.title}»`);
@@ -167,7 +169,7 @@ function addProduct(product, target, ephemerisEnabled) {
   if (product.child_examples?.length) attachChildExamples(card, product);
   const button = card.querySelector(".product-checkout");
   if (product.code === "free_mini_report") {
-    card.querySelector(".description").textContent += " Мини-разбор выдаётся текстом.";
+    card.querySelector(".description").textContent = "Короткий текст по твоим данным рождения.";
     button.textContent = "Заполнить анкету";
     button.addEventListener("click", () => { location.hash = "profile"; });
   } else {
@@ -200,9 +202,13 @@ function addProduct(product, target, ephemerisEnabled) {
       const note = card.querySelector(".product-payment-note");
       note.hidden = false;
       note.textContent = product.stars == null || !termsAvailable ? (product.sample_pdf ? "Оплата пока недоступна. Пример PDF можно открыть бесплатно." : "Оплата пока недоступна.")
-        : "Оплата доступна в приложении Telegram.";
+        : "Для оплаты открой Mini App в Telegram.";
     }
   }
+  const more = card.querySelector(".more-samples");
+  if (focusSamples?.length) more.querySelector("summary").textContent = financeSamples
+    ? "Примеры по финансовым задачам" : "Примеры по возрасту и ситуации";
+  more.hidden = !more.querySelector(":scope > details:not([hidden]), :scope > .product-actions > :not([hidden])");
   target.append(card);
   return article;
 }
@@ -490,6 +496,7 @@ async function catalogue() {
   updateBirthTimeCheck(profiles.find(profile => String(profile.id) === byId("month-profile").value));
   byId("birth-time-unknown").hidden = !data.ephemeris_enabled;
   checkoutTerms = data.terms || {required: false, url: null};
+  document.body.dataset.theme = data.interface_theme || "planets";
   byId("brand").textContent = data.brand;
   for (const [id, href] of [["buyer-support", data.support_url], ["buyer-terms", checkoutTerms.url],
                             ["buyer-privacy", data.privacy_url]]) {
@@ -529,9 +536,21 @@ async function catalogue() {
   }
   const target = byId("products");
   target.replaceChildren();
-  const cards = data.products.map(product => ({product, article: addProduct(product, target, data.ephemeris_enabled)}));
+  // Бесплатная анкета уже открывается с первого экрана.
+  const ordered = [...data.products].sort((a, b) => (a.code === "free_mini_report") - (b.code === "free_mini_report"));
+  const cards = ordered.map(product => ({product, article: addProduct(product, target, data.ephemeris_enabled)}));
   if (data.ephemeris_enabled) reportPicker = installReportPicker(cards);
   installReportComparison(data.products, data.ephemeris_enabled);
+  for (const button of document.querySelectorAll(".topic-head [data-panel]")) {
+    const panel = byId(button.dataset.panel);
+    button.hidden = panel.hidden;
+    button.setAttribute("aria-controls", panel.id);
+    button.onclick = () => {
+      panel.open = true;
+      panel.querySelector("summary").focus({preventScroll: true});
+      panel.scrollIntoView({block: "start"});
+    };
+  }
   if (!signed && /^[A-Za-z0-9_]+$/.test(data.username || "")) {
     byId("open-bot").href = `https://t.me/${data.username}`;
     byId("open-bot").hidden = false;

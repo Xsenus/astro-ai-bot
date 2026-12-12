@@ -5,7 +5,7 @@
 {% block scripts %}<script defer src="/report-assets/shop-birth-form.js?v=child-example-trial"></script>{% endblock %}
 {% block content %}
 <div class="split">
-  <section>
+  <section data-topic="{{ product.code }}">
     <span class="symbol" aria-hidden="true">{{ edition.icon }}</span>
     <h1>{{ product.title }}</h1>
     <p>{{ edition.promise }}</p>

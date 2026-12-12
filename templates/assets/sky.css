@@ -1,0 +1,113 @@
+/* Общие темы сайта и Mini App. Классическая палитра остаётся в базовых стилях. */
+body[data-theme="planets"] {
+  --sky: #0c1022; --panel: #151c33; --line: #303b5b; --soft: #222e4c;
+  --gold: #ffbc97; --violet: #afceff; --hint: #c0c9de;
+  --art: url("/report-assets/telegram/sky-planets.jpg"); --ink: #070819;
+}
+body[data-theme="lunar"] {
+  --sky: #061c21; --panel: #0c2a30; --line: #295055; --soft: #173f43;
+  --gold: #9de5cb; --violet: #bce9e3; --hint: #bed4d1;
+  --art: url("/report-assets/telegram/sky-lunar.jpg"); --ink: #022b2f;
+}
+body[data-theme="atlas"] {
+  --sky: #1c0e19; --panel: #301928; --line: #5c3546; --soft: #462536;
+  --gold: #ffcc84; --violet: #ffddb2; --hint: #e2c8cd;
+  --art: url("/report-assets/telegram/sky-atlas.jpg"); --ink: #210717;
+}
+body[data-theme]:not([data-theme="classic"]) {
+  --background: var(--sky); --bg: var(--sky); --secondary: var(--hint);
+  --muted: var(--hint); --stroke: var(--line); --border: var(--line);
+  background: var(--sky);
+}
+body[data-theme]:not([data-theme="classic"]) :is(.panel,.product,nav) { background: var(--panel); border-color: var(--line) }
+body[data-theme]:not([data-theme="classic"]) :is(.secondary,nav a[aria-current],input,select,textarea,.shop-sample-entry) {
+  background: var(--soft); color: #fff8ef; border-color: var(--line);
+}
+body[data-theme]:not([data-theme="classic"]) nav a[aria-current] { color: var(--gold) }
+body[data-theme]:not([data-theme="classic"]) .hero {
+  background: var(--ink); border-color: var(--line); position: relative; isolation: isolate; overflow: hidden;
+}
+body[data-theme]:not([data-theme="classic"]) .hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--art) no-repeat right center/auto 100%;
+  mask-image: linear-gradient(to right, transparent 29%, black 56%);
+}
+body[data-theme="lunar"] .hero::before { background-size: 78% auto; background-position: right 43% }
+body[data-theme="atlas"] .hero::before { background-size: 74% auto }
+body[data-theme]:not([data-theme="classic"]) .planet { display: none }
+body[data-theme] .hero { padding: clamp(20px,4vw,40px); min-height: clamp(208px,32vw,336px); border-radius: 20px }
+body[data-theme] .hero > div:not(.planet) { max-width: 51% }
+.hero h1 { font: 400 clamp(28px,5vw,56px)/1.04 Georgia,serif; letter-spacing: -.025em }
+.hero p { color: #f2e9e3; line-height: 1.4; font-size: 16px; margin: 12px 0 20px; max-width: 22ch }
+.hero > div:not(.hero-copy) p { margin-bottom: 0 }
+body[data-theme] .brand { letter-spacing: 0; font: 600 18px/1.2 Georgia,serif; color: var(--gold) }
+#connection { color: var(--secondary); border: none; padding-inline: 0; font-size: 13px }
+.topic-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; margin: 16px 0 12px }
+.topic-head h2, .guide-heading { font: 400 26px/1.2 Georgia,serif; margin: 0 auto 0 0 }
+.topic-head :is(button,a) {
+  display: inline-flex; align-items: center; background: transparent; border: none; padding: 0;
+  font: 500 15px/1.3 var(--sans,system-ui); color: var(--violet); min-height: 44px;
+}
+.topic-head :is(button,a):hover { text-decoration: underline }
+.guide-heading { margin: 32px 0 16px }
+.guide-heading ~ details { scroll-margin-top: 16px }
+body[data-theme] .tag { display: inline-block; padding: 0; color: var(--gold); border: none; margin-top: 4px; font-size: 15px }
+.product-top { justify-content: start; gap: 12px }
+body[data-theme] .product h3, body[data-theme] .card h3 { font: 500 23px/1.16 Georgia,serif }
+body[data-theme] .product .description { font-size: 15px }
+body[data-theme] .catalog, .cards { gap: 16px }
+body[data-theme] .product-actions { margin-top: 0 }
+body[data-theme] .action { min-height: 44px; font-weight: 600; border-radius: 12px }
+body[data-theme]:not([data-theme="classic"]) .sample-link { background: var(--soft); border-color: var(--line); color: var(--violet) }
+body[data-theme]:not([data-theme="classic"]) .product-checkout { background: var(--gold); color: #151522; border: 0 }
+body[data-theme] .product-payment-note { color: var(--secondary); font-size: 13px }
+.product summary { cursor: pointer; line-height: 1.4; padding-block: 6px }
+.product .more-samples { border-top: 1px solid var(--stroke); padding-top: 4px }
+.more-samples .product-actions { margin-block: 8px }
+.more-samples details { margin-block: 6px }
+body[data-theme] nav svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+nav a { gap: 4px }
+.shop-note { font-size: 14px; margin: 12px 0 0 }
+body[data-theme] .card { grid-template-columns: auto 1fr; grid-template-rows: auto 1fr auto; align-items: center; gap: 12px }
+body[data-theme] .card :is(p,.action) { grid-column: 1/-1 }
+body[data-theme] .card p { align-self: start; font-size: 15px }
+body[data-theme]:not([data-theme="classic"]) .card .action { justify-self: stretch; color: var(--gold) }
+[data-topic="free_mini_report"] { --pos: 0 0 }
+[data-topic="finance_report"] { --pos: 50% 0 }
+[data-topic="relationship_report"] { --pos: 100% 0 }
+[data-topic="child_report"] { --pos: 0 100% }
+[data-topic="solar_year_report"] { --pos: 50% 100% }
+[data-topic="vip_all_reports"] { --pos: 100% 100% }
+body:is([data-theme="planets"],[data-theme="lunar"],[data-theme="atlas"]) [data-topic] :is(.product-icon,.symbol) {
+  display: block; width: 76px; height: 76px; flex: none; border: none; margin: -6px;
+  font-size: 0; background: url("/report-assets/telegram/sky-icons.jpg") no-repeat var(--pos,0 0)/300% 200%;
+  mask-image: radial-gradient(ellipse closest-side,black 68%,transparent 100%);
+}
+body[data-theme="lunar"] [data-topic] :is(.product-icon,.symbol) { filter: grayscale(.85) sepia(.2) hue-rotate(103deg) }
+body[data-theme="atlas"] [data-topic] :is(.product-icon,.symbol) { filter: sepia(1) saturate(1.6) }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px }
+@media(min-width:760px) { .cards { grid-template-columns: repeat(3,minmax(0,1fr)) } }
+@media(max-width:700px) {
+  body[data-theme] .hero { min-height: 208px; padding: 20px 16px }
+  body[data-theme] .hero::before { background-size: 110% auto; background-position: left center }
+  body[data-theme="planets"] .hero::before {
+    background-size: 123% auto; background-position: 25% center;
+    mask-image: linear-gradient(to right,transparent 32%,#0004 46%,black 67%),
+                linear-gradient(transparent,black 22% 78%,transparent);
+    mask-composite: intersect;
+  }
+  body[data-theme] .hero > div:not(.planet) { max-width: 54% }
+  .hero p { max-width: 18ch; margin: 10px 0 16px; font-size: 15px }
+  .hero .action { font-size: 14px; padding: 10px 12px; white-space: nowrap }
+  .topic-head { column-gap: 12px; margin: 12px 0 8px }
+  .topic-head h2 { font-size: 24px }
+  .topic-head :is(a,button) { font-size: 14px }
+  .topic-head ~ .cards { grid-template-columns: minmax(0,1fr) }
+  body[data-theme] .card { padding: 16px }
+}
+@media(max-width:360px) {
+  .topic-head { column-gap: 8px }
+  .topic-head :is(a,button) { font-size: 13px }
+  .hero h1 { font-size: 25px }
+  body[data-theme] .product h3, body[data-theme] .card h3 { font-size: 21px }
+}

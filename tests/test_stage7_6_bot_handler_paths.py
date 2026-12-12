@@ -236,7 +236,9 @@ async def test_profile_fsm_validation_and_happy_path(session, seeded_bot, tmp_pa
     happy = FakeMessage("Москва", telegram_id=951001)
     await profile_handlers.birth_city(happy, state, session=session, bot_id=seeded_bot.id)
     assert any("Спасибо" in text for text, _ in happy.answers)
-    assert any("Выбери полный" in text for text, _ in happy.answers)
+    assert not any("Выбери полный" in text for text, _ in happy.answers)
+    assert any(button.callback_data == "welcome:products"
+               for row in happy.answers[-1][1]["reply_markup"].inline_keyboard for button in row)
     report = await session.scalar(select(Report).where(Report.product_code == "free_mini_report"))
     buttons = [button for _, kwargs in happy.answers if kwargs.get("reply_markup")
                for row in getattr(kwargs["reply_markup"], "inline_keyboard", ()) for button in row]

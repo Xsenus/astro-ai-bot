@@ -1,26 +1,51 @@
 {% extends "layout.html" %}
 {% block title %}{% if bot %}Редактировать бота #{{ bot.id }}{% else %}Новый бот{% endif %}{% endblock %}
 {% block content %}
+{% if bot %}
+<form id="appearance" class="card section" method="post" action="/admin/bots/{{ bot.id }}/appearance">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <fieldset class="themes">
+    <legend>Оформление</legend>
+    <p>Приветствие в Telegram, Mini App и сайт. У каждого бота своя тема.</p>
+    <div class="theme-options">
+      {% for key, item in themes.items() %}
+      <label class="theme-option">
+        <img src="/report-assets/telegram/{{ item.banner }}" alt="" width="320" height="144">
+        <span><input type="radio" name="theme" required value="{{ key }}" {% if current_theme == key %}checked{% endif %}>{{ item.title }}</span>
+        <small>{{ item.description }}</small>
+      </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <div class="actions">
+    <button class="btn" type="submit">Применить оформление</button>
+    <a href="/miniapp/{{ bot.id }}" target="_blank" rel="noopener">Открыть Mini App ↗</a>
+    <a href="/shop/{{ bot.id }}" target="_blank" rel="noopener">Открыть сайт ↗</a>
+  </div>
+  <p class="muted">После сохранения открой приложение заново или отправь /start. Обложки PDF выбираются отдельно.</p>
+</form>
+{% endif %}
 <form class="card" method="post" action="{% if bot %}/admin/bots/{{ bot.id }}{% else %}/admin/bots{% endif %}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <h2>Настройки бота</h2>
   <div class="form-grid">
-    <div><label>Name</label><input name="name" required value="{{ bot.name if bot else '' }}"></div>
-    <div><label>Slug</label><input name="slug" required value="{{ bot.slug if bot else '' }}"></div>
-    <div><label>Telegram username</label><input name="telegram_username" placeholder="@bot" value="{{ bot.telegram_username if bot else '' }}"></div>
-    <div><label>Telegram token</label><input name="telegram_token" placeholder="{{ token_mask or 'оставьте пустым, чтобы не менять' }}"></div>
-    <div><label>Status</label><select name="status"><option value="active" {% if bot and bot.status=='active' %}selected{% endif %}>active</option><option value="inactive" {% if bot and bot.status=='inactive' %}selected{% endif %}>inactive</option></select></div>
-    <div><label>Default language</label><input name="default_language" value="{{ bot.default_language if bot else 'ru' }}"></div>
-    <div><label>Brand name</label><input name="brand_name" value="{{ bot.brand_name if bot else 'ASTRO AI' }}"></div>
-    <div><label>Primary color</label><input name="brand_primary_color" value="{{ bot.brand_primary_color if bot else '#7C3AED' }}"></div>
-    <div><label>Secondary color</label><input name="brand_secondary_color" value="{{ bot.brand_secondary_color if bot else '#F5D0FE' }}"></div>
-    <div><label>Logo file path</label><input name="logo_file_path" value="{{ bot.logo_file_path if bot else '' }}"></div>
-    <div><label>Support URL</label><input name="support_url" value="{{ bot.support_url if bot else '' }}"></div>
-    <div><label>Privacy URL</label><input name="privacy_url" value="{{ bot.privacy_url if bot else '' }}"></div>
+    <div><label for="field-name">Название бота</label><input id="field-name" name="name" required value="{{ bot.name if bot else '' }}"></div>
+    <div><label for="field-slug">Адресное имя</label><input id="field-slug" name="slug" required value="{{ bot.slug if bot else '' }}"></div>
+    <div><label for="field-telegram_username">Имя в Telegram</label><input id="field-telegram_username" name="telegram_username" placeholder="@bot" value="{{ (bot.telegram_username or '') if bot else '' }}"></div>
+    <div><label for="field-telegram_token">Токен Telegram</label><input id="field-telegram_token" type="password" autocomplete="new-password" name="telegram_token" placeholder="{{ token_mask or 'оставьте пустым, чтобы не менять' }}"></div>
+    <div><label for="field-status">Статус</label><select id="field-status" name="status"><option value="active" {% if bot and bot.status=='active' %}selected{% endif %}>Включён</option><option value="inactive" {% if bot and bot.status=='inactive' %}selected{% endif %}>Выключен</option></select></div>
+    <div><label for="field-default_language">Язык</label><input id="field-default_language" name="default_language" value="{{ bot.default_language if bot else 'ru' }}"></div>
+    <div><label for="field-brand_name">Название для клиентов</label><input id="field-brand_name" name="brand_name" value="{{ bot.brand_name if bot else 'ASTRO AI' }}"></div>
+    <div><label for="field-brand_primary_color">Основной цвет</label><input id="field-brand_primary_color" name="brand_primary_color" value="{{ bot.brand_primary_color if bot else '#7C3AED' }}"></div>
+    <div><label for="field-brand_secondary_color">Дополнительный цвет</label><input id="field-brand_secondary_color" name="brand_secondary_color" value="{{ bot.brand_secondary_color if bot else '#F5D0FE' }}"></div>
+    <div><label for="field-logo_file_path">Путь к логотипу</label><input id="field-logo_file_path" name="logo_file_path" value="{{ (bot.logo_file_path or '') if bot else '' }}"></div>
+    <div><label for="field-support_url">Ссылка на поддержку</label><input id="field-support_url" name="support_url" value="{{ (bot.support_url or '') if bot else '' }}"></div>
+    <div><label for="field-privacy_url">Политика конфиденциальности</label><input id="field-privacy_url" name="privacy_url" value="{{ (bot.privacy_url or '') if bot else '' }}"></div>
     <div><label for="terms-url">Условия покупки</label><input id="terms-url" name="terms_url" type="url" placeholder="https://…" value="{{ (bot.terms_url or '') if bot else '' }}"></div>
   </div>
-  <label>Welcome text</label><textarea name="welcome_text" rows="4">{{ bot.welcome_text if bot else '' }}</textarea>
+  <label for="field-welcome_text">Приветствие в Telegram</label><textarea id="field-welcome_text" name="welcome_text" rows="4">{{ (bot.welcome_text or '') if bot else '' }}</textarea>
   <button class="btn" type="submit">{% if bot %}Сохранить{% else %}Создать{% endif %}</button>
   <a class="btn secondary" href="/admin/bots">Назад</a>
 </form>
-<p class="muted section">Token хранится только в зашифрованном виде. Если поле token пустое при редактировании, существующий token не перезаписывается.</p>
+<p class="muted section">Токен хранится в зашифрованном виде. Оставь поле пустым, чтобы сохранить прежний токен.</p>
 {% endblock %}

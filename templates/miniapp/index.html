@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#101424">
   <title>Моя карта · личные отчёты</title>
-  <link rel="stylesheet" href="/miniapp/assets/miniapp.css?v=buyer-help-1">
+  <link rel="stylesheet" href="/miniapp/assets/miniapp.css?v=sky-1">
   <link rel="stylesheet" href="/report-assets/chart-review.css?v=saved-birth-time">
   <link rel="stylesheet" href="/report-assets/relationship-wheel.css?v=1">
+  <link rel="stylesheet" href="/report-assets/sky.css?v=1">
   <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
   <script src="/report-assets/chart-review.js?v=saved-birth-time" defer></script>
   <script src="/report-assets/pair-card-copy.js?v=1" defer></script>
-  <script src="/miniapp/assets/miniapp.js?v=buyer-help-1" defer></script>
+  <script src="/miniapp/assets/miniapp.js?v=sky-1" defer></script>
 </head>
 <body>
   <header><a class="brand" href="#catalog"><span>✦</span><span id="brand">Моя карта</span></a><span id="connection">Витрина</span></header>
@@ -28,17 +29,20 @@
       <div class="hero">
         <div class="planet" aria-hidden="true"></div>
         <div class="hero-copy">
-          <h1>Космос ближе, чем кажется</h1>
-          <p>Разбор по данным рождения, практические вопросы и иллюстрированные PDF.</p>
-          <a class="action primary" href="#profile">Заполнить анкету <span aria-hidden="true">↗</span></a>
+          <h1>Твоя карта<br>рождения</h1>
+          <p>Начни с бесплатного мини-разбора.</p>
+          <a class="action primary" href="#profile">Заполнить анкету</a>
         </div>
       </div>
-      <div class="section-heading">
-        <h2>Выбери тему</h2>
-        <p>Сравни содержание и результат каждого отчёта.</p>
+      <div class="topic-head">
+        <h2>Отчёты</h2>
+        <button type="button" data-panel="report-picker" hidden>Подобрать</button>
+        <button type="button" data-panel="report-comparison" hidden>Сравнить</button>
       </div>
+      <div class="catalog" id="products" aria-live="polite"><p class="muted">Загружаем отчёты…</p></div>
+      <h2 class="guide-heading">Как выбрать отчёт</h2>
       <details id="report-comparison" class="panel report-compare" hidden>
-        <summary>Сравнить две программы</summary>
+        <summary>Сравнить два отчёта</summary>
         <div class="report-compare-fields">
           <label>Первый отчёт<select id="report-compare-left"></select></label>
           <label>Второй отчёт<select id="report-compare-right"></select></label>
@@ -93,10 +97,10 @@
         <img src="/report-assets/covers/all-covers.jpg?v=20" loading="lazy" width="896" height="1605"
              alt="Обложки PDF с планетами, звёздами и созвездиями">
       </details>
-      <div class="catalog" id="products" aria-live="polite"><p class="muted">Загружаем отчёты…</p></div>
+
     </section>
     <section id="profile" class="screen" hidden>
-      <div class="section-heading"><h1>Анкеты рождения</h1><p>Сохрани данные и получи бесплатный мини-разбор.</p></div>
+      <div class="section-heading"><h1>Мои анкеты</h1><p>Укажи дату и город рождения. Если знаешь точное время, добавь его.</p></div>
       <section id="saved-profiles" class="panel profiles-panel" aria-labelledby="saved-profiles-title" hidden>
         <h2 id="saved-profiles-title">Сохранённые анкеты</h2>
         <ul id="profile-list"></ul>
@@ -766,10 +770,10 @@
     </div>
   </main>
   <nav aria-label="Основное меню">
-    <a href="#catalog"><span aria-hidden="true">✧</span>Отчёты</a>
-    <a href="#sky"><span aria-hidden="true">☽</span>Небо</a>
-    <a href="#profile"><span aria-hidden="true">◎</span>Анкеты</a>
-    <a href="#library"><span aria-hidden="true">▤</span>Мои PDF</a>
+    <a href="#catalog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z"/></svg>Отчёты</a>
+    <a href="#sky"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M19.8 14A8 8 0 0 1 10 4.2 8.5 8.5 0 1 0 19.8 14Z M17 3v6 M14 6h6"/></svg>Небо</a>
+    <a href="#profile"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>Анкеты</a>
+    <a href="#library"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h5"/></svg>Мои PDF</a>
   </nav>
   <dialog id="mini-chart-dialog" aria-labelledby="mini-chart-title">
     <section class="panel">
@@ -1803,8 +1807,11 @@
   </template>
   <template id="product-card">
     <article class="product">
-      <div class="product-top"><span class="product-icon"></span><span class="tag"></span></div>
-      <h3></h3><p class="description"></p>
+      <div class="product-top">
+        <span class="product-icon" aria-hidden="true"></span>
+        <div><h3></h3><span class="tag"></span></div>
+      </div>
+      <p class="description"></p>
       <p class="report-picker-preview" hidden>
         <strong class="report-picker-preview-heading"></strong>
         <span class="report-picker-preview-text"></span>
@@ -1817,48 +1824,53 @@
         <p class="calculation-period" hidden><strong>Период расчёта</strong><br><span></span></p>
       </details>
       <div class="product-actions">
-        <button class="action secondary product-trial" type="button" hidden>Попробовать бесплатно</button>
-        <a class="action secondary product-trial-link" hidden>Попробовать в Telegram</a>
         <button class="action secondary product-checkout" type="button"></button>
         <button class="action sample-link sample-reading" type="button" hidden>Читать пример</button>
-        <button class="action sample-link pair-sample-reading" type="button" hidden>Читать для двоих</button>
         <a class="action sample-link sample-pdf" target="_blank" rel="noopener" hidden>Пример PDF</a>
-        <a class="action sample-link pair-sample-link" target="_blank" rel="noopener" hidden>Пример для двоих</a>
       </div>
-      <details class="date-only-samples" hidden>
-        <summary>Примеры без точного времени</summary>
-        <div class="product-actions date-only-personal" hidden></div>
-        <div class="product-actions date-only-pair" hidden></div>
-      </details>
-      <details class="finance-focus-samples focus-samples" hidden>
-        <summary>Примеры по финансовым задачам</summary>
-        <div class="finance-focus-sample-list focus-sample-list"></div>
-      </details>
-      <details class="child-focus-samples focus-samples" hidden>
-        <summary>Примеры детского отчёта по ситуациям</summary>
-        <p class="muted">Во всех PDF одна вымышленная анкета. Меняется ситуация и задания для наблюдения.</p>
-        <div class="focus-sample-list"></div>
-      </details>
-      <details class="child-observation-samples" hidden>
-        <summary>Примеры упражнений по возрасту</summary>
-        <p class="muted">Возраст в персональной пробе рассчитается по дате рождения ребёнка.</p>
-        <label>Возраст в примере
-          <select class="child-example-age"></select>
-        </label>
-        <label>Ситуация
-          <select class="child-example-focus"></select>
-        </label>
-        <p data-child-example="situation"></p>
-        <dl class="calculation-facts">
-          <dt>Что попробовать</dt><dd data-child-example="change"></dd>
-          <dt>Что заметить</dt><dd data-child-example="observe"></dd>
-          <dt>Пример записи</dt><dd data-child-example="example"></dd>
-          <dt>Как вернуться к наблюдению</dt><dd data-child-example="review"></dd>
-        </dl>
+      <details class="more-samples" hidden>
+        <summary>Другие примеры и задания</summary>
         <div class="product-actions">
-          <button class="action secondary child-example-trial" type="button" hidden>Попробовать эту ситуацию</button>
-          <a class="action secondary child-example-trial-link" hidden>Попробовать эту ситуацию в Telegram</a>
+          <button class="action secondary product-trial" type="button" hidden>Попробовать бесплатно</button>
+          <a class="action secondary product-trial-link" hidden>Попробовать в Telegram</a>
+          <button class="action sample-link pair-sample-reading" type="button" hidden>Читать для двоих</button>
+          <a class="action sample-link pair-sample-link" target="_blank" rel="noopener" hidden>Пример для двоих</a>
         </div>
+        <details class="date-only-samples" hidden>
+          <summary>Примеры без точного времени</summary>
+          <div class="product-actions date-only-personal" hidden></div>
+          <div class="product-actions date-only-pair" hidden></div>
+        </details>
+        <details class="finance-focus-samples focus-samples" hidden>
+          <summary>Примеры по финансовым задачам</summary>
+          <div class="finance-focus-sample-list focus-sample-list"></div>
+        </details>
+        <details class="child-focus-samples focus-samples" hidden>
+          <summary>Примеры детского отчёта по ситуациям</summary>
+          <p class="muted">Во всех PDF одна вымышленная анкета. Меняется ситуация и задания для наблюдения.</p>
+          <div class="focus-sample-list"></div>
+        </details>
+        <details class="child-observation-samples" hidden>
+          <summary>Примеры упражнений по возрасту</summary>
+          <p class="muted">Возраст в персональной пробе рассчитается по дате рождения ребёнка.</p>
+          <label>Возраст в примере
+            <select class="child-example-age"></select>
+          </label>
+          <label>Ситуация
+            <select class="child-example-focus"></select>
+          </label>
+          <p data-child-example="situation"></p>
+          <dl class="calculation-facts">
+            <dt>Что попробовать</dt><dd data-child-example="change"></dd>
+            <dt>Что заметить</dt><dd data-child-example="observe"></dd>
+            <dt>Пример записи</dt><dd data-child-example="example"></dd>
+            <dt>Как вернуться к наблюдению</dt><dd data-child-example="review"></dd>
+          </dl>
+          <div class="product-actions">
+            <button class="action secondary child-example-trial" type="button" hidden>Попробовать эту ситуацию</button>
+            <a class="action secondary child-example-trial-link" hidden>Попробовать эту ситуацию в Telegram</a>
+          </div>
+        </details>
       </details>
       <p class="muted product-payment-note" hidden></p>
     </article>

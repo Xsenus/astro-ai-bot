@@ -11,9 +11,9 @@ python scripts/build_test_coverage_matrix.py
 ## Summary
 
 ```text
-source modules:      316
-test files:          97
-direct evidence:     313
+source modules:      319
+test files:          98
+direct evidence:     316
 domain evidence:     3
 global gate only:    0
 unmapped:            0
@@ -43,7 +43,7 @@ unmapped:            0
 | `app/api/report_assets.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/api/routes/__init__.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/api/routes/admin.py` | `api` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_generated_document_contracts.py` |
-| `app/api/routes/bots.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_mini_practice.py` |
+| `app/api/routes/bots.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_interface_themes.py` |
 | `app/api/routes/dev.py` | `api` | `direct` | `tests/test_local_ephemeris.py`, `tests/test_stage5_telegram_runtime.py`, `tests/test_stage7_6_dev_mock_routes.py`, `tests/test_stage7_6_seed_dev_runtime_coverage.py` |
 | `app/api/routes/health.py` | `api` | `direct` | `tests/test_client_and_scenarios.py`, `tests/test_reports_and_admin.py`, `tests/test_stage2_flow.py`, `tests/test_stage7_13_readiness_and_resilience.py` |
 | `app/api/routes/miniapp.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_client_and_scenarios.py` |
@@ -63,7 +63,7 @@ unmapped:            0
 | `app/api/routes/reports.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/api/routes/telegram.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/api/routes/users.py` | `api` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_miniapp_checkout.py`, `tests/test_multibot_models.py`, `tests/test_paid_report_resume.py` |
-| `app/api/routes/web_shop.py` | `api` | `direct` | `tests/test_checkout_terms.py`, `tests/test_generated_document_contracts.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py` |
+| `app/api/routes/web_shop.py` | `api` | `direct` | `tests/test_checkout_terms.py`, `tests/test_generated_document_contracts.py`, `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py` |
 | `app/api/routes/web_shop_base.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/api/routes/web_shop_calendar.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py`, `tests/test_generated_document_contracts.py` |
 | `app/api/routes/web_shop_catalog.py` | `api` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_client_and_scenarios.py`, `tests/test_generated_document_contracts.py` |
@@ -72,9 +72,9 @@ unmapped:            0
 | `app/api/routes/webhooks.py` | `api` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_stage4_payments.py`, `tests/test_stage7_6_api_helpers_catalog.py`, `tests/test_stage7_8_catalog_and_admin_quality.py` |
 | `app/api/trial_worksheet.py` | `api` | `direct` | `tests/test_finance_measurements.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_numerology_reports.py` |
 | `app/bot/__init__.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
-| `app/bot/customer_help.py` | `bot` | `direct` | `tests/test_checkout_terms.py`, `tests/test_miniapp_order_history.py`, `tests/test_paid_report_resume.py`, `tests/test_report_trials_telegram.py` |
+| `app/bot/customer_help.py` | `bot` | `direct` | `tests/test_checkout_terms.py`, `tests/test_interface_themes.py`, `tests/test_miniapp_order_history.py`, `tests/test_paid_report_resume.py` |
 | `app/bot/handlers/__init__.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
-| `app/bot/handlers/common.py` | `bot` | `direct` | `tests/test_local_ephemeris.py`, `tests/test_stage7_11_router_performance.py`, `tests/test_stage7_16_ai_redaction.py`, `tests/test_stage7_6_api_helpers_catalog.py` |
+| `app/bot/handlers/common.py` | `bot` | `direct` | `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py`, `tests/test_stage7_11_router_performance.py`, `tests/test_stage7_16_ai_redaction.py` |
 | `app/bot/handlers/finance_reviews.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py`, `tests/test_checkout_terms.py` |
 | `app/bot/handlers/mini_practice.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/bot/handlers/my_reports.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
@@ -90,22 +90,24 @@ unmapped:            0
 | `app/bot/handlers/report_practice.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/bot/handlers/report_trials.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/bot/handlers/reports.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
-| `app/bot/handlers/sky.py` | `bot` | `direct` | `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_miniapp_order_history.py`, `tests/test_practice_queue_telegram.py` |
-| `app/bot/handlers/solar_journal.py` | `bot` | `direct` | `tests/test_finance_measurements.py`, `tests/test_local_ephemeris.py`, `tests/test_mini_practice.py`, `tests/test_miniapp_checkout.py` |
+| `app/bot/handlers/sky.py` | `bot` | `direct` | `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_browser.py`, `tests/test_miniapp_checkout.py` |
+| `app/bot/handlers/solar_journal.py` | `bot` | `direct` | `tests/test_finance_measurements.py`, `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py`, `tests/test_mini_practice.py` |
 | `app/bot/handlers/start.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_chunked_runner.py`, `tests/test_finance_measurements.py` |
-| `app/bot/handlers/support.py` | `bot` | `direct` | `tests/test_checkout_terms.py`, `tests/test_client_and_scenarios.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py` |
-| `app/bot/handlers/weekly_overview.py` | `bot` | `direct` | `tests/test_finance_measurements.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_personal_month_telegram.py` |
+| `app/bot/handlers/support.py` | `bot` | `direct` | `tests/test_checkout_terms.py`, `tests/test_client_and_scenarios.py`, `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py` |
+| `app/bot/handlers/weekly_overview.py` | `bot` | `direct` | `tests/test_finance_measurements.py`, `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py` |
 | `app/bot/helpers.py` | `bot` | `direct` | `tests/test_stage7_13_ai_decision_matrix.py`, `tests/test_stage7_6_api_helpers_catalog.py`, `tests/test_stage7_7_branch_hardening.py`, `tests/test_stage7_7_legacy_wrappers_and_utils.py` |
 | `app/bot/keyboards/__init__.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/bot/keyboards/main.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_chunked_runner.py` |
 | `app/bot/keyboards/products.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/bot/middlewares/__init__.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
-| `app/bot/middlewares/bot_context.py` | `bot` | `direct` | `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_local_ephemeris.py`, `tests/test_mini_practice.py` |
+| `app/bot/middlewares/bot_context.py` | `bot` | `direct` | `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py` |
 | `app/bot/middlewares/database.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_chunked_runner.py` |
 | `app/bot/middlewares/logging.py` | `bot` | `direct` | `tests/test_stage7_6_api_helpers_catalog.py`, `tests/test_stage7_7_legacy_wrappers_and_utils.py` |
 | `app/bot/mock_flow.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
+| `app/bot/report_text.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/bot/routers.py` | `bot` | `direct` | `tests/test_stage7_6_api_helpers_catalog.py`, `tests/test_stage7_7_legacy_wrappers_and_utils.py` |
 | `app/bot/runner.py` | `bot` | `direct` | `tests/test_chunked_runner.py`, `tests/test_stage7_13_ai_decision_matrix.py`, `tests/test_stage7_7_scripts_and_cli_coverage.py`, `tests/test_stage7_9_quality_gates_and_repositories.py` |
+| `app/bot/sky_help.py` | `bot` | `direct` | `tests/test_checkout_terms.py`, `tests/test_interface_themes.py`, `tests/test_miniapp_order_history.py`, `tests/test_paid_report_resume.py` |
 | `app/bot/states/__init__.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/bot/states/birth_profile.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/config.py` | `config` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
@@ -137,11 +139,11 @@ unmapped:            0
 | `app/models/report_year_followup_reminder.py` | `models` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/models/report_year_note.py` | `models` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/models/saved_report_trial.py` | `models` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
-| `app/models/solar_journal.py` | `models` | `direct` | `tests/test_finance_measurements.py`, `tests/test_local_ephemeris.py`, `tests/test_mini_practice.py`, `tests/test_miniapp_checkout.py` |
+| `app/models/solar_journal.py` | `models` | `direct` | `tests/test_finance_measurements.py`, `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py`, `tests/test_mini_practice.py` |
 | `app/models/user.py` | `models` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/repositories/__init__.py` | `repositories` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/repositories/birth_profiles.py` | `repositories` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
-| `app/repositories/bots.py` | `repositories` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_mini_practice.py` |
+| `app/repositories/bots.py` | `repositories` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_interface_themes.py` |
 | `app/repositories/orders.py` | `repositories` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/repositories/payments.py` | `repositories` | `direct` | `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_miniapp_checkout.py`, `tests/test_miniapp_order_history.py` |
 | `app/repositories/products.py` | `repositories` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
@@ -150,7 +152,7 @@ unmapped:            0
 | `app/repositories/users.py` | `repositories` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_miniapp_checkout.py`, `tests/test_multibot_models.py`, `tests/test_paid_report_resume.py` |
 | `app/schemas/__init__.py` | `schemas` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/schemas/admin.py` | `schemas` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_generated_document_contracts.py` |
-| `app/schemas/bots.py` | `schemas` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_mini_practice.py` |
+| `app/schemas/bots.py` | `schemas` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_interface_themes.py` |
 | `app/schemas/orders.py` | `schemas` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/schemas/payments.py` | `schemas` | `direct` | `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_miniapp_checkout.py`, `tests/test_miniapp_order_history.py` |
 | `app/schemas/products.py` | `schemas` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
@@ -211,17 +213,18 @@ unmapped:            0
 | `app/services/astro/personal_month_journal.py` | `services/astro` | `direct` | `tests/test_finance_measurements.py`, `tests/test_local_ephemeris.py`, `tests/test_mini_practice.py`, `tests/test_miniapp_checkout.py` |
 | `app/services/astro/personal_month_reminders.py` | `services/astro` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_finance_measurements.py`, `tests/test_first_step_feedback.py` |
 | `app/services/astro/personal_year_reflections.py` | `services/astro` | `direct` | `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_numerology_reports.py`, `tests/test_personal_month_reminders.py` |
-| `app/services/astro/planet_stations.py` | `services/astro` | `direct` | `tests/test_client_and_scenarios.py`, `tests/test_sky.py`, `tests/test_stage7_4_analysis_catalog_docs.py`, `tests/test_stage7_8_catalog_and_admin_quality.py` |
+| `app/services/astro/planet_stations.py` | `services/astro` | `direct` | `tests/test_client_and_scenarios.py`, `tests/test_interface_themes.py`, `tests/test_miniapp_browser.py`, `tests/test_sky.py` |
 | `app/services/astro/positions.py` | `services/astro` | `direct` | `tests/test_aspect_notes.py`, `tests/test_finance_measurements.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py` |
 | `app/services/astro/relationship.py` | `services/astro` | `direct` | `tests/test_aspect_review_reminders.py`, `tests/test_house_review_reminders.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py` |
-| `app/services/astro/sky.py` | `services/astro` | `direct` | `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_miniapp_order_history.py`, `tests/test_practice_queue_telegram.py` |
+| `app/services/astro/sky.py` | `services/astro` | `direct` | `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_browser.py`, `tests/test_miniapp_checkout.py` |
 | `app/services/astro/sky_year.py` | `services/astro` | `direct` | `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_numerology_reports.py`, `tests/test_personal_month_telegram.py` |
-| `app/services/astro/solar_options.py` | `services/astro` | `direct` | `tests/test_checkout_terms.py`, `tests/test_chunked_runner.py`, `tests/test_client_and_scenarios.py`, `tests/test_local_ephemeris.py` |
+| `app/services/astro/solar_options.py` | `services/astro` | `direct` | `tests/test_checkout_terms.py`, `tests/test_chunked_runner.py`, `tests/test_client_and_scenarios.py`, `tests/test_interface_themes.py` |
 | `app/services/astro/timezone.py` | `services/astro` | `direct` | `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_finance_measurements.py`, `tests/test_house_review_reminders.py` |
 | `app/services/astro/transit_calendar.py` | `services/astro` | `direct` | `tests/test_aspect_notes.py`, `tests/test_finance_measurements.py`, `tests/test_local_ephemeris.py`, `tests/test_mini_practice.py` |
 | `app/services/astro/transit_practice.py` | `services/astro` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_finance_measurements.py`, `tests/test_first_step_feedback.py` |
 | `app/services/bot_flow.py` | `services/bot_flow` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_house_review_reminders.py` |
 | `app/services/bots/__init__.py` | `services/bots` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
+| `app/services/bots/appearance.py` | `services/bots` | `direct` | `tests/test_interface_themes.py` |
 | `app/services/bots/bot_manager.py` | `services/bots` | `direct` | `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_mini_practice.py`, `tests/test_miniapp_checkout.py` |
 | `app/services/bots/bot_registry.py` | `services/bots` | `direct` | `tests/test_stage5_telegram_runtime.py`, `tests/test_stage7_7_branch_hardening.py`, `tests/test_stage7_8_runtime_branch_coverage.py` |
 | `app/services/bots/session_factory.py` | `services/bots` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
@@ -260,7 +263,7 @@ unmapped:            0
 | `app/services/reports/calculation_facts.py` | `services/reports` | `direct` | `tests/test_aspect_review_reminders.py`, `tests/test_finance_measurements.py`, `tests/test_house_review_reminders.py`, `tests/test_local_ephemeris.py` |
 | `app/services/reports/calendar_export.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_audit_cost_minimization.py`, `tests/test_finance_measurements.py`, `tests/test_local_ephemeris.py` |
 | `app/services/reports/career.py` | `services/reports` | `direct` | `tests/test_miniapp_checkout.py`, `tests/test_practice_exercises_telegram.py`, `tests/test_sample_publication.py`, `tests/test_web_shop.py` |
-| `app/services/reports/catalog.py` | `services/reports` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_client_and_scenarios.py`, `tests/test_local_ephemeris.py` |
+| `app/services/reports/catalog.py` | `services/reports` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_client_and_scenarios.py`, `tests/test_interface_themes.py` |
 | `app/services/reports/celestial.py` | `services/reports` | `direct` | `tests/test_celestial_reports.py` |
 | `app/services/reports/celestial_deep.py` | `services/reports` | `direct` | `tests/test_celestial_reports.py`, `tests/test_local_ephemeris.py`, `tests/test_mini_practice.py`, `tests/test_miniapp_checkout.py` |
 | `app/services/reports/celestial_scenes.py` | `services/reports` | `direct` | `tests/test_celestial_reports.py` |
@@ -268,8 +271,8 @@ unmapped:            0
 | `app/services/reports/chart_figure.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_celestial_reports.py`, `tests/test_finance_measurements.py` |
 | `app/services/reports/chart_note_export.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_finance_measurements.py` |
 | `app/services/reports/chart_note_search.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_finance_measurements.py`, `tests/test_house_review_reminders.py` |
-| `app/services/reports/child_comparison_examples.py` | `services/reports` | `direct` | `tests/test_finance_measurements.py`, `tests/test_generated_document_contracts.py`, `tests/test_local_ephemeris.py`, `tests/test_mini_practice.py` |
-| `app/services/reports/child_observations.py` | `services/reports` | `direct` | `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_miniapp_order_history.py`, `tests/test_numerology_reports.py` |
+| `app/services/reports/child_comparison_examples.py` | `services/reports` | `direct` | `tests/test_finance_measurements.py`, `tests/test_generated_document_contracts.py`, `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py` |
+| `app/services/reports/child_observations.py` | `services/reports` | `direct` | `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_miniapp_order_history.py` |
 | `app/services/reports/finance_calendar.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py`, `tests/test_checkout_terms.py` |
 | `app/services/reports/finance_focus.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py`, `tests/test_checkout_terms.py` |
 | `app/services/reports/finance_followup_reminders.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
@@ -301,7 +304,7 @@ unmapped:            0
 | `app/services/reports/practice_reminders.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_finance_measurements.py`, `tests/test_first_step_feedback.py` |
 | `app/services/reports/practice_repeat_reminders.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/services/reports/quality_checker.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_generated_document_contracts.py` |
-| `app/services/reports/quarter_examples.py` | `services/reports` | `direct` | `tests/test_generated_document_contracts.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_miniapp_order_history.py` |
+| `app/services/reports/quarter_examples.py` | `services/reports` | `direct` | `tests/test_generated_document_contracts.py`, `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py` |
 | `app/services/reports/relationship_practice.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_finance_measurements.py`, `tests/test_first_step_feedback.py` |
 | `app/services/reports/relationship_request_examples.py` | `services/reports` | `direct` | `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py`, `tests/test_first_step_feedback.py` |
 | `app/services/reports/reminder_recipient.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_finance_measurements.py`, `tests/test_first_step_feedback.py` |
@@ -313,13 +316,13 @@ unmapped:            0
 | `app/services/reports/saved_trials.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_finance_measurements.py`, `tests/test_generated_document_contracts.py`, `tests/test_local_ephemeris.py` |
 | `app/services/reports/snapshot.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_finance_measurements.py`, `tests/test_house_review_reminders.py` |
 | `app/services/reports/solar_goal_example.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
-| `app/services/reports/solar_goal_measurements.py` | `services/reports` | `direct` | `tests/test_finance_measurements.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_numerology_reports.py` |
-| `app/services/reports/solar_journal.py` | `services/reports` | `direct` | `tests/test_finance_measurements.py`, `tests/test_local_ephemeris.py`, `tests/test_mini_practice.py`, `tests/test_miniapp_checkout.py` |
+| `app/services/reports/solar_goal_measurements.py` | `services/reports` | `direct` | `tests/test_finance_measurements.py`, `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py` |
+| `app/services/reports/solar_journal.py` | `services/reports` | `direct` | `tests/test_finance_measurements.py`, `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py`, `tests/test_mini_practice.py` |
 | `app/services/reports/solar_note_content.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/services/reports/solar_reminders.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_finance_measurements.py`, `tests/test_first_step_feedback.py` |
 | `app/services/reports/solar_review.py` | `services/reports` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_finance_measurements.py`, `tests/test_house_review_reminders.py` |
-| `app/services/reports/solar_roadmap.py` | `services/reports` | `direct` | `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_numerology_reports.py`, `tests/test_practice_queue_telegram.py` |
-| `app/services/reports/themes.py` | `services/reports` | `direct` | `tests/test_stage7_staging_validation.py` |
+| `app/services/reports/solar_roadmap.py` | `services/reports` | `direct` | `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_numerology_reports.py` |
+| `app/services/reports/themes.py` | `services/reports` | `direct` | `tests/test_interface_themes.py`, `tests/test_stage7_staging_validation.py` |
 | `app/services/reports/transit_details.py` | `services/reports` | `direct` | `tests/test_finance_measurements.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_miniapp_order_history.py` |
 | `app/services/reports/trial.py` | `services/reports` | `direct` | `tests/test_finance_measurements.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_numerology_reports.py` |
 | `app/services/reports/trial_focus.py` | `services/reports` | `direct` | `tests/test_finance_measurements.py`, `tests/test_first_step_feedback.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py` |

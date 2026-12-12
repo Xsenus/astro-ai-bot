@@ -3,6 +3,8 @@
 import re
 from datetime import date
 
+from app.bot.report_text import mini_report_parts
+
 from aiogram import F, Router
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
@@ -272,7 +274,11 @@ async def resend_report(callback: CallbackQuery, session: AsyncSession, bot_id: 
     if await reports.get_for_user(report_id=report_id, bot_id=bot_id, user_id=user.id) is None:
         await callback.message.answer("Отчёт не найден.")
         return
-    await callback.message.answer(report.content_text or "Отчёт готов, но PDF пока недоступен. Напиши в поддержку.")
+    if not report.content_text:
+        await callback.message.answer("PDF пока недоступен. Напиши в /support и укажи номер заказа.")
+        return
+    for index, part in enumerate(mini_report_parts(report.content_text)):
+        await callback.message.answer(part, parse_mode="HTML", protect_content=True, disable_notification=index > 0)
 
 
 def build_router() -> Router:
