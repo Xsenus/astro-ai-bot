@@ -22,6 +22,8 @@
 
 ## Перед передачей и выпуском
 
+Для CI закреплена Ubuntu 24.04. Образ Ubuntu 26.04 несовместим с Chromium Headless Shell из Playwright 1.57. При обновлении образа сначала проверь установку Chromium, печать образцов и загрузку каталога в мобильном браузере в отдельной ветке.
+
 ```bash
 bash scripts/preflight.sh --local
 bash scripts/validate_local.sh
