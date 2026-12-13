@@ -68,6 +68,7 @@ function showProfiles() {
   for (const profile of profiles) {
     const entry = document.createElement("li");
     const details = document.createElement("span");
+    details.setAttribute("translate", "no");
     details.textContent = profileLabel(profile);
     const actions = document.createElement("div");
     actions.className = "profile-actions";
@@ -197,6 +198,7 @@ async function openMiniChart(reportId) {
     const response = await request(`/mini-chart/${reportId}`, {signal: pending.signal, cache: "no-store"});
     const {profile_name, charts} = await response.json();
     if (miniChartRequest !== pending || !miniChartDialog.open) return;
+    profile.setAttribute("translate", "no");
     profile.textContent = profile_name;
     profile.hidden = false;
     if (typeof window.renderChartReview !== "function") throw new Error("Просмотрщик карты не загрузился.");

@@ -6,14 +6,18 @@
   <title>{% block title %}Астрологические отчёты{% endblock %} · {{ bot.brand_name }}</title>
   <link rel="stylesheet" href="/report-assets/shop.css?v=sky-1">
   <link rel="stylesheet" href="/report-assets/sky.css?v=1">
+  <link rel="stylesheet" href="/miniapp/assets/language.css?v=1">
+  <script src="/miniapp/assets/language.js?v=1" defer></script>
   {% block scripts %}{% endblock %}
 </head>
 <body data-theme="{{ interface_theme }}">
   <header class="top">
     <a class="brand" href="/shop/{{ bot.id }}"><span aria-hidden="true">✦</span> {{ bot.brand_name }}</a>
     <a href="/shop/{{ bot.id }}">Все отчёты</a>
+    <span data-astro-language="shop"></span>
   </header>
   <main>
+    <p data-language-note hidden></p>
     {% block content %}{% endblock %}
     {% if checkout_terms or privacy_link or help_link %}
     <footer class="panel" aria-label="Информация для покупателя">

@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.config import settings
 from app.models.birth_profile import BirthProfile
 from app.models.bot import Bot, BotPaymentSetting
+from app.localization import language, locale
 from app.models.order import Order
 from app.models.payment import Payment
 from app.models.product import Product
@@ -194,6 +195,7 @@ async def create_web_order(
         except PlaceSelectionError as exc:
             raise WebPlaceSelection(exc, "solar_geonames_id") from exc
         order = Order(
+            report_language=locale(language.get()),
             bot_id=customer.bot_id, user_id=customer.id, birth_profile_id=profile.id, product_id=product.id,
             amount=product.price, currency=product.currency, status="awaiting_payment", solar_options=options,
             cover_theme=cover_theme, partner_profile_id=partner_id,

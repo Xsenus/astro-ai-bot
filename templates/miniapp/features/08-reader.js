@@ -738,6 +738,8 @@ function openReportReading(reportId, title, resume = null, chartTarget = null) {
 
 function openSamplePdf(path, page, version) {
   const url = new URL(path, location.origin);
+  const code = document.documentElement.lang.split("-")[0];
+  if (code && code !== "ru") url.searchParams.set("lang", code);
   if (typeof version === "string" && /^[a-f0-9]{64}$/.test(version)) url.searchParams.set("v", version.slice(0, 12));
   if (Number.isInteger(page) && page > 0) url.hash = `page=${page}`;
   if (signed && typeof telegram.openLink === "function") telegram.openLink(url.href);

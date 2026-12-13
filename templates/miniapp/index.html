@@ -10,13 +10,16 @@
   <link rel="stylesheet" href="/report-assets/relationship-wheel.css?v=1">
   <link rel="stylesheet" href="/report-assets/sky.css?v=1">
   <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <link rel="stylesheet" href="/miniapp/assets/language.css?v=1">
+  <script src="/miniapp/assets/language.js?v=1" defer></script>
   <script src="/report-assets/chart-review.js?v=saved-birth-time" defer></script>
   <script src="/report-assets/pair-card-copy.js?v=1" defer></script>
   <script src="/miniapp/assets/miniapp.js?v=sky-1" defer></script>
 </head>
 <body>
-  <header><a class="brand" href="#catalog"><span>✦</span><span id="brand">Моя карта</span></a><span id="connection">Витрина</span></header>
+  <header><a class="brand" href="#catalog"><span>✦</span><span id="brand">Моя карта</span></a><span id="connection">Витрина</span><span data-astro-language="miniapp"></span></header>
   <main id="main">
+    <p data-language-note hidden></p>
     <template id="pair-card-preview">
       <details class="practice-result reading-pair-card" data-pair-card>
         <summary>Карточка для партнёра</summary>

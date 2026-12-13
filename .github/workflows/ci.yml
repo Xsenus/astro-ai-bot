@@ -74,6 +74,7 @@ jobs:
         run: |
           cat templates/miniapp/miniapp.js templates/miniapp/features/*.js | node --check
           node --check templates/assets/shop-practice.js
+          node --check templates/miniapp/language.js
 
       - name: Run local validation
         run: ./scripts/validate_local.sh

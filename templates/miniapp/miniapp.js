@@ -169,6 +169,8 @@ function status(text) {
 
 async function request(path, options = {}) {
   const headers = {...options.headers};
+  const languageSelect = document.querySelector("[data-astro-language] select");
+  if (languageSelect) headers["X-Astro-Language"] = languageSelect.value;
   if (signed) headers["X-Telegram-Init-Data"] = signed;
   const response = await fetch(base + path, {...options, headers});
   if (!response.ok) {

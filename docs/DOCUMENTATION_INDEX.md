@@ -6,6 +6,8 @@
 
 ## Продукт и код
 
+[Языки интерфейса и проверка локализации](INTERFACE_LANGUAGES.md)
+
 [Состав отчётов](report-product-spec.md) · [Маршруты](API_REFERENCE.md) · [Символы Python](CODE_REFERENCE.md) · [Условия и данные](PRIVACY_AND_TERMS_NOTES.md)
 
 ## Проверки и выпуск

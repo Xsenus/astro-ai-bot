@@ -11,6 +11,8 @@ from typing import Any
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
+from app.localization import locale
+from app.services.reports.international import edition, edition_text
 from app.services.astro.ephemeris import birth_profile_context
 from app.services.reports.catalog import PAIR_PRODUCT
 from app.models.order import Order
@@ -297,14 +299,21 @@ class OrderReportService:
             ttl_hours=settings.ai_fallback_cache_ttl_hours if response.generation_source == "local_fallback" else None,
         )
 
+        code = locale(getattr(order, "report_language", None))
+        if code != "ru":
+            book = edition(code, product_code, report.chart_data or {})
+            report.chart_data = {**(report.chart_data or {}), "edition": book}
+            report.title = book["title"]
+            report.content_text = edition_text(book)
+
         if create_pdf:
             try:
                 report_settings = await self.bots.get_report_setting(order.bot_id)
                 path = await ReportRenderer().render_pdf(
                     bot=bot,
                     product_code=product_code,
-                    title=title,
-                    content_text=response.text,
+                    title=report.title,
+                    content_text=report.content_text,
                     profile={**profile_payload, "partner_name": partner.name} if partner else profile_payload,
                     chart_data=report.chart_data,
                     report_id=report.id,

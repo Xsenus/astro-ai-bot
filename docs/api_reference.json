@@ -172,49 +172,49 @@
       "function": "miniapp_asset",
       "method": "GET",
       "path": "/assets/{filename}",
-      "line": 96
+      "line": 97
     },
     {
       "file": "app/api/routes/miniapp_catalog.py",
       "function": "miniapp_page",
       "method": "GET",
       "path": "/{bot_id:int}",
-      "line": 110
+      "line": 116
     },
     {
       "file": "app/api/routes/miniapp_catalog.py",
       "function": "miniapp_catalog",
       "method": "GET",
       "path": "/{bot_id:int}/catalog",
-      "line": 122
+      "line": 128
     },
     {
       "file": "app/api/routes/miniapp_catalog.py",
       "function": "miniapp_sky",
       "method": "GET",
       "path": "/{bot_id:int}/sky",
-      "line": 180
+      "line": 186
     },
     {
       "file": "app/api/routes/miniapp_catalog.py",
       "function": "miniapp_moon_calendar",
       "method": "GET",
       "path": "/{bot_id:int}/sky/moon",
-      "line": 239
+      "line": 245
     },
     {
       "file": "app/api/routes/miniapp_catalog.py",
       "function": "miniapp_planet_stations",
       "method": "GET",
       "path": "/{bot_id:int}/sky/stations",
-      "line": 273
+      "line": 279
     },
     {
       "file": "app/api/routes/miniapp_catalog.py",
       "function": "miniapp_sky_year",
       "method": "GET",
       "path": "/{bot_id:int}/sky/year",
-      "line": 294
+      "line": 300
     },
     {
       "file": "app/api/routes/miniapp_checkout.py",
@@ -1628,56 +1628,56 @@
       "function": "orders_page",
       "method": "GET",
       "path": "/orders",
-      "line": 226
+      "line": 227
     },
     {
       "file": "app/admin_panel/routes_users.py",
       "function": "order_detail",
       "method": "GET",
       "path": "/orders/{order_id}",
-      "line": 248
+      "line": 249
     },
     {
       "file": "app/admin_panel/routes_users.py",
       "function": "order_regenerate_report",
       "method": "POST",
       "path": "/orders/{order_id}/regenerate",
-      "line": 273
+      "line": 274
     },
     {
       "file": "app/admin_panel/routes_users.py",
       "function": "order_resend_report",
       "method": "POST",
       "path": "/orders/{order_id}/resend",
-      "line": 259
+      "line": 260
     },
     {
       "file": "app/admin_panel/routes_users.py",
       "function": "payments_page",
       "method": "GET",
       "path": "/payments",
-      "line": 296
+      "line": 297
     },
     {
       "file": "app/admin_panel/routes_users.py",
       "function": "payment_detail",
       "method": "GET",
       "path": "/payments/{payment_id}",
-      "line": 311
+      "line": 312
     },
     {
       "file": "app/admin_panel/routes_users.py",
       "function": "admin_mock_paid",
       "method": "POST",
       "path": "/payments/{payment_id}/mock-paid",
-      "line": 349
+      "line": 350
     },
     {
       "file": "app/admin_panel/routes_users.py",
       "function": "admin_refund_stars",
       "method": "POST",
       "path": "/payments/{payment_id}/refund-stars",
-      "line": 323
+      "line": 324
     },
     {
       "file": "app/admin_panel/routes_users.py",

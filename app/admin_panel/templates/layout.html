@@ -126,12 +126,15 @@
       .form-grid { grid-template-columns:1fr }
     }
   </style>
+  <link rel="stylesheet" href="/miniapp/assets/language.css?v=1">
+  <script src="/miniapp/assets/language.js?v=1" defer></script>
 </head>
 <body>
 <div class="shell">
   <aside class="sidebar">
     <div class="brand">✦ ASTRO AI</div>
     <div class="subbrand">Управление ботами и отчётами</div>
+    <span data-astro-language="admin"></span>
     <nav class="nav">
       <a href="/admin">Сводка</a>
       <a href="/admin/bots">Боты</a>
@@ -156,7 +159,7 @@
     <div class="top">
       <div>
         <h1>{% block title %}Админка{% endblock %}</h1>
-        <div class="muted">{{ admin_username or 'Гость' }} · Среда {{ settings.app_env }}</div>
+        <div class="muted"><span translate="no">{{ admin_username or 'Гость' }}</span> · <span>Среда</span> {{ settings.app_env }}</div>
       </div>
       <div class="actions">
         <a class="btn ghost" href="/healthz">Состояние сервиса</a>

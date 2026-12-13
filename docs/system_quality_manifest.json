@@ -4,7 +4,7 @@
   "catalog_messages": 74051,
   "catalog_patterns": 150876,
   "docker_validation_passed": false,
-  "docs_files": 58,
+  "docs_files": 59,
   "docs_index": [
     "README.md",
     "docs/DOCUMENTATION_INDEX.md",
@@ -22,7 +22,7 @@
   "live_telegram_enabled": false,
   "openai_required_for_core_flows": false,
   "production_ready": false,
-  "python_files": 525,
+  "python_files": 533,
   "quality_gates": [
     {
       "code": "compileall",
@@ -170,5 +170,5 @@
   ],
   "stage": "7.16",
   "staging_ready": false,
-  "test_files": 98
+  "test_files": 100
 }

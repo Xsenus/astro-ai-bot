@@ -17,6 +17,16 @@ MONTH_NAMES = (
     ("ноябрь", "ноября", "ноя"), ("декабрь", "декабря", "дек"),
 )
 MONTHS = {name: number for number, forms in enumerate(MONTH_NAMES, 1) for name in forms}
+_LOCAL_MONTHS = {
+    word: number
+    for line in (
+        "januar februar märz april mai juni juli august september oktober november dezember",
+        "janvier février mars avril mai juin juillet août septembre octobre novembre décembre",
+        "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre",
+    )
+    for number, word in enumerate(line.split(), 1)
+}
+_LOCAL_MONTHS.update({"maerz": 3, "fevrier": 2, "aout": 8, "decembre": 12, "setiembre": 9})
 _ENGLISH_MONTHS = {
     form: number
     for number, month in enumerate((
@@ -336,6 +346,12 @@ def _numeric_birth_date(first: str, second: str, year: str, today: date, *, slas
 def parse_birth_date(value: str) -> date:
     """Русский комментарий: функция `parse_birth_date` в `app/utils/dates.py`; объясняет назначение блока, его безопасную роль и проверяемое поведение MVP."""
     cleaned = normalize_birth_input(value).rstrip(" .!?")
+    east = re.fullmatch(r"(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日?", cleaned)
+    local = re.fullmatch(r"(\d{1,2})(?:er|\.)?\s+(?:de )?([a-zéûä]+)\s+(?:de )?(\d{4})", cleaned)
+    if east:
+        cleaned = f"{east[3]}.{east[2]}.{east[1]}"
+    elif local and local[2] in _LOCAL_MONTHS:
+        cleaned = f"{local[1]}.{_LOCAL_MONTHS[local[2]]}.{local[3]}"
     today = date.today()
     cleaned = re.sub(
         rf"^(?:(?:дата рождения|д\.\s*р\.?|date of birth|dob)(?:\s*[:{_DASHES}]\s*|\s+)|родил(?:ся|ась)\s+)",
@@ -492,6 +508,12 @@ def _relative_clock_time(value: str, period: str | None) -> time | None:
 def _clean_birth_clock(value: str) -> str:
     """Убирает подпись поля и завершающую пунктуацию перед разбором часов."""
     cleaned = normalize_birth_input(value).replace("ё", "е")
+    clock = re.fullmatch(r"(午前|午後|上午|下午)?\s*(\d{1,2})\s*[時时点點]\s*(?:(\d{1,2})\s*分?|半)?", cleaned)
+    if clock:
+        minute = 30 if cleaned.endswith("半") else int(clock[3] or 0)
+        period = {"午前": " am", "上午": " am", "午後": " pm", "下午": " pm"}.get(clock[1], "")
+        cleaned = f"{clock[2]}:{minute:02}{period}"
+    cleaned = re.sub(r"^(\d{1,2})\s*h\s*(\d{2})$", r"\1:\2", cleaned).removesuffix(" uhr")
     cleaned = re.sub(
         rf"^(?:(?:время(?: рождения)?|time of birth|birth time)\s*[:{_DASHES}]\s*|(?:родил(?:ся|ась) )?в\s+|at\s+)",
         "", cleaned,
@@ -532,6 +554,9 @@ def parse_birth_time(value: str) -> time | None:
     """Русский комментарий: разбирает часы и минуты без смещения, если город для проверки не указан."""
     cleaned = _clean_birth_clock(value)
     if cleaned in {"не знаю", "не знаю время", "не знаю время рождения", "неизвестно", "не помню",
+                   "unknown", "time unknown", "i don't know", "i don’t know", "unbekannt", "weiß nicht",
+                   "inconnue", "inconnu", "je ne sais pas", "no sé", "no se", "desconocida",
+                   "不详", "未知", "不知道", "时间不详", "不明", "わからない", "時刻不明",
                    "не знаю точного времени", "время неизвестно", "время рождения неизвестно", "нет", "-", ""}:
         return None
     if cleaned in _DAY_PART_ONLY:

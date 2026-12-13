@@ -5,6 +5,8 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+from app.localization import language, locale
+
 from app.services.reports.catalog import REPORT_EDITIONS
 from app.services.reports.career import CAREER_PRODUCT
 from app.services.reports.child_observations import CHILD_FOCUS_LABELS, CHILD_PRODUCT
@@ -61,14 +63,24 @@ def sample_release_path(directory: Path, code: str, digest: str, *, worksheet: b
     return directory / "versions" / code / kind / digest[:12] / f"{digest}.pdf"
 
 
+def sample_directory() -> Path:
+    """Выбирает установленный комплект с собственным индексом и контрольными суммами."""
+    selected = locale(language.get())
+    localized = SAMPLES_DIRECTORY / selected
+    if selected != "ru" and (localized / "reading.json").is_file():
+        return localized
+    return SAMPLES_DIRECTORY
+
+
 def report_sample_asset_file(code: str, *, worksheet: bool = False, version: str | None = None) -> Path | None:
     """Читает опубликованную версию или файл, на который уже ссылается читалка."""
     if sample_product_code(code) is None or (version is not None and not SAMPLE_VERSION.fullmatch(version)):
         return None
     record = _sample_record(code)
+    root = sample_directory()
     digest = record.get("worksheet_sha256" if worksheet else "pdf_sha256")
     if version is not None:
-        stored = sample_release_path(SAMPLES_DIRECTORY, code, version, worksheet=worksheet)
+        stored = sample_release_path(root, code, version, worksheet=worksheet)
         if len(version) == 12:
             matches = list(stored.parent.glob("*.pdf"))
             if len(matches) == 1:
@@ -82,9 +94,9 @@ def report_sample_asset_file(code: str, *, worksheet: bool = False, version: str
     if record.get("versioned") is True:
         if not isinstance(digest, str) or len(digest) != 64 or not SAMPLE_VERSION.fullmatch(digest):
             return None
-        path = sample_release_path(SAMPLES_DIRECTORY, code, digest, worksheet=worksheet)
+        path = sample_release_path(root, code, digest, worksheet=worksheet)
     else:
-        directory = SAMPLES_DIRECTORY / "worksheets" if worksheet else SAMPLES_DIRECTORY
+        directory = root / "worksheets" if worksheet else root
         path = directory / f"{code}.pdf"
     return path if path.is_file() else None
 
@@ -113,7 +125,7 @@ def report_sample_worksheet_url(sample_code: str) -> str | None:
     return f"/report-assets/samples/worksheets/{sample_code}.pdf" if worksheet else None
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=7)
 def _sample_readings(path: Path, _modified_ns: int, _inode: int) -> dict:
     """Кэширует фрагменты до следующего обновления файла."""
     try:
@@ -125,7 +137,7 @@ def _sample_readings(path: Path, _modified_ns: int, _inode: int) -> dict:
 
 def _sample_record(product_code: str) -> dict:
     """Читает описание опубликованного PDF с учётом замены файла индекса."""
-    index = SAMPLES_DIRECTORY / "reading.json"
+    index = sample_directory() / "reading.json"
     try:
         stat = index.stat()
     except OSError:

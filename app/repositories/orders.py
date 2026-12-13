@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.localization import language, locale
 from app.models.order import Order
 
 
@@ -72,6 +73,7 @@ class OrderRepository:
     ) -> Order:
         """Русский комментарий: функция `create` в `app/repositories/orders.py`; объясняет назначение блока, его безопасную роль и проверяемое поведение MVP."""
         order = Order(
+            report_language=locale(language.get()),
             bot_id=bot_id,
             user_id=user_id,
             product_id=product_id,

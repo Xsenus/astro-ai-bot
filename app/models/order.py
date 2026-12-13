@@ -25,6 +25,7 @@ class Order(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     bot_id: Mapped[int] = mapped_column(ForeignKey("bots.id", ondelete="CASCADE"), nullable=False, index=True)
+    report_language: Mapped[str | None] = mapped_column(String(2), nullable=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), nullable=False, index=True)
     birth_profile_id: Mapped[int | None] = mapped_column(ForeignKey("birth_profiles.id", ondelete="SET NULL"), nullable=True, index=True)
     partner_profile_id: Mapped[int | None] = mapped_column(

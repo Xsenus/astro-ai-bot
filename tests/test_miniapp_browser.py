@@ -1,15 +1,24 @@
 """Проверка старта Mini App и перехода к анкете в мобильном Chromium без доступа в Сеть."""
 
+import os
 from urllib.parse import urlsplit
 
 import httpx
+import pytest
 from playwright.async_api import async_playwright
 
 from app.database import get_session
 from app.main import create_app
 
 
-async def test_catalog_and_profile_in_mobile_chromium(session, seeded_bot):
+@pytest.mark.parametrize(
+    ("locale", "titles"),
+    [
+        ("ru-RU", ("Финансы", "Отношения", "Соляр на год")),
+        ("en-US", ("Finances", "Relationships", "Solar return")),
+    ],
+)
+async def test_catalog_and_profile_in_mobile_chromium(session, seeded_bot, locale, titles):
     """Загружает HTML, стили, сборку JS и настоящий каталог исключительно через локальный ASGI."""
     app = create_app()
 
@@ -42,17 +51,18 @@ async def test_catalog_and_profile_in_mobile_chromium(session, seeded_bot):
             )
 
         async with async_playwright() as playwright:
-            browser = await playwright.chromium.launch()
+            browser = await playwright.chromium.launch(
+                executable_path=os.getenv("ASTRO_QA_CHROMIUM")
+            )
             try:
-                page = await browser.new_page(viewport={"width": 390, "height": 844})
+                page = await browser.new_page(viewport={"width": 390, "height": 844}, locale=locale)
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 await page.route("**/*", local_only)
                 await page.goto(f"{origin}/miniapp/{seeded_bot.id}")
                 cards = page.locator("#products h3")
-                await cards.filter(has_text="Финансы").first.wait_for(state="visible")
-                assert {"Финансы", "Отношения", "Соляр на год"} <= set(
-                    await cards.all_text_contents()
-                )
+                await cards.filter(has_text=titles[0]).first.wait_for(state="visible")
+                assert set(titles) <= set(await cards.all_text_contents())
+                assert await page.locator("html").get_attribute("lang") == locale.split("-")[0]
                 assert await page.locator("body").get_attribute("data-theme") == "planets"
                 assert "/report-assets/sky.css" in assets
                 compare = page.locator('[data-panel="report-comparison"]')
