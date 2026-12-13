@@ -1131,7 +1131,8 @@
       "category": "bot",
       "evidence_level": "direct",
       "test_files": [
-        "tests/test_interface_languages.py"
+        "tests/test_interface_languages.py",
+        "tests/test_stage7_7_legacy_wrappers_and_utils.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },

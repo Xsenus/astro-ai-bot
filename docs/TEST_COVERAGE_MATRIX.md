@@ -99,7 +99,7 @@ unmapped:            0
 | `app/bot/keyboards/__init__.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/bot/keyboards/main.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_chunked_runner.py` |
 | `app/bot/keyboards/products.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
-| `app/bot/languages.py` | `bot` | `direct` | `tests/test_interface_languages.py` |
+| `app/bot/languages.py` | `bot` | `direct` | `tests/test_interface_languages.py`, `tests/test_stage7_7_legacy_wrappers_and_utils.py` |
 | `app/bot/middlewares/__init__.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/bot/middlewares/bot_context.py` | `bot` | `direct` | `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_interface_languages.py`, `tests/test_interface_themes.py` |
 | `app/bot/middlewares/database.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_chunked_runner.py` |

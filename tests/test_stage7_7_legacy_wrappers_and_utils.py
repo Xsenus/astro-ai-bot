@@ -18,6 +18,7 @@ import pytest
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from app.bot.helpers import get_or_create_user_from_telegram, user_from_callback, user_from_message
+from app.bot.languages import localize_update
 from app.bot.middlewares.bot_context import BotContextMiddleware
 from app.bot.middlewares.database import DatabaseSessionMiddleware
 from app.bot.middlewares.logging import UpdateLoggingMiddleware
@@ -114,11 +115,11 @@ async def test_dispatcher_setup_and_compat_imports(session):
 
     maker = async_sessionmaker(session.bind, expire_on_commit=False)
     dispatcher = setup_dispatcher(Dispatcher(), bot_id=1, session_factory=maker)
-    assert [type(middleware) for middleware in dispatcher.update.outer_middleware][-3:] == [
-        DatabaseSessionMiddleware,
-        BotContextMiddleware,
-        UpdateLoggingMiddleware,
-    ]
+    database, tenant, language, logging = list(dispatcher.update.outer_middleware)[-4:]
+    assert type(database) is DatabaseSessionMiddleware
+    assert type(tenant) is BotContextMiddleware
+    assert language is localize_update
+    assert type(logging) is UpdateLoggingMiddleware
     assert dispatcher.sub_routers
     assert CompatPaymentProviderManager is PaymentProviderManager
     assert PDFGeneratorFromPackage is PDFGenerator
