@@ -15,7 +15,11 @@ Environment=ASTRO_ROLLING_CURRENT=/opt/astropocherk/current
 Environment=PYTHONDONTWRITEBYTECODE=1
 RuntimeDirectory=astropocherk
 RuntimeDirectoryMode=0700
+# Остановка одного экземпляра не должна удалить сокет соседа и общий workers.lock.
+RuntimeDirectoryPreserve=yes
+ExecStartPre=/usr/bin/rm -f /run/astropocherk/%i.sock /run/astropocherk/%i.active
 ExecStart=/opt/astropocherk/venv/bin/python -m uvicorn app.main:app --uds /run/astropocherk/%i.sock --workers 1 --no-access-log --no-proxy-headers
+ExecStopPost=/usr/bin/rm -f /run/astropocherk/%i.sock /run/astropocherk/%i.active
 Restart=on-failure
 RestartSec=5s
 TimeoutStopSec=180s
