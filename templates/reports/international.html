@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="{{ 'zh-Hans' if book.code == 'zh' else book.code }}">
+<meta charset="utf-8"><title>{{ book.title }}</title>
+<style>
+@page {size:A4; margin:0}
+{% if font %}@font-face{font-family:NotoReport;src:url("data:font/ttf;base64,{{ font }}") format("truetype");font-weight:100 900}{% endif %}
+*{box-sizing:border-box}
+body{margin:0;color:#192547;font:12pt/1.46 Arial,NotoReport,"Noto Sans CJK SC","Noto Sans CJK JP",sans-serif;print-color-adjust:exact}
+section{height:296.8mm;padding:16mm 16mm 17mm;position:relative;break-after:page;background:linear-gradient(145deg,#fff 55%,#f0f1ff)}
+section:last-child{break-after:auto}
+header,footer{display:flex;gap:6mm;justify-content:space-between;align-items:center;font-size:10pt;color:#544c75}
+header{padding-bottom:4mm;border-bottom:1px solid #ddd9eb}
+b{letter-spacing:.09em;font-size:10pt}
+footer{position:absolute;bottom:10mm;left:16mm;right:16mm}
+.cover{background:#10192f;color:#fff;display:flex;flex-direction:column;padding-top:20mm}
+.cover header,.cover footer{color:#afe9ed;border-color:#43516f}
+.hero{margin:13mm -16mm 11mm}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1{font-size:32pt;line-height:1.15;max-width:170mm;letter-spacing:-.025em}
+h2{font-size:24pt;line-height:1.2;margin:10mm 0 7mm;letter-spacing:-.02em}
+h3{font-size:13pt;line-height:1.27;margin-bottom:2mm;color:#443582}
+.cover p{font-size:15pt;margin-top:7mm;color:#beebef}
+.cover small{color:#ccd7ee;font-size:11pt;margin-top:4mm}
+.cover aside{color:#d4d8f2;font-size:11pt;margin-top:auto;margin-bottom:10mm}
+article{margin-top:4mm;background:#f1eefb;border-radius:4mm;padding:5mm 6mm;break-inside:avoid}
+article:nth-of-type(even){background:#e4f5f4}
+.lead{border-left:3px solid #c16d34;padding-left:4mm;margin-bottom:6mm}
+.table article{display:grid;grid-template-columns:40% 1fr;padding:3.6mm 5mm;margin-top:2mm}
+.table h3{margin:0}
+.journal article{background:transparent;padding:4mm 0}
+.lines{height:65mm;background:repeating-linear-gradient(transparent 0 12.7mm,#b5bed7 12.7mm 13mm)}
+.exercise article{padding:7mm 6mm;margin-top:6mm}
+.vignette{margin:7mm auto 0;max-width:105mm}
+a{color:#473396}
+</style>
+{% if not book.worksheet %}
+<section class="cover">
+<header><b>ASTROPOCHERK</b><span>{{ w.demo if book.sample else w.guide }}</span></header>
+<div class="hero">{{ cover_art }}</div>
+<h1>{{ book.title }}</h1>
+<p>{{ profile.name }}{% if profile.partner_name %} · {{ profile.partner_name }}{% endif %}</p>
+<small>{{ profile.birth_date or '' }}{% if profile.birth_time %} · {{ profile.birth_time|string|truncate(5, true, '', 0) }}{% endif %}{% if profile.birth_city %} · {{ profile.birth_city }}{% endif %}</small>
+<aside>{{ w.note }}</aside>
+<footer><span>ASTROPOCHERK.RU</span><b>{{ book.code|upper }} / 01</b></footer>
+</section>
+{% endif %}
+{% for page in book.pages %}
+<section class="{{ page.kind }}">
+<header><b>ASTROPOCHERK</b><span>{{ book.title }}</span></header>
+<h2>{{ page.heading }}</h2>
+{% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+{% for label, text in page.rows %}
+<article><h3>{{ label }}</h3><p>{{ text }}</p>{% if page.kind == 'journal' %}<div class="lines"></div>{% endif %}</article>
+{% endfor %}
+{% if page.kind == 'exercise' %}<div class="vignette">{{ closing_art }}</div>{% endif %}
+<footer><span>{% if practice_link and practice_link.url %}<a href="{{ practice_link.url }}">{{ w.follow }}</a>{% else %}{{ w.demo if book.sample else w.guide }}{% endif %}</span><b>{{ book.code|upper }} / {{ '%02d'|format(loop.index if book.worksheet else loop.index + 1) }}</b></footer>
+</section>
+{% endfor %}
+</html>

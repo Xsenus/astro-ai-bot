@@ -16,6 +16,14 @@
   try { saved = normalize(localStorage.getItem(storageKey)); } catch { /* private browsing */ }
   const initial = normalize(params.get("lang")) || saved || normalize(telegram?.language_code)
     || normalize(navigator.language) || "ru";
+  function persistLanguage(code) {
+    if (area === "admin") return;
+    try {
+      document.cookie = "astro_lang=" + code + "; Path=/; Max-Age=31536000; SameSite=Lax" +
+        (location.protocol === "https:" ? "; Secure" : "");
+    } catch { /* WebView without cookies */ }
+  }
+  persistLanguage(initial);
   const select = document.createElement("select");
   select.setAttribute("aria-label", "Язык / Language");
   select.setAttribute("translate", "no");
@@ -25,10 +33,19 @@
     select.append(option);
   }
   mount.append(select);
+  document.addEventListener("click", event => {
+    const anchor = event.target.closest?.("a[href]");
+    if (!anchor || area === "admin") return;
+    const url = new URL(anchor.href, location.href);
+    if (url.origin !== location.origin || !url.pathname.startsWith("/report-assets/samples/")) return;
+    if (select.value === "ru") url.searchParams.delete("lang");
+    else url.searchParams.set("lang", select.value);
+    anchor.href = url.href;
+  }, true);
   const note = document.querySelector("[data-language-note]");
   const originals = new WeakMap();
   const omitted = "script,style,noscript,code,pre,textarea,[contenteditable],[translate=no],[data-astro-language],option:not([value]),[data-personal]";
-  const sourceNote = "Отчёты, образцы PDF и условия покупки пока на русском языке.";
+  const sourceNote = "Отчёты и образцы PDF доступны на выбранном языке. Оригинал условий покупки — на русском.";
   const observer = new MutationObserver(records => {
     for (const record of records) {
       if (record.type === "childList") record.addedNodes.forEach(apply);
@@ -94,6 +111,7 @@
           mount.setAttribute("title", "Не удалось загрузить язык / Language unavailable");
           mount.dataset.error = "!";
         }
+        persistLanguage(current);
         return;
       }
     }
@@ -103,6 +121,7 @@
     mount.removeAttribute("title");
     words = catalog;
     current = code;
+    persistLanguage(code);
     document.documentElement.lang = code === "zh" ? "zh-Hans" : code;
     if (note) {
       note.hidden = code === "ru";

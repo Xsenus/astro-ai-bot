@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "stage": "7.16",
-  "python_files": 529,
+  "python_files": 533,
   "docs_markdown_files": 59,
   "required_docs_missing": [],
   "tests": {
-    "test_files": 99,
-    "test_functions": 715
+    "test_files": 100,
+    "test_functions": 718
   },
   "response_catalog": {
     "messages": 74051,

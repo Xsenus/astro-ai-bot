@@ -8,6 +8,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from starlette.middleware.sessions import SessionMiddleware
+from app.localization import LanguageMiddleware
 
 from app.admin_panel.routes import router as admin_router
 from app.api.report_assets import ReportAssets
@@ -128,6 +129,7 @@ def create_app() -> FastAPI:
     app = FastAPI(title=settings.app_name, debug=settings.debug, lifespan=lifespan)
     app.state.webhook_fsm = {}
     app.state.trial_pdf_slot = asyncio.Lock()
+    app.add_middleware(LanguageMiddleware)
     app.add_middleware(
         SessionMiddleware,
         secret_key=settings.admin_session_secret,

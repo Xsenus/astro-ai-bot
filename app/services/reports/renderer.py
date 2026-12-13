@@ -29,6 +29,7 @@ from app.services.reports.chart_figure import (
 )
 from app.services.reports.child_observations import child_comparison_example, child_observation_practice
 from app.services.reports.finance_focus import FINANCE_PRODUCT
+from app.services.reports.international import report_font, vocabulary
 from app.services.reports.month_journal import (
     has_report_year,
     previous_months_by_number,
@@ -102,6 +103,12 @@ class ReportRenderer:
         selected = visual_theme if visual_theme is not None else theme.pdf_theme
         if selected not in THEME_KEYS:
             selected = AUTOMATIC_COVER_THEMES[int(seed[:8], 16) % len(AUTOMATIC_COVER_THEMES)]
+        if book := (chart_data or {}).get("edition"):
+            return self.env.get_template("international.html").render(
+                book=book, w=vocabulary(book["code"]), profile=profile, font=report_font(book["code"]),
+                cover_art=celestial_art(selected, seed), closing_art=closing_art(selected, seed),
+                practice_link=practice_link,
+            )
         template_name = PRODUCT_TEMPLATE_MAP.get(product_code, "free_mini_report.html")
         template = self.env.get_template(template_name)
         comparison = (chart_data or {}).get("comparison")
@@ -352,6 +359,8 @@ class ReportRenderer:
             {field: section[field] for field in ("heading", "paragraphs", "bullets")}
             for section in self.build_sections(content_text, paired=bool(snapshot.get("comparison")))
         ]
+        if snapshot.get("edition"):
+            return chapters
         if career := snapshot.get("career_worksheet"):
             chapters.append({
                 "heading": career["title"], "paragraphs": [career["setup"]],

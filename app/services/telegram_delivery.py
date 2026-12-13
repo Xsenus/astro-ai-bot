@@ -451,7 +451,7 @@ class TelegramDeliveryService:
             await bot.send_document(
                 telegram_id,
                 FSInputFile(str(path)),
-                caption="Готово! Отправляю твой персональный отчёт PDF.",
+                caption=report.title if (report.chart_data or {}).get("edition") else "Готово! Отправляю твой персональный отчёт PDF.",
                 **({"reply_markup": keyboard} if keyboard else {}),
             )
             return True

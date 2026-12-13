@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "summary": {
-    "source_module_count": 321,
-    "test_file_count": 99,
-    "direct_count": 318,
+    "source_module_count": 322,
+    "test_file_count": 100,
+    "direct_count": 319,
     "domain_count": 3,
     "global_quality_gate_count": 0,
     "unmapped_count": 0
@@ -564,8 +564,8 @@
         "tests/test_interface_themes.py",
         "tests/test_local_ephemeris.py",
         "tests/test_miniapp_checkout.py",
-        "tests/test_report_trials_telegram.py",
-        "tests/test_sky.py"
+        "tests/test_report_languages.py",
+        "tests/test_report_trials_telegram.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -655,6 +655,7 @@
       "evidence_level": "direct",
       "test_files": [
         "tests/test_audit_cost_minimization.py",
+        "tests/test_report_languages.py",
         "tests/test_stage4_payments.py",
         "tests/test_stage7_6_api_helpers_catalog.py",
         "tests/test_stage7_8_catalog_and_admin_quality.py",
@@ -1132,6 +1133,7 @@
       "evidence_level": "direct",
       "test_files": [
         "tests/test_interface_languages.py",
+        "tests/test_report_languages.py",
         "tests/test_stage7_7_legacy_wrappers_and_utils.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
@@ -1333,7 +1335,8 @@
       "category": "localization",
       "evidence_level": "direct",
       "test_files": [
-        "tests/test_interface_languages.py"
+        "tests/test_interface_languages.py",
+        "tests/test_report_languages.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -3412,6 +3415,7 @@
       "category": "services/payments",
       "evidence_level": "direct",
       "test_files": [
+        "tests/test_report_languages.py",
         "tests/test_stage4_payments.py",
         "tests/test_stage7_7_branch_hardening.py",
         "tests/test_stage7_7_catalog_expansion.py",
@@ -4007,6 +4011,16 @@
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
     {
+      "module": "app/services/reports/international.py",
+      "category": "services/reports",
+      "evidence_level": "direct",
+      "test_files": [
+        "tests/test_interface_languages.py",
+        "tests/test_report_languages.py"
+      ],
+      "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
+    },
+    {
       "module": "app/services/reports/mini_practice.py",
       "category": "services/reports",
       "evidence_level": "direct",
@@ -4447,10 +4461,10 @@
         "tests/test_local_ephemeris.py",
         "tests/test_miniapp_checkout.py",
         "tests/test_practice_schedule_telegram.py",
+        "tests/test_report_languages.py",
         "tests/test_report_trials_telegram.py",
         "tests/test_sample_publication.py",
-        "tests/test_sample_rendering.py",
-        "tests/test_sky.py"
+        "tests/test_sample_rendering.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -4948,6 +4962,7 @@
       "category": "utils",
       "evidence_level": "direct",
       "test_files": [
+        "tests/test_report_languages.py",
         "tests/test_stage4_payments.py",
         "tests/test_stage7_7_branch_hardening.py",
         "tests/test_stage7_7_catalog_expansion.py",

@@ -6,6 +6,9 @@ from contextvars import ContextVar
 from functools import lru_cache
 from pathlib import Path
 
+from starlette.requests import Request
+from starlette.types import ASGIApp, Receive, Scope, Send
+
 LANGUAGES = {
     "ru": "Русский",
     "en": "English",
@@ -17,7 +20,29 @@ LANGUAGES = {
 }
 language = ContextVar("interface_language", default="ru")
 LOCALES = Path(__file__).resolve().parent / "locales"
-NOTICE = "Отчёты, образцы PDF и условия покупки пока на русском языке."
+NOTICE = "Отчёты и образцы PDF доступны на выбранном языке. Оригинал условий покупки — на русском."
+
+
+class LanguageMiddleware:
+    """Передаёт язык витрины только в рамках текущего HTTP-запроса."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        """Сохраняет приложение без изменяемого состояния пользователя."""
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        """Отделяет заказы сайта от обновлений Telegram и фоновой выдачи."""
+        if scope["type"] != "http" or not scope["path"].startswith(("/shop/", "/miniapp/", "/report-assets/samples/")):
+            return await self.app(scope, receive, send)
+        request = Request(scope)
+        selected = request.headers.get("x-astro-language") or request.cookies.get("astro_lang")
+        if scope["path"].startswith("/report-assets/samples/"):
+            selected = request.query_params.get("lang", selected)
+        token = language.set(locale(selected))
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            language.reset(token)
 
 
 def locale(value: str | None, fallback: str = "ru") -> str:
