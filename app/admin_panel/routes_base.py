@@ -27,6 +27,7 @@ from app.services.admin.secrets import decrypt_json, encrypt_json, mask_secret
 from app.services.ai.mock_provider import MockAIProvider
 from app.services.bots.token_crypto import TokenCrypto
 from app.services.payments.cryptopay import CRYPTO_PAY_PROVIDERS
+from app.services.payments.yookassa_provider import YOOKASSA_METHODS
 from app.services.payments.yoomoney import WALLET, YOOMONEY
 from app.services.reports.catalog import REPORT_EDITIONS
 
@@ -194,8 +195,8 @@ def payment_settings_payload(provider: str, form: dict[str, Any]) -> dict[str, A
         }
     if provider == "yookassa":
         method = str(form.get("payment_method") or "")
-        if method not in {"", "sbp", "yoo_money"}:
-            raise ValueError("Выбери СБП, ЮMoney или способы из настроек магазина.")
+        if method and method not in YOOKASSA_METHODS:
+            raise ValueError("Выбери карту, СБП, ЮMoney или способы из настроек магазина.")
         return {
             "shop_id": form.get("shop_id") or "",
             "secret_key": form.get("secret_key") or "",
@@ -204,7 +205,7 @@ def payment_settings_payload(provider: str, form: dict[str, Any]) -> dict[str, A
             "payment_method": method,
             "web_checkout_enabled": checkbox(form.get("web_checkout_enabled")),
             "web_payment_methods": [
-                key for key in ("sbp", "yoo_money") if checkbox(form.get(f"web_{key}"))
+                key for key in YOOKASSA_METHODS if checkbox(form.get(f"web_{key}"))
             ],
         }
     if provider == "prodamus":

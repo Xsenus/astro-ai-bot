@@ -6,7 +6,7 @@
   "required_docs_missing": [],
   "tests": {
     "test_files": 100,
-    "test_functions": 718
+    "test_functions": 719
   },
   "response_catalog": {
     "messages": 74051,

@@ -34,7 +34,7 @@ from app.services.payments.checkout_terms import purchase_terms_required, purcha
 from app.services.payments.cryptopay import CRYPTO_PAY_PROVIDERS, CryptoPayProvider
 from app.services.payments.manager import PaymentProviderManager
 from app.services.payments.processing import PaymentProcessingService
-from app.services.payments.yookassa_provider import yookassa_remote_enabled
+from app.services.payments.yookassa_provider import YOOKASSA_METHODS, yookassa_remote_enabled
 from app.services.payments.yoomoney import YOOMONEY, wallet_issue
 from app.services.reports.catalog import validate_birth_input_for_product, validate_partner_input
 from app.services.reports.web_trials import find_web_trial
@@ -42,7 +42,7 @@ from app.utils.dates import BirthInputError
 
 
 METHODS = {
-    "sbp": "СБП", "yoo_money": "Кошелёк ЮMoney через ЮKassa",
+    "sbp": "СБП", "bank_card": "Банковская карта", "yoo_money": "Кошелёк ЮMoney через ЮKassa",
     YOOMONEY: "ЮMoney напрямую", "crypto_pay": "Криптовалюта · Crypto Pay",
     "crypto_pay_testnet": "Crypto Pay Testnet · JET",
 }
@@ -93,8 +93,8 @@ async def available_web_methods(session: AsyncSession, bot_id: int) -> dict[str,
             remote = remote_enabled and has_store and (not settings.is_production or not test_mode)
             if simulation or remote:
                 selected = config.get("web_payment_methods", ["sbp", "yoo_money"])
-                # Тестовый магазин ЮKassa поддерживает ЮMoney, а имитация покрывает и СБП.
-                supported = ("yoo_money",) if remote and test_mode else ("sbp", "yoo_money")
+                # В тестовом магазине СБП недоступна. Карты включаются явно.
+                supported = ("bank_card", "yoo_money") if remote and test_mode else YOOKASSA_METHODS
                 for key in supported:
                     if isinstance(selected, list) and key in selected:
                         methods[key] = WebPaymentMethod(key, row, test_mode)
