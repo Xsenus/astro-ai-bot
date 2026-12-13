@@ -1,0 +1,31 @@
+[data-astro-language] {
+  display:inline-flex; align-items:center; gap:.3rem; flex-shrink:0;
+  font:500 .875rem/1.2 system-ui,sans-serif; color:inherit;
+}
+[data-astro-language]::after {content:attr(data-error);color:#ef825b}
+[data-astro-language] select {
+  margin:0; width:auto; min-width:0; max-width:8.6rem; min-height:38px;
+  border:1px solid currentColor; border-radius:1.25rem;
+  font:inherit; color:inherit; background:transparent; padding:.48rem .7rem;
+  cursor:pointer; text-overflow:ellipsis;
+}
+[data-astro-language] option {color:#18132a;background:white}
+[data-astro-language] select:focus-visible {outline:3px solid #879aff;outline-offset:3px}
+.sidebar [data-astro-language] {margin:.5rem 0 .85rem}
+form.card:has([data-astro-language=admin]) {box-sizing:border-box;overflow-wrap:anywhere}
+form.card [data-astro-language=admin] {float:right;margin-bottom:.6rem}
+form.card:has([data-astro-language=admin]) h1 {clear:both}
+[data-language-note]:not([hidden]) {
+  margin:0 auto 1rem; max-width:66ch; padding:10px 15px;
+  border-left:2px solid currentColor; text-align:left; font-size:.89rem; line-height:1.45;
+}
+header:has([data-astro-language]) {flex-wrap:wrap;row-gap:10px}
+html:not([lang=ru]) :is(h1,h2,h3,.action,button,nav a,.btn) {overflow-wrap:anywhere;hyphens:auto}
+html:not([lang=ru]) .hero h1 {font-size:clamp(1.55rem,5.8vw,3.5rem);line-height:1.13}
+@media(max-width:550px) {
+  [data-astro-language] select {max-width:7.3rem;padding:.42rem .35rem}
+  header:has([data-astro-language]) {gap:.6rem}
+  header:has([data-astro-language]) #connection {order:3;font-size:.73rem}
+  header:has([data-astro-language=shop]) a:not(.brand) {order:3}
+  html:not([lang=ru]) nav a {white-space:normal;font-size:.78rem}
+}

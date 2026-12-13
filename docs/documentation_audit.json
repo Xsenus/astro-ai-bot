@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "stage": "7.14",
-  "docs_markdown_files": 58,
+  "docs_markdown_files": 59,
   "critical_docs_checked": 15,
   "missing_from_index_count": 0,
   "findings": [],

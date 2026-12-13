@@ -22,6 +22,7 @@ from app.bot.handlers.sky import SKY_NOW_ACTION
 from app.bot.keyboards.main import BTN_PRODUCTS, BTN_SKY
 from app.bot.keyboards.products import product_price_text, products_keyboard
 from app.config import settings
+from app.localization import NOTICE, language, translate
 from app.models.product import Product
 from app.repositories.products import ProductRepository
 from app.services.payments.stars_checkout import TelegramCheckoutOptions, telegram_checkout_options
@@ -270,6 +271,8 @@ async def send_products_menu(
         keyboard.inline_keyboard.append([trial_menu_button()])
     if paid_products:
         keyboard.inline_keyboard.append([InlineKeyboardButton(text="🎨 Выбрать оформление", callback_data="cover_gallery")])
+    if language.get() != "ru":
+        intro += "\n\n" + translate(NOTICE)
     await message.answer(intro, reply_markup=keyboard)
 
 

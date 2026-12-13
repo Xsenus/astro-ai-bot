@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "stage": "7.16",
-  "python_files": 525,
-  "docs_markdown_files": 58,
+  "python_files": 529,
+  "docs_markdown_files": 59,
   "required_docs_missing": [],
   "tests": {
-    "test_files": 98,
-    "test_functions": 707
+    "test_files": 99,
+    "test_functions": 715
   },
   "response_catalog": {
     "messages": 74051,
@@ -68,6 +68,7 @@
     "DYNAMIC_ANSWER_BUILDER.md",
     "FINAL_QA_AND_PERFECTION_PLAN.md",
     "INCIDENT_ANALYSIS_PLAYBOOK.md",
+    "INTERFACE_LANGUAGES.md",
     "LOCAL_KNOWLEDGE_BASE_SEARCH.md",
     "LOCAL_RESPONSE_DATABASE_EXPANSION.md",
     "OFFLINE_ONLINE_ANALYSIS_ENGINE.md",

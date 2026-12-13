@@ -11,9 +11,9 @@ python scripts/build_test_coverage_matrix.py
 ## Summary
 
 ```text
-source modules:      319
-test files:          98
-direct evidence:     316
+source modules:      321
+test files:          99
+direct evidence:     318
 domain evidence:     3
 global gate only:    0
 unmapped:            0
@@ -43,7 +43,7 @@ unmapped:            0
 | `app/api/report_assets.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/api/routes/__init__.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/api/routes/admin.py` | `api` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_generated_document_contracts.py` |
-| `app/api/routes/bots.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_interface_themes.py` |
+| `app/api/routes/bots.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_interface_languages.py` |
 | `app/api/routes/dev.py` | `api` | `direct` | `tests/test_local_ephemeris.py`, `tests/test_stage5_telegram_runtime.py`, `tests/test_stage7_6_dev_mock_routes.py`, `tests/test_stage7_6_seed_dev_runtime_coverage.py` |
 | `app/api/routes/health.py` | `api` | `direct` | `tests/test_client_and_scenarios.py`, `tests/test_reports_and_admin.py`, `tests/test_stage2_flow.py`, `tests/test_stage7_13_readiness_and_resilience.py` |
 | `app/api/routes/miniapp.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_client_and_scenarios.py` |
@@ -62,8 +62,8 @@ unmapped:            0
 | `app/api/routes/products.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/api/routes/reports.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/api/routes/telegram.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
-| `app/api/routes/users.py` | `api` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_miniapp_checkout.py`, `tests/test_multibot_models.py`, `tests/test_paid_report_resume.py` |
-| `app/api/routes/web_shop.py` | `api` | `direct` | `tests/test_checkout_terms.py`, `tests/test_generated_document_contracts.py`, `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py` |
+| `app/api/routes/users.py` | `api` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_interface_languages.py`, `tests/test_miniapp_checkout.py`, `tests/test_multibot_models.py` |
+| `app/api/routes/web_shop.py` | `api` | `direct` | `tests/test_checkout_terms.py`, `tests/test_generated_document_contracts.py`, `tests/test_interface_languages.py`, `tests/test_interface_themes.py` |
 | `app/api/routes/web_shop_base.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/api/routes/web_shop_calendar.py` | `api` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py`, `tests/test_generated_document_contracts.py` |
 | `app/api/routes/web_shop_catalog.py` | `api` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_client_and_scenarios.py`, `tests/test_generated_document_contracts.py` |
@@ -99,8 +99,9 @@ unmapped:            0
 | `app/bot/keyboards/__init__.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/bot/keyboards/main.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_chunked_runner.py` |
 | `app/bot/keyboards/products.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
+| `app/bot/languages.py` | `bot` | `direct` | `tests/test_interface_languages.py` |
 | `app/bot/middlewares/__init__.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
-| `app/bot/middlewares/bot_context.py` | `bot` | `direct` | `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py` |
+| `app/bot/middlewares/bot_context.py` | `bot` | `direct` | `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_interface_languages.py`, `tests/test_interface_themes.py` |
 | `app/bot/middlewares/database.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_chunked_runner.py` |
 | `app/bot/middlewares/logging.py` | `bot` | `direct` | `tests/test_stage7_6_api_helpers_catalog.py`, `tests/test_stage7_7_legacy_wrappers_and_utils.py` |
 | `app/bot/mock_flow.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
@@ -112,6 +113,7 @@ unmapped:            0
 | `app/bot/states/birth_profile.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/config.py` | `config` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/database.py` | `database` | `direct` | `tests/test_aspect_notes.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_chunked_runner.py` |
+| `app/localization.py` | `localization` | `direct` | `tests/test_interface_languages.py` |
 | `app/main.py` | `main` | `direct` | `tests/test_aspect_notes.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_chunked_runner.py` |
 | `app/models/__init__.py` | `models` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/models/admin_log.py` | `models` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_generated_document_contracts.py` |
@@ -143,21 +145,21 @@ unmapped:            0
 | `app/models/user.py` | `models` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/repositories/__init__.py` | `repositories` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/repositories/birth_profiles.py` | `repositories` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
-| `app/repositories/bots.py` | `repositories` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_interface_themes.py` |
+| `app/repositories/bots.py` | `repositories` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_interface_languages.py` |
 | `app/repositories/orders.py` | `repositories` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/repositories/payments.py` | `repositories` | `direct` | `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_miniapp_checkout.py`, `tests/test_miniapp_order_history.py` |
 | `app/repositories/products.py` | `repositories` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/repositories/prompts.py` | `repositories` | `direct` | `tests/test_stage3_admin.py`, `tests/test_stage6_ai_reports.py`, `tests/test_stage7_7_branch_hardening.py`, `tests/test_stage7_7_deep_quality_coverage.py` |
 | `app/repositories/reports.py` | `repositories` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
-| `app/repositories/users.py` | `repositories` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_miniapp_checkout.py`, `tests/test_multibot_models.py`, `tests/test_paid_report_resume.py` |
+| `app/repositories/users.py` | `repositories` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_interface_languages.py`, `tests/test_miniapp_checkout.py`, `tests/test_multibot_models.py` |
 | `app/schemas/__init__.py` | `schemas` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/schemas/admin.py` | `schemas` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_generated_document_contracts.py` |
-| `app/schemas/bots.py` | `schemas` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_interface_themes.py` |
+| `app/schemas/bots.py` | `schemas` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_interface_languages.py` |
 | `app/schemas/orders.py` | `schemas` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/schemas/payments.py` | `schemas` | `direct` | `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_miniapp_checkout.py`, `tests/test_miniapp_order_history.py` |
 | `app/schemas/products.py` | `schemas` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/schemas/reports.py` | `schemas` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
-| `app/schemas/users.py` | `schemas` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_miniapp_checkout.py`, `tests/test_multibot_models.py`, `tests/test_paid_report_resume.py` |
+| `app/schemas/users.py` | `schemas` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_interface_languages.py`, `tests/test_miniapp_checkout.py`, `tests/test_multibot_models.py` |
 | `app/seed.py` | `seed` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/services/__init__.py` | `services/__init__` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/services/admin/__init__.py` | `services/admin` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
@@ -225,7 +227,7 @@ unmapped:            0
 | `app/services/bot_flow.py` | `services/bot_flow` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_house_review_reminders.py` |
 | `app/services/bots/__init__.py` | `services/bots` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/services/bots/appearance.py` | `services/bots` | `direct` | `tests/test_interface_themes.py` |
-| `app/services/bots/bot_manager.py` | `services/bots` | `direct` | `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_mini_practice.py`, `tests/test_miniapp_checkout.py` |
+| `app/services/bots/bot_manager.py` | `services/bots` | `direct` | `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_interface_languages.py`, `tests/test_mini_practice.py` |
 | `app/services/bots/bot_registry.py` | `services/bots` | `direct` | `tests/test_stage5_telegram_runtime.py`, `tests/test_stage7_7_branch_hardening.py`, `tests/test_stage7_8_runtime_branch_coverage.py` |
 | `app/services/bots/session_factory.py` | `services/bots` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/services/bots/telegram_settings.py` | `services/bots` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
@@ -240,7 +242,7 @@ unmapped:            0
 | `app/services/payments/cryptopay.py` | `services/payments` | `direct` | `tests/test_miniapp_checkout.py`, `tests/test_web_shop.py` |
 | `app/services/payments/cryptopay_testnet.py` | `services/payments` | `direct` | `tests/test_miniapp_checkout.py`, `tests/test_web_shop.py` |
 | `app/services/payments/flow.py` | `services/payments` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_house_review_reminders.py` |
-| `app/services/payments/manager.py` | `services/payments` | `direct` | `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_mini_practice.py`, `tests/test_miniapp_checkout.py` |
+| `app/services/payments/manager.py` | `services/payments` | `direct` | `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_interface_languages.py`, `tests/test_mini_practice.py` |
 | `app/services/payments/mock_flow.py` | `services/payments` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/services/payments/mock_provider.py` | `services/payments` | `direct` | `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_chunked_runner.py` |
 | `app/services/payments/payment_provider_manager.py` | `services/payments` | `direct` | `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_chunked_runner.py` |
@@ -337,11 +339,11 @@ unmapped:            0
 | `app/services/telegram/__init__.py` | `services/telegram` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/services/telegram/api_session.py` | `services/telegram` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/services/telegram/delivery.py` | `services/telegram` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_finance_measurements.py` |
-| `app/services/telegram/dry_run.py` | `services/telegram` | `direct` | `tests/test_first_step_feedback.py`, `tests/test_mini_practice.py`, `tests/test_personal_month_telegram.py`, `tests/test_personal_report_month_reference.py` |
+| `app/services/telegram/dry_run.py` | `services/telegram` | `direct` | `tests/test_first_step_feedback.py`, `tests/test_interface_languages.py`, `tests/test_mini_practice.py`, `tests/test_personal_month_telegram.py` |
 | `app/services/telegram/report_actions.py` | `services/telegram` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/services/telegram_delivery.py` | `services/telegram_delivery` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py` |
 | `app/utils/__init__.py` | `utils` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
-| `app/utils/dates.py` | `utils` | `direct` | `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_personal_report_month_reference.py`, `tests/test_practice_queue_telegram.py` |
+| `app/utils/dates.py` | `utils` | `direct` | `tests/test_interface_languages.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py`, `tests/test_personal_report_month_reference.py` |
 | `app/utils/files.py` | `utils` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_chunked_runner.py`, `tests/test_generated_document_contracts.py`, `tests/test_miniapp_checkout.py` |
 | `app/utils/money.py` | `utils` | `direct` | `tests/test_miniapp_checkout.py`, `tests/test_stage3_admin.py`, `tests/test_stage7_7_branch_hardening.py`, `tests/test_stage7_7_legacy_wrappers_and_utils.py` |
 | `app/utils/security.py` | `utils` | `direct` | `tests/test_stage4_payments.py`, `tests/test_stage7_7_branch_hardening.py`, `tests/test_stage7_7_catalog_expansion.py`, `tests/test_stage7_7_legacy_wrappers_and_utils.py` |

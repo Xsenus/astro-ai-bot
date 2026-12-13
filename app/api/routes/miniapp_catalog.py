@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.routes.miniapp_base import ASSETS, MONTH_PATTERN, SKY_DATE_PATTERN, get_miniapp_bot
 from app.config import settings
+from app.localization import LANGUAGES, LOCALES
 from app.database import get_session
 from app.services.bots.appearance import interface_theme
 from app.models.bot import Bot
@@ -95,6 +96,11 @@ def client_script() -> tuple[bytes, str]:
 @router.get("/assets/{filename}", include_in_schema=False)
 def miniapp_asset(filename: str, request: Request):
     """Отдаёт стили и скрипт приложения из ограниченного списка."""
+    if filename in {"language.js", "language.css"} or filename in {
+        f"locale-{code}.json" for code in LANGUAGES if code != "ru"
+    }:
+        path = LOCALES / filename[7:] if filename.startswith("locale-") else ASSETS / filename
+        return FileResponse(path, headers={"Cache-Control": "public, no-cache", "X-Content-Type-Options": "nosniff"})
     if filename == "miniapp.js":
         content, etag = client_script()
         headers = {"ETag": etag, "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff"}

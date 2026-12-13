@@ -21,6 +21,7 @@ from app.bot.keyboards.products import (
     SavedFinanceCheckoutChoice, TrialCheckoutChoice, chat_payment_url, open_order_keyboard, payment_keyboard, price_text,
 )
 from app.config import settings
+from app.localization import NOTICE, language, translate
 from app.models.birth_profile import BirthProfile
 from app.models.product import Product
 from app.models.saved_report_trial import SavedReportTrial
@@ -144,8 +145,11 @@ async def _show_purchase_terms(
         "source_trial_id": source_trial_id,
     })
     await state.set_state(PurchaseTermsStates.confirming)
+    confirmation = "Прочитай условия покупки и подтверди согласие, чтобы продолжить оформление."
+    if language.get() != "ru":
+        confirmation = translate(NOTICE) + "\n\n" + translate(confirmation)
     await message.answer(
-        "Прочитай условия покупки и подтверди согласие, чтобы продолжить оформление.",
+        confirmation,
         reply_markup=InlineKeyboardMarkup(inline_keyboard=[
             [InlineKeyboardButton(text="Условия покупки", url=url)],
             [InlineKeyboardButton(text="Принимаю условия", callback_data=f"purchase_terms:{token}")],

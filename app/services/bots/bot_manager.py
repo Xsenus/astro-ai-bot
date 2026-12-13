@@ -17,6 +17,7 @@ from aiogram.types import Update
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from app.bot.handlers import build_root_router
+from app.bot.languages import localize_request, localize_update
 from app.bot.middlewares.bot_context import BotContextMiddleware
 from app.bot.middlewares.database import DatabaseSessionMiddleware
 from app.bot.middlewares.logging import UpdateLoggingMiddleware
@@ -311,11 +312,14 @@ class BotManager:
         token = registered.token or DRY_RUN_TOKEN
         session_options = {"session": DryRunTelegramSession()} if dry_run else telegram_session_options()
         try:
-            return AiogramBot(
+            client = AiogramBot(
                 token=token,
                 default=DefaultBotProperties(parse_mode=settings.telegram_default_parse_mode or None),
                 **session_options,
             )
+            if hasattr(client.session, "middleware"):
+                client.session.middleware(localize_request)
+            return client
         except Exception as exc:  # noqa: BLE001
             if not dry_run:
                 raise
@@ -334,6 +338,7 @@ class BotManager:
         )
         dispatcher.update.outer_middleware(DatabaseSessionMiddleware(self.session_factory))
         dispatcher.update.outer_middleware(BotContextMiddleware(bot_id, self.session_factory))
+        dispatcher.update.outer_middleware(localize_update)
         dispatcher.update.outer_middleware(UpdateLoggingMiddleware())
         dispatcher.include_router(build_root_router())
         return dispatcher

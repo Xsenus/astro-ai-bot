@@ -215,6 +215,7 @@ async def anonymize_user(user_id: int, request: Request, csrf_token: str = Form(
     user.web_session_digest = None
     user.username = None
     user.first_name = "Удалён"
+    user.interface_language = None
     user.last_name = None
     await log_admin_action(session, admin_username=admin_username, action="anonymize_user", entity_type="user", entity_id=user.id, bot_id=user.bot_id, request=request)
     await session.commit()

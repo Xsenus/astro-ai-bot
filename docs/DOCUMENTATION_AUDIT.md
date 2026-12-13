@@ -3,7 +3,7 @@
 Документ подтверждает наличие ключевых runbook, security, AI, QA и catalog-документов.
 
 - Stage: `7.14`
-- Markdown docs: `58`
+- Markdown docs: `59`
 - Critical docs checked: `15`
 - Missing from index warnings: `0`
 - Passed: `true`

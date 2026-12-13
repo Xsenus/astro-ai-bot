@@ -11,6 +11,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.bot.handlers.common import ensure_telegram_user, get_bot, is_shared_chat
+from app.bot.languages import choose_language, language_button, set_language
+from app.localization import NOTICE, language, translate
 from app.bot.handlers.mini_practice import linked_mini_week
 from app.bot.handlers.my_reports import send_linked_chart_practice, send_linked_report_plan, send_my_reports
 from app.bot.handlers.payments import send_linked_order_payment
@@ -176,6 +178,7 @@ async def start(message: Message, state: FSMContext, bot_id: int, session: Async
         InlineKeyboardButton(text="📖 Примеры PDF", callback_data="report_samples"),
         InlineKeyboardButton(text=BTN_SKY, callback_data=SKY_NOW_ACTION),
     ])
+    rows.append([language_button()])
     if privacy := purchase_terms_url(getattr(bot, "privacy_url", None)):
         rows.append([InlineKeyboardButton(text="Как используются данные", url=privacy)])
     if (button := app_button(bot_id)) and getattr(getattr(message, "chat", None), "type", "") == "private":
@@ -185,6 +188,8 @@ async def start(message: Message, state: FSMContext, bot_id: int, session: Async
         return
     await state.set_state(BirthProfileStates.name)
     welcome = bot.welcome_text or DEFAULT_WELCOME
+    if language.get() != "ru":
+        welcome = translate(DEFAULT_WELCOME) + "\n\n" + translate(NOTICE)
     await welcome_card(message, session, bot_id, welcome, rows)
     await message.answer(NAME_PROMPT, reply_markup=main_menu_keyboard())
 
@@ -266,6 +271,8 @@ def build_router() -> Router:
     """Русский комментарий: функция `build_router` в `app/bot/handlers/start.py`; объясняет назначение блока, его безопасную роль и проверяемое поведение MVP."""
     router = Router(name="start")
     router.message.register(start, CommandStart())
+    router.message.register(choose_language, Command("language", "lang"))
+    router.callback_query.register(set_language, F.data.startswith("locale:"))
     router.message.register(open_app, Command("app", "miniapp"))
     router.message.register(open_app, F.text == BTN_APP)
     router.callback_query.register(welcome_shortcut, F.data == "welcome:products")

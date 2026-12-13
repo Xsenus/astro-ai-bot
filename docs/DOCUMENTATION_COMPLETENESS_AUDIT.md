@@ -9,7 +9,7 @@ python scripts/documentation_completeness_audit.py
 ## Summary
 
 ```text
-markdown docs: 58
+markdown docs: 59
 json docs:     20
 errors:        0
 warnings:      0

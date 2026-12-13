@@ -42,6 +42,7 @@ map "$request_method:$uri" $astro_public_route {
     "~^PUT:/miniapp/[0-9]+/reports/[0-9]+/reading-aspect-notes/[a-f0-9]{16}(/reminder)?$" 1;
     "~^(GET|HEAD):/miniapp/[0-9]+/reports/[0-9]+/reading-house-notes/[a-f0-9]{24}/review\.ics$" 1;
     ~^(GET|HEAD):/miniapp/assets/miniapp\.(css|js)$ 1;
+    ~^(GET|HEAD):/miniapp/assets/(language\.(css|js)|locale-(en|de|zh|ja|fr|es)\.json)$ 1;
 
     ~^(GET|HEAD):/shop/[0-9]+(/orders/[0-9]+(/(pdf|practice(-calendar\.ics|-results\.txt)?|solar-calendar\.ics))?)?$ 1;
     ~^(GET|HEAD|POST):/shop/[0-9]+/products/[0-9]+$ 1;
