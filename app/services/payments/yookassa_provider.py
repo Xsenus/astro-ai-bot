@@ -14,6 +14,8 @@ from app.services.payments.security import hmac_sha256_hex, lowercase_headers, s
 
 logger = logging.getLogger(__name__)
 
+YOOKASSA_METHODS = ("sbp", "bank_card", "yoo_money")
+
 
 def yookassa_remote_enabled(test_mode: bool) -> bool:
     """Разрешает отдельное подключение к тестовому магазину в тестовом окружении."""
@@ -51,7 +53,7 @@ class YooKassaProvider(PaymentProvider):
         }
         method = settings.get("payment_method")
         if method:
-            if method not in {"sbp", "yoo_money"}:
+            if method not in YOOKASSA_METHODS:
                 raise ValueError("Unsupported YooKassa payment method")
             if method == "sbp" and test_mode and remote:
                 raise ValueError("Для проверки СБП через ЮKassa нужен рабочий магазин.")
@@ -107,10 +109,10 @@ class YooKassaProvider(PaymentProvider):
             )
 
         async with httpx.AsyncClient(base_url=app_settings.yookassa_api_base_url, timeout=20) as client:
-            if test_mode:
-                shop = await self._confirm_shop(client, (shop_id, secret_key), test_mode=True)
+            if test_mode or settings.get("web_checkout"):
+                shop = await self._confirm_shop(client, (shop_id, secret_key), test_mode=test_mode)
                 if method and method not in (shop.get("payment_methods") or ()):
-                    raise ValueError("Выбранный способ недоступен в тестовом магазине ЮKassa.")
+                    raise ValueError("Выбранный способ недоступен в магазине ЮKassa.")
             response = await client.post(
                 "/payments",
                 auth=(shop_id, secret_key),
@@ -119,7 +121,18 @@ class YooKassaProvider(PaymentProvider):
             )
             response.raise_for_status()
             data = response.json()
+        if not isinstance(data, dict):
+            raise ValueError("ЮKassa не вернула счёт.")
         confirmation = data.get("confirmation") or {}
+        if settings.get("web_checkout"):
+            amount = data.get("amount") or {}
+            if (
+                not isinstance(amount, dict) or not isinstance(confirmation, dict)
+                or not data.get("id") or _decimal_or_none(amount.get("value")) != request.amount
+                or amount.get("currency") != request.currency
+                or (data.get("status") == "pending" and not str(confirmation.get("confirmation_url") or "").startswith("https://"))
+            ):
+                raise ValueError("ЮKassa вернула некорректный счёт.")
         if (settings.get("web_checkout") or test_mode) and data.get("test") is not test_mode:
             raise ValueError("Режим платежа ЮKassa отличается от настроек кассы.")
         return PaymentProviderResult(
@@ -129,7 +142,8 @@ class YooKassaProvider(PaymentProvider):
             payment_url=confirmation.get("confirmation_url"),
             amount=_decimal_or_none((data.get("amount") or {}).get("value")),
             currency=(data.get("amount") or {}).get("currency"),
-            raw_payload=data,
+            # Платёжные реквизиты клиента и данные карты для выдачи отчёта не нужны.
+            raw_payload={"test": data.get("test"), "status": data.get("status"), "method": method},
         )
 
     async def verify_webhook_signature(self, payload: dict, headers: dict[str, str], settings: dict) -> bool:
@@ -161,6 +175,9 @@ class YooKassaProvider(PaymentProvider):
         metadata = obj.get("metadata") if isinstance(obj.get("metadata"), dict) else {}
         provider_payment_id = str(obj.get("id") or payload.get("provider_payment_id") or "")
         event_name = str(payload.get("event") or obj.get("event") or obj.get("status") or "pending")
+        if remote:
+            # Поля входящего HTTP-запроса не должны дополнять ответ кассы.
+            payload = {}
         status = "refunded" if event_name == "refund.succeeded" and remote else self.normalize_status(str(obj.get("status") or event_name))
         amount_payload = obj.get("amount") if isinstance(obj.get("amount"), dict) else {}
         payment_method = obj.get("payment_method")
@@ -168,7 +185,7 @@ class YooKassaProvider(PaymentProvider):
             provider=self.provider_name,
             provider_payment_id=provider_payment_id,
             status=status,
-            raw_payload=payload,
+            raw_payload={"event": event_name, "test": obj.get("test")} if remote else payload,
             bot_id=_int_or_none(metadata.get("bot_id") or payload.get("bot_id")),
             order_id=_int_or_none(metadata.get("order_id") or payload.get("order_id")),
             user_id=_int_or_none(metadata.get("user_id") or payload.get("user_id")),
@@ -225,7 +242,7 @@ class YooKassaProvider(PaymentProvider):
                     await self._confirm_shop(client, (str(shop), str(secret)), test_mode=True)
                 if event_type == "refund.succeeded":
                     refund = (await client.get(f"/refunds/{resource_id}")).raise_for_status().json()
-                    if refund.get("status") != "succeeded":
+                    if refund.get("id") != resource_id or refund.get("status") != "succeeded":
                         raise ValueError("YooKassa refund not yet confirmed")
                     confirmed_id = str(UUID(str(refund.get("payment_id"))))
                 else:
@@ -233,12 +250,22 @@ class YooKassaProvider(PaymentProvider):
                 payment = (await client.get(f"/payments/{confirmed_id}")).raise_for_status().json()
         except httpx.HTTPError as exc:
             raise ValueError("Could not confirm notification with YooKassa") from exc
-        if test_mode and payment.get("test") is not True:
-            raise ValueError("ЮKassa не подтвердила тестовый режим платежа.")
+        if not isinstance(payment, dict) or payment.get("test") is not test_mode:
+            raise ValueError("Режим платежа отличается от настроек ЮKassa.")
+        if payment.get("status") not in {"pending", "waiting_for_capture", "succeeded", "canceled"}:
+            raise ValueError("YooKassa payment status missing")
         if payment.get("id") != confirmed_id or not isinstance(payment.get("amount"), dict) or not isinstance(payment.get("metadata"), dict):
             raise ValueError("YooKassa payment metadata missing")
-        if event_type == "refund.succeeded" and _decimal_or_none(refund["amount"]["value"]) != _decimal_or_none(payment["amount"]["value"]):
-            raise ValueError("Partial refunds require reconciliation")
+        if payment.get("status") == "succeeded" and payment.get("paid") is not True:
+            raise ValueError("YooKassa payment not paid")
+        if event_type == "refund.succeeded":
+            refunded = refund.get("amount") or {}
+            if (
+                payment.get("status") != "succeeded" or not isinstance(refunded, dict)
+                or refunded.get("currency") != payment["amount"].get("currency")
+                or _decimal_or_none(refunded.get("value")) != _decimal_or_none(payment["amount"].get("value"))
+            ):
+                raise ValueError("Partial refunds require reconciliation")
         return payment
 
     def normalize_status(self, provider_status: str | None) -> str:

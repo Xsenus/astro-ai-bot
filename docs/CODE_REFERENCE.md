@@ -35,22 +35,22 @@ python scripts/build_code_reference.py
 
 | Тип | Имя | Строка | Назначение |
 |---|---:|---:|---|
-| `def` | `demo_profile` | 40 | Возвращает вымышленную анкету, подходящую для выбранного отчёта. |
-| `async def` | `demo_report_content` | 54 | Готовит текст и карту для предпросмотра на одной вымышленной анкете. |
-| `def` | `_admin_report_file` | 75 | Находит существующий файл внутри хранилища отчётов. |
-| `def` | `_safe_report_file_response` | 90 | Выдаёт администратору файл после проверки пути. |
-| `def` | `admin_template` | 100 | — |
-| `def` | `checkbox` | 112 | — |
-| `async def` | `bot_map` | 119 | — |
-| `async def` | `get_bot_or_404` | 125 | — |
-| `async def` | `build_dashboard_counts` | 133 | — |
-| `def` | `bot_filter` | 135 | — |
-| `async def` | `list_recent` | 163 | — |
-| `def` | `payment_settings_payload` | 177 | — |
-| `def` | `webhook_url` | 249 | — |
-| `async def` | `upsert_payment_setting` | 256 | — |
-| `def` | `_logo_extension_from_signature` | 302 | — |
-| `async def` | `save_logo_file` | 313 | — |
+| `def` | `demo_profile` | 41 | Возвращает вымышленную анкету, подходящую для выбранного отчёта. |
+| `async def` | `demo_report_content` | 55 | Готовит текст и карту для предпросмотра на одной вымышленной анкете. |
+| `def` | `_admin_report_file` | 76 | Находит существующий файл внутри хранилища отчётов. |
+| `def` | `_safe_report_file_response` | 91 | Выдаёт администратору файл после проверки пути. |
+| `def` | `admin_template` | 101 | — |
+| `def` | `checkbox` | 113 | — |
+| `async def` | `bot_map` | 120 | — |
+| `async def` | `get_bot_or_404` | 126 | — |
+| `async def` | `build_dashboard_counts` | 134 | — |
+| `def` | `bot_filter` | 136 | — |
+| `async def` | `list_recent` | 164 | — |
+| `def` | `payment_settings_payload` | 178 | — |
+| `def` | `webhook_url` | 250 | — |
+| `async def` | `upsert_payment_setting` | 257 | — |
+| `def` | `_logo_extension_from_signature` | 303 | — |
+| `async def` | `save_logo_file` | 314 | — |
 
 ## `app/admin_panel/routes_dashboard.py`
 
@@ -3037,18 +3037,18 @@ self-check готовности offline/online анализа ASTRO AI.
 
 | Тип | Имя | Строка | Назначение |
 |---|---:|---:|---|
-| `def` | `yookassa_remote_enabled` | 18 | Разрешает отдельное подключение к тестовому магазину в тестовом окружении. |
-| `class` | `YooKassaProvider` | 26 | — |
-| `async def` | `create_payment` | 30 | — |
-| `async def` | `verify_webhook_signature` | 135 | — |
-| `async def` | `parse_webhook` | 152 | — |
-| `async def` | `check_connection` | 184 | Сверяет учётные данные и режим магазина запросом без выставления счёта. |
-| `async def` | `_confirm_shop` | 195 | Проверяет идентификатор, среду и доступность магазина по API ЮKassa. |
-| `async def` | `confirm_webhook_object` | 209 | Сверяет уведомление с объектом из авторизованного API магазина ЮKassa. |
-| `def` | `normalize_status` | 244 | — |
-| `def` | `_money` | 258 | — |
-| `def` | `_int_or_none` | 263 | — |
-| `def` | `_decimal_or_none` | 271 | — |
+| `def` | `yookassa_remote_enabled` | 20 | Разрешает отдельное подключение к тестовому магазину в тестовом окружении. |
+| `class` | `YooKassaProvider` | 28 | — |
+| `async def` | `create_payment` | 32 | — |
+| `async def` | `verify_webhook_signature` | 149 | — |
+| `async def` | `parse_webhook` | 166 | — |
+| `async def` | `check_connection` | 201 | Сверяет учётные данные и режим магазина запросом без выставления счёта. |
+| `async def` | `_confirm_shop` | 212 | Проверяет идентификатор, среду и доступность магазина по API ЮKassa. |
+| `async def` | `confirm_webhook_object` | 226 | Сверяет уведомление с объектом из авторизованного API магазина ЮKassa. |
+| `def` | `normalize_status` | 271 | — |
+| `def` | `_money` | 285 | — |
+| `def` | `_int_or_none` | 290 | — |
+| `def` | `_decimal_or_none` | 298 | — |
 
 ## `app/services/payments/yoomoney.py`
 

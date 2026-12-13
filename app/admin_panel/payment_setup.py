@@ -12,7 +12,7 @@ from app.services.admin.secrets import decrypt_json
 from app.services.payments.checkout_terms import purchase_terms_required, purchase_terms_url
 from app.services.payments.stars_checkout import STARS, available_star_prices, stars_prices
 from app.services.payments.web_checkout import METHODS, available_web_methods
-from app.services.payments.yookassa_provider import yookassa_remote_enabled
+from app.services.payments.yookassa_provider import YOOKASSA_METHODS, yookassa_remote_enabled
 from app.services.payments.yoomoney import YOOMONEY, wallet_issue
 from app.services.reports.catalog import REPORT_EDITIONS
 
@@ -102,7 +102,7 @@ async def payment_availability(
 
     available = await available_web_methods(session, bot.id)
     for key, label in METHODS.items():
-        provider = "yookassa" if key in {"sbp", "yoo_money"} else key
+        provider = "yookassa" if key in YOOKASSA_METHODS else key
         method = available.get(key)
         if method and has_web_products:
             is_local = provider == "yookassa" and not yookassa_remote_enabled(method.test_mode)
@@ -125,7 +125,7 @@ async def payment_availability(
         elif key == "sbp" and test_mode and yookassa_remote_enabled(test_mode):
             hint = (
                 "Для СБП через ЮKassa нужен рабочий магазин. "
-                "Тестовый магазин поддерживает ЮMoney."
+                "Для теста выбери доступную в магазине карту или ЮMoney."
             )
         elif provider == "yookassa" and key not in selected:
             hint = f"Выбери способ «{label}» в настройках ЮKassa."

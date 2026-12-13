@@ -477,16 +477,17 @@ async def test_yookassa_editor_preserves_store_and_secret(session, seeded_bot, m
         saved = await client.post("/admin/payment-settings", data={
             "csrf_token": csrf, "bot_id": seeded_bot.id, "provider": "yookassa", "test_mode": "true",
             "shop_id": "saved-shop-123", "return_url": "https://example.test/receipt",
-            "secret_key": "", "web_checkout_enabled": "true", "web_yoo_money": "true",
+            "secret_key": "", "web_checkout_enabled": "true", "web_yoo_money": "true", "web_bank_card": "true",
         })
         assert saved.status_code == 303
         assert saved.headers["location"] == form_url + "#configure"
         updated_page = await client.get(form_url)
         assert 'name="web_yoo_money" value="true" checked' in updated_page.text
+        assert 'name="web_bank_card" value="true" checked' in updated_page.text
         assert 'name="web_sbp" value="true" checked' not in updated_page.text
     updated = decrypt_json(stored.settings_encrypted)
     assert updated["secret_key"] == "saved-yookassa-secret"
-    assert updated["web_payment_methods"] == ["yoo_money"]
+    assert updated["web_payment_methods"] == ["bank_card", "yoo_money"]
     assert updated["legacy_option"] == "preserved"
 
 

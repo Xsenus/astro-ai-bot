@@ -2470,7 +2470,8 @@ async def test_legacy_anonymized_buyer_cannot_reuse_previous_identity(session, s
 
 @pytest.mark.parametrize(
     ("test_mode", "method", "sandbox_only"),
-    [(True, "yoo_money", True), (True, "yoo_money", False), (False, "sbp", False)],
+    [(True, "yoo_money", True), (True, "yoo_money", False), (False, "sbp", False),
+     (False, "bank_card", False), (False, "yoo_money", False)],
 )
 async def test_web_yookassa_verifies_the_return_with_provider(
     session, seeded_bot, browser, monkeypatch, test_mode, method, sandbox_only,
@@ -2486,13 +2487,14 @@ async def test_web_yookassa_verifies_the_return_with_provider(
         bot_id=seeded_bot.id, provider="yookassa", is_active=False,
         settings_encrypted=encrypt_json({
             "web_checkout_enabled": True, "test_mode": test_mode, "shop_id": "shop", "secret_key": "fixture-secret",
+            "web_payment_methods": ["sbp", "bank_card", "yoo_money"],
         }),
     ))
     await session.commit()
     actual = {"id": "23d93cac-000f-5000-8000-126628f15141", "status": "pending", "test": test_mode}
     redirect_url = f"https://yoomoney.ru/checkout/payments/{method}?fixture=1"
     gateway_calls = []
-    shop = {"account_id": "shop", "test": not sandbox_only, "status": "enabled", "payment_methods": ["yoo_money"]}
+    shop = {"account_id": "shop", "test": False if sandbox_only else test_mode, "status": "enabled", "payment_methods": [method]}
 
     def gateway(request):
         """Возвращает фикстуру объекта ЮKassa через MockTransport."""
@@ -2521,6 +2523,7 @@ async def test_web_yookassa_verifies_the_return_with_provider(
         page = await client.get(f"/shop/{seeded_bot.id}/products/{product.id}")
         assert ('name="method" value="sbp"' in page.text) is not test_mode
         assert 'name="method" value="yoo_money"' in page.text
+        assert 'name="method" value="bank_card"' in page.text
         order_path, csrf = await _make_order(client, session, seeded_bot.id, method)
         if sandbox_only:
             assert (await client.post(order_path + "/pay", data={"csrf": csrf})).status_code == 502
@@ -2532,7 +2535,7 @@ async def test_web_yookassa_verifies_the_return_with_provider(
         assert redirect_url in (await client.get(order_path)).text
         assert (await client.post(order_path + "/confirm", data={"csrf": csrf})).status_code == 303
         assert (await client.get(order_path + "/pdf")).status_code == 404
-        actual.update(status="succeeded", test=not test_mode)
+        actual.update(status="succeeded", paid=True, test=not test_mode)
         assert (await client.post(order_path + "/confirm", data={"csrf": csrf})).status_code == 409
         assert (await client.get(order_path + "/pdf")).status_code == 404
         actual["test"] = test_mode
@@ -2543,9 +2546,8 @@ async def test_web_yookassa_verifies_the_return_with_provider(
         assert order.status == "completed"
         assert (await ReportRepository(session).get_by_order(order.id)) is not None
         assert len((await session.scalars(select(Payment))).all()) == 1
-    preflight = [("GET", "me")] if test_mode else []
-    verification = preflight + [("GET", actual["id"])]
-    assert gateway_calls == preflight + [("POST", "payments")] + verification * 4
+    verification = ([("GET", "me")] if test_mode else []) + [("GET", actual["id"])]
+    assert gateway_calls == [("GET", "me"), ("POST", "payments")] + verification * 4
 
 
 async def test_web_shop_requires_a_choice_before_creating_ambiguous_order(session, seeded_bot, browser):
@@ -2581,3 +2583,92 @@ async def test_web_shop_requires_a_choice_before_creating_ambiguous_order(sessio
         report = await ReportRepository(session).get_by_order(int(order_url.split("/")[-1]))
         assert "27.10.2024 в 00:30" in report.content_text
         assert (await client.get(order_url + "/pdf")).is_success
+
+
+@pytest.mark.parametrize("cancel", [True, False])
+async def test_card_payment_notification_replay_and_refund(session, seeded_bot, browser, monkeypatch, cancel):
+    """Проверяет карточный счёт, отмену, повторы и закрытие PDF после полного возврата."""
+    monkeypatch.setattr(settings, "app_env", "staging")
+    monkeypatch.setattr(settings, "allow_live_payment_calls", True)
+    seeded_bot.terms_url = TERMS_URL
+    bot_id = seeded_bot.id
+    session.add(BotPaymentSetting(
+        bot_id=bot_id, provider="yookassa", is_active=False,
+        settings_encrypted=encrypt_json({
+            "web_checkout_enabled": True, "test_mode": False, "shop_id": "shop",
+            "secret_key": "fixture-only", "web_payment_methods": ["bank_card"],
+        }),
+    ))
+    await session.commit()
+    payment_id = "23d93cac-000f-5000-8000-126628f15141"
+    refund_id = "23d93cac-000f-5000-8000-126628f15142"
+    methods = []
+    invoices = []
+    invoice = {"test": False, "status": "pending", "id": payment_id}
+    refund = {"id": refund_id, "status": "succeeded", "payment_id": payment_id}
+    original = httpx.AsyncClient
+
+    def gateway(request):
+        """Подменяет API магазина и возвращает только состояние платёжного провайдера."""
+        if request.url.path == "/v3/me":
+            return httpx.Response(200, json={
+                "account_id": "shop", "status": "enabled", "test": False, "payment_methods": methods,
+            })
+        if request.method == "POST":
+            body = json.loads(request.content)
+            assert body["capture"] is True and body["payment_method_data"] == {"type": "bank_card"}
+            assert body["confirmation"]["type"] == "redirect"
+            invoices.append(request.headers["Idempotence-Key"])
+            invoice.update(
+                amount=body["amount"], metadata=body["metadata"],
+                payment_method={"type": "bank_card", "card": {"holder": "PRIVATE_CARD_DATA"}},
+                confirmation={"confirmation_url": "https://yoomoney.ru/checkout/example"},
+            )
+        if request.url.path == f"/v3/refunds/{refund_id}":
+            return httpx.Response(200, json=refund)
+        assert request.url.path in {"/v3/payments", f"/v3/payments/{payment_id}"}
+        return httpx.Response(200, json=invoice)
+
+    def create_client(**kwargs):
+        """Не допускает обращения к реальному магазину."""
+        return original(transport=httpx.MockTransport(gateway), **kwargs)
+
+    monkeypatch.setattr(httpx, "AsyncClient", create_client)
+    async with original(transport=browser, base_url="http://local") as client:
+        path, csrf = await _make_order(client, session, bot_id, "bank_card")
+        assert (await client.post(path + "/pay", data={"csrf": csrf})).status_code == 502
+        assert not invoices
+        methods.append("bank_card")
+        for _ in range(2):
+            assert (await client.post(path + "/pay", data={"csrf": csrf})).status_code == 303
+        assert len(invoices) == 1
+        callback = f"/webhooks/payments/yookassa/{bot_id}"
+        signal = {"event": "payment.succeeded", "object": {"id": payment_id, "status": "succeeded", "card": "PRIVATE_CARD_DATA"}}
+        assert (await client.post(callback, json=signal)).json()["payment_status"] == "pending"
+        assert (await client.get(path + "/pdf")).status_code == 404
+        if cancel:
+            invoice["status"] = "canceled"
+            signal["event"] = "payment.canceled"
+            assert (await client.post(callback, json=signal)).json()["order_status"] == "cancelled"
+            assert "Платёж отменён." in (await client.get(path)).text
+            assert (await session.scalars(select(Report))).all() == []
+            return
+        invoice.update(status="succeeded", paid=False)
+        assert (await client.post(callback, json=signal)).status_code == 403
+        invoice.update(paid=True)
+        for duplicate in (False, True):
+            result = (await client.post(callback, json=signal)).raise_for_status().json()
+            assert result["duplicate"] is duplicate and result["order_status"] == "completed"
+        assert (await client.get(path + "/pdf")).content.startswith(b"%PDF")
+        payment = (await session.scalars(select(Payment))).one()
+        assert "PRIVATE_CARD_DATA" not in json.dumps(payment.raw_payload)
+        reversal = {"event": "refund.succeeded", "object": {"id": refund_id}}
+        refund["amount"] = {"value": "1.00", "currency": "RUB"}
+        assert (await client.post(callback, json=reversal)).status_code == 403
+        assert (await client.get(path + "/pdf")).status_code == 200
+        refund["amount"] = invoice["amount"]
+        for notice in (reversal, reversal, signal):
+            assert (await client.post(callback, json=notice)).json()["order_status"] == "refunded"
+        assert (await client.get(path + "/pdf")).status_code == 404
+        assert (await session.scalars(select(Report))).one().status == "refunded"
+        assert "Возврат подтверждён." in (await client.get(path)).text

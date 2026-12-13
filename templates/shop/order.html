@@ -200,9 +200,9 @@
     </details>
     {% endif %}
   {% elif order.status == "refunded" %}
-    <p>Оплата возвращена.</p>
+    <p>{% if payment and payment.provider == "yookassa" %}Возврат подтверждён. Доступ к отчёту закрыт.{% else %}Оплата возвращена.{% endif %}</p>
   {% elif payment and payment.status in ("failed", "cancelled") or order.status in ("failed", "cancelled") %}
-    <p>Счёт закрыт. Можно оформить новый заказ.</p>
+    <p>{% if payment and payment.provider == "yookassa" and payment.status == "cancelled" %}Платёж отменён. Для оплаты создай новый заказ.{% else %}Счёт закрыт. Можно оформить новый заказ.{% endif %}</p>
     <a class="secondary action" href="/shop/{{ bot.id }}/products/{{ order.product_id }}">Вернуться к отчёту</a>
   {% elif payment and payment.status == "succeeded" %}
     <p>Оплата подтверждена.</p>

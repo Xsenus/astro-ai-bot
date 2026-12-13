@@ -101,12 +101,14 @@
         <label>Адрес возврата после оплаты<input name="return_url" value="{{ editor.get('return_url', settings.base_url) }}"></label>
         <label>Способ счёта по умолчанию<select name="payment_method">
           <option value="">Способы магазина</option>
+          <option value="bank_card" {% if editor.payment_method == "bank_card" %}selected{% endif %}>Банковская карта</option>
           <option value="sbp" {% if editor.payment_method == "sbp" %}selected{% endif %}>СБП</option>
           <option value="yoo_money" {% if editor.payment_method == "yoo_money" %}selected{% endif %}>Кошелёк ЮMoney</option>
         </select></label>
       </div>
       {% set methods = editor.get("web_payment_methods", ["sbp", "yoo_money"] if editor.web_checkout_enabled else []) %}
       <div class="actions">
+        <label><input type="checkbox" name="web_bank_card" value="true" {% if "bank_card" in methods %}checked{% endif %}> Банковская карта</label>
         <label><input type="checkbox" name="web_sbp" value="true" {% if "sbp" in methods %}checked{% endif %}> СБП</label>
         <label><input type="checkbox" name="web_yoo_money" value="true" {% if "yoo_money" in methods %}checked{% endif %}> Кошелёк ЮMoney</label>
       </div>
