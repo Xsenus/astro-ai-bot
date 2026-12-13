@@ -98,10 +98,10 @@
         "tests/test_checkout_terms.py",
         "tests/test_client_and_scenarios.py",
         "tests/test_generated_document_contracts.py",
+        "tests/test_interface_languages.py",
         "tests/test_miniapp_checkout.py",
         "tests/test_report_engagement.py",
-        "tests/test_report_month_reminders.py",
-        "tests/test_saved_report_trials.py"
+        "tests/test_report_month_reminders.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },

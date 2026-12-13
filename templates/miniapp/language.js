@@ -39,8 +39,11 @@
   function lookup(s) {
     return Object.hasOwn(words, s) ? words[s] : null;
   }
+  function hasLabel(s) {
+    return /[а-яё]/i.test(s) || (area === "admin" && /^(Dashboard|Bot filter|Username|Password)$/.test(s.trim()));
+  }
   function translate(s) {
-    if (current === "ru" || !/[а-яё]/i.test(s)) return s;
+    if (current === "ru" || !hasLabel(s)) return s;
     const original = s.trim();
     if (lookup(original)) return s.replace(original, () => lookup(original));
     return s.split(/(\n+| · |(?<=[.!?]) +)/).map(chunk => {
@@ -56,7 +59,7 @@
     const memo = originals.get(node) || {};
     const previous = memo[field];
     const original = previous && previous.output === value ? previous.input : value;
-    if (!/[а-яё]/i.test(original)) return;
+    if (!hasLabel(original)) return;
     const output = field === "placeholder" && lookup("placeholder:" + original)
       ? lookup("placeholder:" + original) : translate(original);
     memo[field] = {input:original, output};

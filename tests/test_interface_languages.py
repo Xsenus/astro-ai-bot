@@ -164,6 +164,7 @@ async def test_browser_language_switch(session, seeded_bot, monkeypatch):
     import os
 
     from app.config import settings
+    from tests.test_stage3_admin import _login
     from tests.test_stage5_telegram_runtime import async_client_with_session
 
     api = pytest.importorskip("playwright.async_api")
@@ -185,7 +186,7 @@ async def test_browser_language_switch(session, seeded_bot, monkeypatch):
             if not url.startswith("https://test.invalid/"):
                 await route.abort()
                 return
-            response = await client.get(url)
+            response = await client.get(url.removeprefix("https://test.invalid"))
             await route.fulfill(
                 status=response.status_code,
                 body=response.content,
@@ -193,15 +194,22 @@ async def test_browser_language_switch(session, seeded_bot, monkeypatch):
             )
 
         await page.route("**/*", local)
-        for name in ("shop", "miniapp", "admin"):
+        for name in ("shop", "miniapp", "admin", "dashboard"):
             path = f"/{name}/{seeded_bot.id}" if name != "admin" else "/admin/login"
+            if name == "dashboard":
+                await _login(client)
+                path = "/admin"
             await page.goto("https://test.invalid" + path, wait_until="networkidle")
             control = page.locator("[data-astro-language] select")
             for code in ("de", "ja", "es", "fr", "zh", "en", "ru"):
                 await control.select_option(code, timeout=5000)
                 await page.locator(f'html[lang^="{code}"]').wait_for(timeout=5000)
                 assert await page.evaluate("document.documentElement.scrollWidth") <= 375
-                if name != "admin":
+                if name == "dashboard":
+                    assert await page.locator("h1").inner_text() == translate("Dashboard", code)
+                    labels = await page.locator(".stat-label").all_text_contents()
+                    assert translate("Успешных оплат", code) in labels
+                if name in ("shop", "miniapp"):
                     note = page.locator("[data-language-note]")
                     assert await note.is_hidden() == (code == "ru")
                     if code != "ru":
