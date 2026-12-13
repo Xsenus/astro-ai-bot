@@ -2,6 +2,10 @@
 
 This runbook validates the project on a real VPS/staging/CI server with Docker Engine and the Docker Compose v2 plugin. Passing local tests is not enough to mark the project as staging-ready. The staging-ready status is allowed only after `./scripts/staging_check.sh` or `./scripts/validate_docker.sh` passes on the target server and manual smoke checks are reviewed.
 
+## Обновление «АстроПочерка» на действующем VPS
+
+Для установки с системными службами используйте [инструкцию переключения версий](ROLLING_RELEASE.md). Она сохраняет текущую БД, принимает веб-запросы во время запуска и передаёт polling одной версии за раз.
+
 ## 1. Prepare the server
 
 ```bash

@@ -112,7 +112,8 @@ class BotManager:
             await self.refresh()
             return
 
-        await self.refresh()
+        if not self.dispatchers:
+            await self.refresh()
         for bot_id, dispatcher in self.dispatchers.items():
             if bot_id in self._polling_tasks:
                 continue
@@ -130,7 +131,8 @@ class BotManager:
             allowed = dispatcher.resolve_used_update_types()
             for delay in (*POLLING_START_RETRY_DELAYS, None):
                 try:
-                    await dispatcher.start_polling(bot, allowed_updates=allowed)
+                    # Сигналами процесса управляет Uvicorn. Диспетчер завершается через stop_polling.
+                    await dispatcher.start_polling(bot, allowed_updates=allowed, handle_signals=False)
                     return
                 except (TelegramNetworkError, TelegramServerError):
                     if delay is None:
@@ -145,8 +147,21 @@ class BotManager:
 
     async def shutdown(self) -> None:
         """Русский комментарий: функция `shutdown` в `app/services/bots/bot_manager.py`; объясняет назначение блока, его безопасную роль и проверяемое поведение MVP."""
-        for task in self._polling_tasks.values():
+        async def stop(bot_id: int, task: asyncio.Task) -> None:
+            """Дожидается обработчиков или прерывает паузу перед повторным подключением."""
+            if task.done():
+                return
+            dispatcher = self.dispatchers.get(bot_id)
+            if dispatcher is not None and hasattr(dispatcher, "stop_polling"):
+                try:
+                    await dispatcher.stop_polling()
+                    return
+                except RuntimeError:
+                    # Во время повтора getMe диспетчер ещё не запущен.
+                    pass
             task.cancel()
+
+        await asyncio.gather(*(stop(bot_id, task) for bot_id, task in self._polling_tasks.items()))
         for task in self._polling_tasks.values():
             with suppress(asyncio.CancelledError):
                 await task

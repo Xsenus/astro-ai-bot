@@ -11,9 +11,9 @@ python scripts/build_test_coverage_matrix.py
 ## Summary
 
 ```text
-source modules:      322
-test files:          100
-direct evidence:     319
+source modules:      323
+test files:          101
+direct evidence:     320
 domain evidence:     3
 global gate only:    0
 unmapped:            0
@@ -152,6 +152,7 @@ unmapped:            0
 | `app/repositories/prompts.py` | `repositories` | `direct` | `tests/test_stage3_admin.py`, `tests/test_stage6_ai_reports.py`, `tests/test_stage7_7_branch_hardening.py`, `tests/test_stage7_7_deep_quality_coverage.py` |
 | `app/repositories/reports.py` | `repositories` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_audit_cost_minimization.py`, `tests/test_celestial_reports.py` |
 | `app/repositories/users.py` | `repositories` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_interface_languages.py`, `tests/test_miniapp_checkout.py`, `tests/test_multibot_models.py` |
+| `app/rolling.py` | `rolling` | `direct` | `tests/test_rolling.py` |
 | `app/schemas/__init__.py` | `schemas` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/schemas/admin.py` | `schemas` | `direct` | `tests/test_audit_cost_minimization.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_generated_document_contracts.py` |
 | `app/schemas/bots.py` | `schemas` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_first_step_feedback.py`, `tests/test_interface_languages.py` |
@@ -350,4 +351,4 @@ unmapped:            0
 | `app/utils/security.py` | `utils` | `direct` | `tests/test_report_languages.py`, `tests/test_stage4_payments.py`, `tests/test_stage7_7_branch_hardening.py`, `tests/test_stage7_7_catalog_expansion.py` |
 | `app/workers/__init__.py` | `workers` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
 | `app/workers/celery_app.py` | `workers` | `direct` | `tests/test_stage7_7_legacy_wrappers_and_utils.py` |
-| `app/workers/tasks.py` | `workers` | `direct` | `tests/test_finance_measurements.py`, `tests/test_miniapp_checkout.py`, `tests/test_pdf_rendering_runtime.py`, `tests/test_stage5_telegram_runtime.py` |
+| `app/workers/tasks.py` | `workers` | `direct` | `tests/test_finance_measurements.py`, `tests/test_miniapp_checkout.py`, `tests/test_pdf_rendering_runtime.py`, `tests/test_rolling.py` |

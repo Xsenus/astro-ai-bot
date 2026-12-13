@@ -16,6 +16,8 @@
 
 ## Эксплуатация
 
+[Обновление сайта и бота на VPS](ROLLING_RELEASE.md)
+
 [Защита](SECURITY_NOTES.md) · [Инциденты](INCIDENT_ANALYSIS_PLAYBOOK.md) · [Стенд](STAGING_DEPLOYMENT.md) · [Сервер](SERVER_VALIDATION.md) · [Готовность к выпуску](PRODUCTION_READINESS_CHECKLIST.md) · [Копии и восстановление](BACKUP_RESTORE.md) · [Откат](ROLLBACK.md)
 
 ## ИИ и персональные данные

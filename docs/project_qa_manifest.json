@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "stage": "7.16",
-  "python_files": 533,
-  "docs_markdown_files": 59,
+  "python_files": 535,
+  "docs_markdown_files": 60,
   "required_docs_missing": [],
   "tests": {
-    "test_files": 100,
-    "test_functions": 719
+    "test_files": 101,
+    "test_functions": 723
   },
   "response_catalog": {
     "messages": 74051,
@@ -79,6 +79,7 @@
     "RESPONSE_CATALOG_AUDIT.md",
     "RESPONSE_DATABASE_COMPLETENESS.md",
     "ROLLBACK.md",
+    "ROLLING_RELEASE.md",
     "SECURITY_NOTES.md",
     "SERVER_VALIDATION.md",
     "STAGE2_2_VALIDATION_CHECKLIST.md",

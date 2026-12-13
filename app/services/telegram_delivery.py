@@ -74,13 +74,15 @@ class TelegramDeliveryResult:
     waiting_for_delivery: bool = False
 
 
-async def run_telegram_pdf_delivery(sessions: async_sessionmaker[AsyncSession]) -> None:
+async def run_telegram_pdf_delivery(sessions: async_sessionmaker[AsyncSession], stop: asyncio.Event | None = None) -> None:
     """Проверяет очередь документов при запуске и затем по расписанию."""
     logger.info("Telegram PDF delivery worker started")
-    while True:
+    from app.rolling import pause
+
+    while stop is None or not stop.is_set():
         async with sessions() as session:
             await TelegramDeliveryService(session).recover_pending_pdfs()
-        await asyncio.sleep(PDF_DELIVERY_INTERVAL)
+        await pause(PDF_DELIVERY_INTERVAL, stop)
 
 
 class TelegramDeliveryService:

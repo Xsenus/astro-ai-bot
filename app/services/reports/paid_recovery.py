@@ -73,9 +73,11 @@ async def recover_queued_paid_reports(
     return recovered
 
 
-async def run_paid_report_recovery(sessions: async_sessionmaker[AsyncSession]) -> None:
+async def run_paid_report_recovery(sessions: async_sessionmaker[AsyncSession], stop: asyncio.Event | None = None) -> None:
     """Проверяет очередь при запуске и после каждого интервала."""
     logger.info("Paid report recovery worker started")
-    while True:
+    from app.rolling import pause
+
+    while stop is None or not stop.is_set():
         await recover_queued_paid_reports(sessions)
-        await asyncio.sleep(RECOVERY_INTERVAL_SECONDS)
+        await pause(RECOVERY_INTERVAL_SECONDS, stop)
