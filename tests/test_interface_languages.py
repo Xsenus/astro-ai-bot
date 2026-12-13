@@ -24,6 +24,17 @@ def test_localized_buttons_and_prices(code):
     """Проверяет сохранность цены и команды, а также обратное распознавание клавиатуры."""
     assert locale(code + "-XX") == code
     assert translate(NOTICE, code) != NOTICE
+    for sample_line in (
+        "🌌 VIP-пакет",
+        "Выбери финансовую задачу и точность анкеты. Все примеры рассчитаны по вымышленной анкете.",
+        "Разобраться с расходами · точное время",
+        "Пример «Финансы» по вымышленной анкете. Задача · Разобраться с расходами.",
+        "Пример «Детский гороскоп» по вымышленной анкете. Ситуация · Пауза после нагрузки.",
+    ):
+        translated = translate(sample_line, code)
+        assert not any("а" <= char <= "я" or char == "ё" for char in translated.lower())
+        assert "time-line" not in translated
+    assert "1" not in translate("Рабочий лист · 1 стр.", code)
     assert (
         translate("💰 Финансы · 399 ⭐", code)
         == "💰 " + translations(code)["Финансы"] + " · 399 ⭐"
