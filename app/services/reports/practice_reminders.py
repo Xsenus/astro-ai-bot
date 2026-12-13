@@ -187,9 +187,11 @@ async def deliver_practice_reminders(
     return sent
 
 
-async def run_practice_reminders(sessions: async_sessionmaker[AsyncSession]) -> None:
+async def run_practice_reminders(sessions: async_sessionmaker[AsyncSession], stop: asyncio.Event | None = None) -> None:
     """Проверяет наступившие даты раз в минуту до остановки приложения."""
-    while True:
+    from app.rolling import pause
+
+    while stop is None or not stop.is_set():
         for deliver in (deliver_practice_reminders, deliver_solar_reminders, deliver_month_reminders,
                         deliver_personal_month_reminders, deliver_house_reminders, deliver_trial_reminders,
                         deliver_aspect_reminders, deliver_finance_followup_reminders,
@@ -199,4 +201,4 @@ async def run_practice_reminders(sessions: async_sessionmaker[AsyncSession]) -> 
                 await deliver(sessions)
             except Exception as exc:  # noqa: BLE001 - следующий обход восстановит доступ
                 logger.warning("Reminder scan %s failed (%s)", deliver.__name__, type(exc).__name__)
-        await asyncio.sleep(60)
+        await pause(60, stop)

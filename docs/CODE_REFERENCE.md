@@ -8,7 +8,7 @@ python scripts/build_code_reference.py
 
 Ищите путь или имя символа. Прочерк означает, что исходное описание повторяет имя и путь.
 
-Всего модулей: 429.
+Всего модулей: 430.
 
 ## `app/__init__.py`
 
@@ -1232,12 +1232,12 @@ Telegram Mini App. Сохраняет порядок регистрации об
 
 | Тип | Имя | Строка | Назначение |
 |---|---:|---:|---|
-| `def` | `ensure_runtime_directory` | 33 | безопасно создаёт runtime-директорию даже если текущая рабочая папка процесса была удалена. |
-| `def` | `configure_logging` | 50 | — |
-| `async def` | `lifespan` | 60 | Хранит браузер до остановки обработчиков и фоновых задач приложения. |
-| `async def` | `_app_workers` | 67 | — |
-| `async def` | `warm_telegram_answers` | 112 | Готовит быстрые ответы, пока сервер уже обслуживает запросы. |
-| `def` | `create_app` | 122 | — |
+| `def` | `ensure_runtime_directory` | 34 | безопасно создаёт runtime-директорию даже если текущая рабочая папка процесса была удалена. |
+| `def` | `configure_logging` | 51 | — |
+| `async def` | `lifespan` | 61 | Хранит браузер до остановки обработчиков и фоновых задач приложения. |
+| `async def` | `_app_workers` | 85 | Запускает очереди только у владельца polling и дожидается текущих операций. |
+| `async def` | `warm_telegram_answers` | 129 | Готовит быстрые ответы, пока сервер уже обслуживает запросы. |
+| `def` | `create_app` | 139 | — |
 
 ## `app/models/__init__.py`
 
@@ -1566,6 +1566,19 @@ Telegram Mini App. Сохраняет порядок регистрации об
 | `async def` | `get_or_create_telegram_user` | 28 | — |
 | `async def` | `list_by_bot` | 56 | — |
 | `async def` | `list` | 63 | — |
+
+## `app/rolling.py`
+
+Последовательная передача фоновых задач между двумя версиями на одном Linux-хосте.
+
+| Тип | Имя | Строка | Назначение |
+|---|---:|---:|---|
+| `async def` | `pause` | 19 | Позволяет завершить текущую рассылку без ожидания следующего интервала. |
+| `def` | `save_dialogs` | 31 | Передаёт незавершённые диалоги через зашифрованный файл в закрытом /run. |
+| `async def` | `restore_dialogs` | 46 | Забирает снимок ровно один раз под блокировкой владельца polling. |
+| `async def` | `wait_lease` | 59 | Разрешает запуск только выбранной версии после освобождения файловой блокировки. |
+| `async def` | `rolling_workers` | 76 | Готовит HTTP и подключение к Telegram до передачи единственного обработчика. |
+| `async def` | `run` | 83 | Удерживает блокировку до завершения всех обработчиков и сохранения анкет. |
 
 ## `app/schemas/__init__.py`
 
@@ -2689,18 +2702,19 @@ self-check готовности offline/online анализа ASTRO AI.
 | `async def` | `refresh` | 71 | — |
 | `def` | `polling_active` | 92 | Показывает, что задача получения обновлений этого бота ещё выполняется. |
 | `async def` | `start_polling` | 97 | — |
-| `async def` | `_run_polling_for_bot` | 127 | Повторяет запуск, когда первоначальный запрос к Telegram временно недоступен. |
-| `async def` | `shutdown` | 146 | — |
-| `async def` | `stop_bot` | 157 | — |
-| `async def` | `handle_webhook_update` | 165 | — |
-| `async def` | `process_update` | 193 | — |
-| `async def` | `send_message` | 259 | — |
-| `async def` | `send_document` | 270 | — |
-| `async def` | `set_webhook_prepared_only` | 282 | — |
-| `async def` | `_get_or_load_bot` | 296 | — |
-| `async def` | `_store_runtime_error` | 304 | — |
-| `def` | `_create_aiogram_bot` | 310 | — |
-| `def` | `_build_dispatcher` | 333 | — |
+| `async def` | `_run_polling_for_bot` | 128 | Повторяет запуск, когда первоначальный запрос к Telegram временно недоступен. |
+| `async def` | `shutdown` | 148 | — |
+| `async def` | `stop` | 150 | Дожидается обработчиков или прерывает паузу перед повторным подключением. |
+| `async def` | `stop_bot` | 172 | — |
+| `async def` | `handle_webhook_update` | 180 | — |
+| `async def` | `process_update` | 208 | — |
+| `async def` | `send_message` | 274 | — |
+| `async def` | `send_document` | 285 | — |
+| `async def` | `set_webhook_prepared_only` | 297 | — |
+| `async def` | `_get_or_load_bot` | 311 | — |
+| `async def` | `_store_runtime_error` | 319 | — |
+| `def` | `_create_aiogram_bot` | 325 | — |
+| `def` | `_build_dispatcher` | 348 | — |
 
 ## `app/services/bots/bot_registry.py`
 
@@ -4344,26 +4358,26 @@ self-check готовности offline/online анализа ASTRO AI.
 | `def` | `_failed_to_connect` | 56 | Отличает сбой до установления соединения от потери ответа после запроса. |
 | `class` | `TelegramDeliveryResult` | 63 | — |
 | `async def` | `run_telegram_pdf_delivery` | 77 | Проверяет очередь документов при запуске и затем по расписанию. |
-| `class` | `TelegramDeliveryService` | 86 | — |
-| `def` | `__init__` | 90 | — |
-| `async def` | `send_message` | 96 | — |
-| `async def` | `send_document` | 165 | — |
-| `async def` | `complete_paid_report` | 278 | Сохраняет оплату и очередь PDF одной транзакцией, затем начинает отправку. |
-| `async def` | `deliver_pending_pdf` | 293 | Резервирует одну попытку и сохраняет резерв до запроса в Telegram. |
-| `async def` | `recover_pending_pdfs` | 329 | Достаёт небольшую партию доступных отправок активных ботов. |
-| `async def` | `resend_report` | 349 | Посылает отчёт явно или использует уже начатую очередь доставки. |
-| `async def` | `_send_saved_report` | 362 | Находит сохранённый файл и отправляет его владельцу. |
-| `async def` | `notify_payment_success` | 391 | — |
-| `async def` | `notify_report_ready` | 405 | — |
-| `async def` | `notify_generation_failed` | 409 | — |
-| `async def` | `send_report_pdf` | 423 | — |
-| `async def` | `send_report_pdf_with_bot` | 438 | — |
-| `async def` | `send_report_pdf_from_db_token` | 462 | — |
-| `def` | `_resolve_pdf_path` | 467 | — |
-| `def` | `_normalize_path` | 473 | — |
-| `class` | `_TokenResult` | 489 | — |
-| `async def` | `_get_token` | 495 | — |
-| `async def` | `_log_and_result` | 513 | — |
+| `class` | `TelegramDeliveryService` | 88 | — |
+| `def` | `__init__` | 92 | — |
+| `async def` | `send_message` | 98 | — |
+| `async def` | `send_document` | 167 | — |
+| `async def` | `complete_paid_report` | 280 | Сохраняет оплату и очередь PDF одной транзакцией, затем начинает отправку. |
+| `async def` | `deliver_pending_pdf` | 295 | Резервирует одну попытку и сохраняет резерв до запроса в Telegram. |
+| `async def` | `recover_pending_pdfs` | 331 | Достаёт небольшую партию доступных отправок активных ботов. |
+| `async def` | `resend_report` | 351 | Посылает отчёт явно или использует уже начатую очередь доставки. |
+| `async def` | `_send_saved_report` | 364 | Находит сохранённый файл и отправляет его владельцу. |
+| `async def` | `notify_payment_success` | 393 | — |
+| `async def` | `notify_report_ready` | 407 | — |
+| `async def` | `notify_generation_failed` | 411 | — |
+| `async def` | `send_report_pdf` | 425 | — |
+| `async def` | `send_report_pdf_with_bot` | 440 | — |
+| `async def` | `send_report_pdf_from_db_token` | 464 | — |
+| `def` | `_resolve_pdf_path` | 469 | — |
+| `def` | `_normalize_path` | 475 | — |
+| `class` | `_TokenResult` | 491 | — |
+| `async def` | `_get_token` | 497 | — |
+| `async def` | `_log_and_result` | 515 | — |
 
 ## `app/utils/__init__.py`
 

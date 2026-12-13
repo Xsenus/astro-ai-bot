@@ -2,7 +2,8 @@
 
 import asyncio
 import logging
-from contextlib import asynccontextmanager, suppress
+import os
+from contextlib import asynccontextmanager
 from mimetypes import add_type
 from pathlib import Path
 
@@ -59,54 +60,70 @@ def configure_logging() -> None:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Хранит браузер до остановки обработчиков и фоновых задач приложения."""
-    async with pdf_rendering_runtime(), _app_workers(app):
-        yield
-
-
-@asynccontextmanager
-async def _app_workers(app: FastAPI):
-    """Русский комментарий: функция `lifespan` в `app/main.py`; объясняет назначение блока, его безопасную роль и проверяемое поведение MVP."""
     ensure_runtime_directory(settings.reports_storage_path)
     ensure_runtime_directory(settings.logos_storage_path)
     if settings.astro_ephemeris_enabled:
         await asyncio.to_thread(warm_birth_place_index)
+    current = os.getenv("ASTRO_ROLLING_CURRENT")
+    if current:
+        from aiogram.fsm.storage.memory import MemoryStorage
+        from app.rolling import rolling_workers
+        from app.services.bots.bot_manager import BotManager
+
+        if not settings.bot_polling_enabled or settings.bot_test_mode or not settings.allow_live_telegram_calls:
+            raise RuntimeError("Rolling mode requires live polling")
+        manager = BotManager(AsyncSessionLocal, fsm_storage=MemoryStorage())
+        runtime = Path(os.environ["RUNTIME_DIRECTORY"])
+        workers = rolling_workers(app, _app_workers, manager, PROJECT_ROOT, Path(current), runtime)
+    else:
+        workers = _app_workers(app)
+    async with pdf_rendering_runtime(), workers:
+        yield
+
+
+@asynccontextmanager
+async def _app_workers(app: FastAPI, prepared=None):
+    """Запускает очереди только у владельца polling и дожидается текущих операций."""
     app.state.bot_manager = None
     if settings.bot_polling_enabled:
         try:
             from app.services.bots.bot_manager import BotManager
 
-            bot_manager = BotManager(AsyncSessionLocal)
+            bot_manager = prepared or BotManager(AsyncSessionLocal)
             app.state.bot_manager = bot_manager
             await bot_manager.start_polling()
         except Exception as exc:
+            if prepared is not None:
+                raise
             logger.warning("Telegram bot runner was not started: %s", exc)
     else:
         logger.info("Telegram bot runner disabled: BOT_POLLING_ENABLED=false")
     tasks = []
+    stop = asyncio.Event()
     app.state.delivery_workers = {}
-    if settings.bot_polling_enabled or settings.bot_webhook_enabled:
+    # На малом VPS второй поисковый индекс во время переключения не помещается.
+    if prepared is None and (settings.bot_polling_enabled or settings.bot_webhook_enabled):
         tasks.append(asyncio.create_task(warm_telegram_answers()))
     if settings.paid_report_recovery_enabled and settings.app_env != "test":
-        recovery = asyncio.create_task(run_paid_report_recovery(AsyncSessionLocal), name="paid-report-recovery")
+        recovery = asyncio.create_task(run_paid_report_recovery(AsyncSessionLocal, stop), name="paid-report-recovery")
         app.state.delivery_workers["recovery"] = recovery
         tasks.append(recovery)
     if settings.allow_live_telegram_calls and settings.telegram_delivery_enabled:
-        delivery = asyncio.create_task(run_telegram_pdf_delivery(AsyncSessionLocal), name="telegram-pdf-delivery")
+        delivery = asyncio.create_task(run_telegram_pdf_delivery(AsyncSessionLocal, stop), name="telegram-pdf-delivery")
         app.state.delivery_workers["telegram_pdf"] = delivery
         tasks.append(delivery)
         if settings.practice_reminders_enabled:
-            tasks.append(asyncio.create_task(run_practice_reminders(AsyncSessionLocal)))
+            tasks.append(asyncio.create_task(run_practice_reminders(AsyncSessionLocal, stop)))
     try:
         yield
     finally:
-        for task in tasks:
-            task.cancel()
-        for task in tasks:
-            with suppress(asyncio.CancelledError):
-                await task
+        stop.set()
         bot_manager = getattr(app.state, "bot_manager", None)
         if bot_manager is not None:
-            await bot_manager.shutdown()
+            tasks.append(bot_manager.shutdown())
+        for result in await asyncio.gather(*tasks, return_exceptions=True):
+            if isinstance(result, Exception):
+                logger.error("Background worker failed during shutdown: %s", type(result).__name__)
 
 
 async def warm_telegram_answers() -> None:

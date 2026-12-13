@@ -52,6 +52,7 @@ async def test_polling_retries_network_startup_but_not_unauthorized(session, see
     dispatcher = SimpleNamespace(start_polling=poll, resolve_used_update_types=lambda: ["message"])
     await manager._run_polling_for_bot(seeded_bot.id, dispatcher, object())
     assert poll.await_count == (2 if retryable else 1)
+    assert all(call.kwargs["handle_signals"] is False for call in poll.await_args_list)
     if retryable:
         stored_error.assert_not_awaited()
     else:

@@ -383,9 +383,10 @@ async def test_bot_manager_refresh_and_polling_error_branches(monkeypatch: pytes
 
             return []
 
-        async def start_polling(self, bot: object, allowed_updates: list[str]) -> None:
+        async def start_polling(self, bot: object, allowed_updates: list[str], *, handle_signals: bool) -> None:
             """Русский комментарий: имитирует ошибку polling loop."""
 
+            assert handle_signals is False
             raise RuntimeError("polling failed")
 
     stored_errors.clear()

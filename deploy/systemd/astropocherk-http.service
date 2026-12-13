@@ -1,0 +1,19 @@
+[Unit]
+Description=Forward new AstroPocherk connections to the selected release
+Requires=astropocherk-http.socket
+After=astropocherk-http.socket
+
+[Service]
+User=astropocherk
+Group=astropocherk
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd /opt/astropocherk/current/http.sock
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET
+MemoryMax=32M
+LimitCORE=0
+Restart=on-failure
