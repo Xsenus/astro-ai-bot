@@ -1008,10 +1008,10 @@
         "tests/test_interface_themes.py",
         "tests/test_local_ephemeris.py",
         "tests/test_mini_practice.py",
+        "tests/test_miniapp_browser.py",
         "tests/test_miniapp_checkout.py",
         "tests/test_numerology_reports.py",
-        "tests/test_personal_month_telegram.py",
-        "tests/test_personal_report_month_reference.py"
+        "tests/test_personal_month_telegram.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -1777,10 +1777,10 @@
         "tests/test_interface_themes.py",
         "tests/test_local_ephemeris.py",
         "tests/test_mini_practice.py",
+        "tests/test_miniapp_browser.py",
         "tests/test_miniapp_checkout.py",
         "tests/test_numerology_reports.py",
-        "tests/test_personal_month_telegram.py",
-        "tests/test_personal_report_month_reference.py"
+        "tests/test_personal_month_telegram.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -2947,11 +2947,11 @@
         "tests/test_aspect_review_reminders.py",
         "tests/test_house_review_reminders.py",
         "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_browser.py",
         "tests/test_miniapp_checkout.py",
         "tests/test_miniapp_order_history.py",
         "tests/test_numerology_reports.py",
-        "tests/test_personal_report_month_reference.py",
-        "tests/test_practice_exercises_telegram.py"
+        "tests/test_personal_report_month_reference.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -2997,9 +2997,9 @@
         "tests/test_client_and_scenarios.py",
         "tests/test_interface_themes.py",
         "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_browser.py",
         "tests/test_miniapp_checkout.py",
-        "tests/test_numerology_reports.py",
-        "tests/test_personal_month_telegram.py"
+        "tests/test_numerology_reports.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -4337,7 +4337,7 @@
         "tests/test_house_review_reminders.py",
         "tests/test_local_ephemeris.py",
         "tests/test_mini_practice.py",
-        "tests/test_miniapp_checkout.py"
+        "tests/test_miniapp_browser.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -4509,11 +4509,11 @@
         "tests/test_finance_measurements.py",
         "tests/test_interface_themes.py",
         "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_browser.py",
         "tests/test_miniapp_checkout.py",
         "tests/test_numerology_reports.py",
         "tests/test_practice_queue_telegram.py",
-        "tests/test_practice_reminders.py",
-        "tests/test_practice_review_telegram.py"
+        "tests/test_practice_reminders.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -4526,10 +4526,10 @@
         "tests/test_interface_themes.py",
         "tests/test_local_ephemeris.py",
         "tests/test_mini_practice.py",
+        "tests/test_miniapp_browser.py",
         "tests/test_miniapp_checkout.py",
         "tests/test_numerology_reports.py",
-        "tests/test_personal_month_telegram.py",
-        "tests/test_personal_report_month_reference.py"
+        "tests/test_personal_month_telegram.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -4577,7 +4577,7 @@
         "tests/test_interface_themes.py",
         "tests/test_local_ephemeris.py",
         "tests/test_mini_practice.py",
-        "tests/test_miniapp_checkout.py"
+        "tests/test_miniapp_browser.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
@@ -4588,12 +4588,12 @@
       "test_files": [
         "tests/test_interface_themes.py",
         "tests/test_local_ephemeris.py",
+        "tests/test_miniapp_browser.py",
         "tests/test_miniapp_checkout.py",
         "tests/test_numerology_reports.py",
         "tests/test_practice_queue_telegram.py",
         "tests/test_report_chart_export.py",
-        "tests/test_report_engagement.py",
-        "tests/test_report_trials_telegram.py"
+        "tests/test_report_engagement.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },
