@@ -148,6 +148,13 @@ async def test_bot_select_and_remember_language(session, seeded_bot):
     message["text"] = translate(BTN_PRODUCTS, "ja")
     await send(raw)
     assert translate(NOTICE, "ja") in sent[-1].text
+    raw["update_id"] = 5
+    message["text"] = "/support"
+    message["entities"] = [{"type": "bot_command", "offset": 0, "length": 8}]
+    await send(raw)
+    assert "/language" in sent[-1].text
+    assert "/paysupport" in sent[-1].text
+    assert translate("Если деньги списались, не плати повторно.", "ja") in sent[-1].text
     assert language.get() == "ru"
     await bot.session.close()
 

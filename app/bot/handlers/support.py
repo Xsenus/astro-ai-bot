@@ -19,6 +19,7 @@ from app.models.bot import Bot
 from app.models.user import User
 from app.models.order import Order
 from app.models.payment import Payment
+from app.localization import translate
 from app.repositories.users import UserRepository
 from app.services.admin.logger import log_admin_action
 from app.services.analysis import AnalysisContext
@@ -51,10 +52,11 @@ async def support(message: Message, current_bot: Bot | None = None):
         "📖 /samples — бесплатные примеры",
         "📄 /my_reports — мои PDF",
         "⭐ /paysupport — оплата и возврат",
+        "🌐 /language — язык",
         "🔒 /delete_my_data — удаление данных",
     ]
     if url := purchase_terms_url(getattr(current_bot, "support_url", None)):
-        lines.append(f"\nСвязаться с нами — {url}")
+        lines.append(f"\n{translate('Связаться с нами')} — {url}")
     lines.append("Если деньги списались, не плати повторно. Для проверки хватит номера заказа. "
                  "Не присылай данные карты, пароли и коды из SMS.")
     rows = [] if is_shared_chat(message) else [[InlineKeyboardButton(text="Мои PDF", callback_data="welcome:reports"),
@@ -98,7 +100,7 @@ async def payment_support(message: Message, session: AsyncSession, bot_id: int, 
     )
     lines.append("Если деньги списались, не плати повторно. Готовые PDF — в /my_reports.")
     if url := purchase_terms_url(getattr(current_bot, "support_url", None)):
-        lines.append(f"Для проверки или возврата укажи номер заказа. Поддержка — {url}")
+        lines.append(f"Для проверки или возврата укажи номер заказа. {translate('Поддержка')} — {url}")
     else:
         lines.append("Помощь с заказами — /support.")
     rows = []
@@ -106,7 +108,7 @@ async def payment_support(message: Message, session: AsyncSession, bot_id: int, 
         pending = await resumable_telegram_payments(session, user=account, order_ids=[row[0] for row in recent if row[3] == "pending"])
         for order_id in pending:
             if url := telegram_order_resume_url(bot, order_id):
-                rows.append([InlineKeyboardButton(text=f"Продолжить оплату №{order_id}", url=url)])
+                rows.append([InlineKeyboardButton(text=f"{translate('Продолжить оплату')} №{order_id}", url=url)])
     await message.answer("\n".join(lines), parse_mode=None,
                          reply_markup=InlineKeyboardMarkup(inline_keyboard=rows) if rows else None)
 

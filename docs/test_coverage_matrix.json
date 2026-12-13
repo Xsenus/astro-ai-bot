@@ -1038,12 +1038,12 @@
       "test_files": [
         "tests/test_checkout_terms.py",
         "tests/test_client_and_scenarios.py",
+        "tests/test_interface_languages.py",
         "tests/test_interface_themes.py",
         "tests/test_local_ephemeris.py",
         "tests/test_miniapp_checkout.py",
         "tests/test_numerology_reports.py",
-        "tests/test_practice_exercises_telegram.py",
-        "tests/test_report_trials_telegram.py"
+        "tests/test_practice_exercises_telegram.py"
       ],
       "reason": "Тесты прямо упоминают модуль, класс, функцию или имя файла."
     },

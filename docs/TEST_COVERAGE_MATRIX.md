@@ -93,7 +93,7 @@ unmapped:            0
 | `app/bot/handlers/sky.py` | `bot` | `direct` | `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_browser.py`, `tests/test_miniapp_checkout.py` |
 | `app/bot/handlers/solar_journal.py` | `bot` | `direct` | `tests/test_finance_measurements.py`, `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py`, `tests/test_mini_practice.py` |
 | `app/bot/handlers/start.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_checkout_terms.py`, `tests/test_chunked_runner.py`, `tests/test_finance_measurements.py` |
-| `app/bot/handlers/support.py` | `bot` | `direct` | `tests/test_checkout_terms.py`, `tests/test_client_and_scenarios.py`, `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py` |
+| `app/bot/handlers/support.py` | `bot` | `direct` | `tests/test_checkout_terms.py`, `tests/test_client_and_scenarios.py`, `tests/test_interface_languages.py`, `tests/test_interface_themes.py` |
 | `app/bot/handlers/weekly_overview.py` | `bot` | `direct` | `tests/test_finance_measurements.py`, `tests/test_interface_themes.py`, `tests/test_local_ephemeris.py`, `tests/test_miniapp_checkout.py` |
 | `app/bot/helpers.py` | `bot` | `direct` | `tests/test_stage7_13_ai_decision_matrix.py`, `tests/test_stage7_6_api_helpers_catalog.py`, `tests/test_stage7_7_branch_hardening.py`, `tests/test_stage7_7_legacy_wrappers_and_utils.py` |
 | `app/bot/keyboards/__init__.py` | `bot` | `direct` | `tests/test_aspect_notes.py`, `tests/test_aspect_review_reminders.py`, `tests/test_checkout_terms.py`, `tests/test_finance_measurements.py` |
