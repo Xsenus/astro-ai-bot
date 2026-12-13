@@ -246,6 +246,8 @@
       <button class="primary action">Открыть счёт</button>
     </form>
   {% endif %}
-  <p>Заказ и скачивание доступны в этом браузере.</p>
+  {% if pdf_available %}
+    <p>Заказ и скачивание доступны в этом браузере.</p>
+  {% endif %}
 </section>
 {% endblock %}

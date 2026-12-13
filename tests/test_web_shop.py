@@ -59,6 +59,7 @@ from app.services.reports.practice_links import report_practice_link
 from app.services.reports.chart_figure import chart_review
 
 TERMS_URL = "https://shop.example/terms/v1"
+DOWNLOAD_HINT = "Заказ и скачивание доступны в этом браузере."
 
 
 def test_local_solar_journal_links_are_allowed_only_on_loopback(monkeypatch):
@@ -1085,6 +1086,7 @@ async def test_web_yookassa_simulation_delivers_one_pdf(session, seeded_bot, bro
         assert (await client.get(order_path + "/pdf")).status_code == 404
         assert (await client.get(order_path + "/positions.csv")).status_code == 404
         pending = (await client.get(order_path)).raise_for_status().text
+        assert DOWNLOAD_HINT not in pending
         assert 'id="order-checkout-contents"' in pending and "Рассчитаем личный календарь транзитов на 30 дней" in pending
         assert "Сравнить небо тогда и сейчас" not in pending
         assert 'class="chart-time-comparison"' not in pending
@@ -1192,6 +1194,7 @@ async def test_web_yookassa_simulation_delivers_one_pdf(session, seeded_bot, bro
             await session.commit()
             missing = (await client.get(order_path)).raise_for_status().text
             assert "Собрать PDF" in missing and f'href="{order_path}/pdf"' not in missing
+            assert DOWNLOAD_HINT not in missing
             assert f'href="{order_path}/practice' in missing
             assert (await client.get(order_path + "/pdf")).status_code == 404
             report.status = order.status = "pdf_failed"
@@ -2650,7 +2653,8 @@ async def test_card_payment_notification_replay_and_refund(session, seeded_bot, 
             invoice["status"] = "canceled"
             signal["event"] = "payment.canceled"
             assert (await client.post(callback, json=signal)).json()["order_status"] == "cancelled"
-            assert "Платёж отменён." in (await client.get(path)).text
+            cancelled = (await client.get(path)).raise_for_status().text
+            assert "Платёж отменён." in cancelled and DOWNLOAD_HINT not in cancelled
             assert (await session.scalars(select(Report))).all() == []
             return
         invoice.update(status="succeeded", paid=False)
@@ -2660,6 +2664,8 @@ async def test_card_payment_notification_replay_and_refund(session, seeded_bot, 
             result = (await client.post(callback, json=signal)).raise_for_status().json()
             assert result["duplicate"] is duplicate and result["order_status"] == "completed"
         assert (await client.get(path + "/pdf")).content.startswith(b"%PDF")
+        ready = (await client.get(path)).raise_for_status().text
+        assert f'href="{path}/pdf"' in ready and ready.count(DOWNLOAD_HINT) == 1
         payment = (await session.scalars(select(Payment))).one()
         assert "PRIVATE_CARD_DATA" not in json.dumps(payment.raw_payload)
         reversal = {"event": "refund.succeeded", "object": {"id": refund_id}}
@@ -2671,4 +2677,6 @@ async def test_card_payment_notification_replay_and_refund(session, seeded_bot, 
             assert (await client.post(callback, json=notice)).json()["order_status"] == "refunded"
         assert (await client.get(path + "/pdf")).status_code == 404
         assert (await session.scalars(select(Report))).one().status == "refunded"
-        assert "Возврат подтверждён." in (await client.get(path)).text
+        refunded = (await client.get(path)).raise_for_status().text
+        assert "Возврат подтверждён. Доступ к отчёту закрыт." in refunded
+        assert DOWNLOAD_HINT not in refunded and f'href="{path}/pdf"' not in refunded
